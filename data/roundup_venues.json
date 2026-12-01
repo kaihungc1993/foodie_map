@@ -327,11 +327,24 @@
     ],
     "is_restaurant": true
   },
+  "rv:好霖居麵食館": {
+    "categories": [
+      "小吃"
+    ],
+    "is_restaurant": true
+  },
   "rv:嵩sung": {
     "categories": [
       "餐酒館",
       "義式",
       "酒吧"
+    ],
+    "is_restaurant": true
+  },
+  "rv:揉揉麵食館": {
+    "categories": [
+      "麵包烘焙",
+      "小吃"
     ],
     "is_restaurant": true
   },
@@ -386,11 +399,24 @@
     ],
     "is_restaurant": true
   },
+  "rv:查記麵館": {
+    "categories": [
+      "麵包烘焙",
+      "小吃"
+    ],
+    "is_restaurant": true
+  },
   "rv:樂魚料亭": {
     "categories": [
       "壽司",
       "日本料理",
       "無菜單料理"
+    ],
+    "is_restaurant": true
+  },
+  "rv:海爺四號乾麵店": {
+    "categories": [
+      "小吃"
     ],
     "is_restaurant": true
   },
@@ -449,6 +475,12 @@
       "日本料理",
       "居酒屋",
       "燒烤"
+    ],
+    "is_restaurant": true
+  },
+  "rv:老皮の麵館": {
+    "categories": [
+      "小吃"
     ],
     "is_restaurant": true
   },

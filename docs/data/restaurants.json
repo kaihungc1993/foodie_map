@@ -20,14 +20,14 @@
         "≥ 4.6"
       ],
       "primary": true,
-      "rated_count": 510,
-      "restaurant_count": 522,
+      "rated_count": 515,
+      "restaurant_count": 532,
       "tier_counts": [
         109,
-        100,
-        102,
+        101,
+        105,
         85,
-        114
+        115
       ],
       "top_label": "愛店",
       "url": "https://www.instagram.com/born2eat_taiwan/",
@@ -51,12 +51,12 @@
         "≥ 4.25"
       ],
       "primary": false,
-      "rated_count": 302,
-      "restaurant_count": 322,
+      "rated_count": 304,
+      "restaurant_count": 324,
       "tier_counts": [
         40,
-        138,
-        96,
+        139,
+        97,
         28
       ],
       "top_label": "愛店",
@@ -109,7 +109,7 @@
     "麵包烘焙"
   ],
   "closed_count": 60,
-  "generated_from_posts": 1169,
+  "generated_from_posts": 1179,
   "id_aliases": {
     "loc:104110488821535": "loc:1568998819869250",
     "loc:104534365022686": "loc:258413653",
@@ -125,6 +125,7 @@
     "loc:828688009": "loc:911127538755677",
     "name:aoki土を喰う焼とりあお季": "loc:240692880077849",
     "name:herebyastra慢食餐酒": "loc:145760685289787",
+    "name:元味料理": "loc:818527767",
     "name:吾居uchi私廚": "name:吾居炭火私廚",
     "name:弎弎川酒": "loc:446099271914493",
     "name:觀天下料理鐵板燒": "loc:107272778955963",
@@ -133,8 +134,858 @@
     "rv:食堂おわん": "loc:186416871227678"
   },
   "primary_account": "born2eat_taiwan",
-  "restaurant_count": 730,
+  "restaurant_count": 742,
   "restaurants": [
+    {
+      "accounts": [
+        "born2eat_taiwan"
+      ],
+      "address": "103臺北市大同區朝陽里延平北路二段93號",
+      "aka": [],
+      "business_status": "OPERATIONAL",
+      "categories": [
+        "居酒屋",
+        "日本料理"
+      ],
+      "closed_days": 1,
+      "dinner_days": 6,
+      "from_roundup": false,
+      "guide_stars": null,
+      "id": "loc:278747271980839",
+      "last_visit": "2026-12-01T10:21:54.000Z",
+      "lat": 25.0564572,
+      "lng": 121.5117193,
+      "location_tag": "叁壹居酒屋Izakaya",
+      "lunch_days": 0,
+      "name": "叁壹居酒屋Izakaya",
+      "place_id": "ChIJ64f1pcepQjQR98aluL4ktvY",
+      "post_count": 1,
+      "posts": [
+        {
+          "id": "4042474328201042138",
+          "likes": -1,
+          "price_max": 1000,
+          "price_min": 700,
+          "rating": 4.4,
+          "rating_axes": {},
+          "shortcode": "DgZwPvKDxja",
+          "source_account": "born2eat_taiwan",
+          "tagline": "平價無雷的日式居酒屋，適合聚餐",
+          "timestamp": "2026-12-01T10:21:54.000Z",
+          "url": "https://www.instagram.com/p/DgZwPvKDxja/",
+          "visits": 1
+        }
+      ],
+      "price_max": 1000,
+      "price_min": 700,
+      "rating": 4.4,
+      "rating_derived": false,
+      "rating_source": "born2eat_taiwan",
+      "reviews": {
+        "born2eat_taiwan": {
+          "extras": {},
+          "guide_stars": null,
+          "last_visit": "2026-12-01T10:21:54.000Z",
+          "post_count": 1,
+          "price_max": 1000,
+          "price_min": 700,
+          "rating": 4.4,
+          "rating_axes": {},
+          "rating_derived": false,
+          "tagline": "平價無雷的日式居酒屋，適合聚餐",
+          "tier": 2,
+          "visited_on": null,
+          "visits": 1
+        }
+      },
+      "serves_dinner": true,
+      "serves_lunch": false,
+      "tagline": "平價無雷的日式居酒屋，適合聚餐",
+      "tier": 2,
+      "visits": 1
+    },
+    {
+      "accounts": [
+        "born2eat_taiwan"
+      ],
+      "address": "104臺北市中山區江山里錦州街396號",
+      "aka": [],
+      "business_status": "OPERATIONAL",
+      "categories": [
+        "日本料理"
+      ],
+      "closed_days": 0,
+      "dinner_days": 7,
+      "from_roundup": false,
+      "guide_stars": null,
+      "id": "loc:296291050228944",
+      "last_visit": "2026-11-29T10:32:58.000Z",
+      "lat": 25.0601126,
+      "lng": 121.54139399999998,
+      "location_tag": "禾盛小料理",
+      "lunch_days": 7,
+      "name": "禾盛小料理",
+      "place_id": "ChIJV0Ziu6erQjQRxuv1kPvmd_c",
+      "post_count": 1,
+      "posts": [
+        {
+          "id": "4041030347890061630",
+          "likes": -1,
+          "price_max": 400,
+          "price_min": 200,
+          "rating": 4.7,
+          "rating_axes": {},
+          "shortcode": "DgUn7Dsj3E-",
+          "source_account": "born2eat_taiwan",
+          "tagline": "從主菜到配菜和白飯都讓人滿意的定食小店，已回訪多次",
+          "timestamp": "2026-11-29T10:32:58.000Z",
+          "url": "https://www.instagram.com/p/DgUn7Dsj3E-/",
+          "visits": 7
+        }
+      ],
+      "price_max": 400,
+      "price_min": 200,
+      "rating": 4.7,
+      "rating_derived": false,
+      "rating_source": "born2eat_taiwan",
+      "reviews": {
+        "born2eat_taiwan": {
+          "extras": {},
+          "guide_stars": null,
+          "last_visit": "2026-11-29T10:32:58.000Z",
+          "post_count": 1,
+          "price_max": 400,
+          "price_min": 200,
+          "rating": 4.7,
+          "rating_axes": {},
+          "rating_derived": false,
+          "tagline": "從主菜到配菜和白飯都讓人滿意的定食小店，已回訪多次",
+          "tier": 4,
+          "visited_on": null,
+          "visits": 7
+        }
+      },
+      "serves_dinner": true,
+      "serves_lunch": true,
+      "tagline": "從主菜到配菜和白飯都讓人滿意的定食小店，已回訪多次",
+      "tier": 4,
+      "visits": 7
+    },
+    {
+      "accounts": [
+        "born2eat_taiwan"
+      ],
+      "address": "234新北市永和區永安里秀朗路一段102號",
+      "aka": [],
+      "business_status": "OPERATIONAL",
+      "categories": [
+        "小吃"
+      ],
+      "closed_days": 1,
+      "dinner_days": 6,
+      "from_roundup": true,
+      "guide_stars": null,
+      "id": "rv:海爺四號乾麵店",
+      "last_visit": "2026-11-26T09:50:05.000Z",
+      "lat": 25.0040019,
+      "lng": 121.51664430000001,
+      "location_tag": null,
+      "lunch_days": 6,
+      "name": "海爺四號乾麵店",
+      "place_id": "ChIJIwTvtuepQjQRE3JylVpylYY",
+      "post_count": 1,
+      "posts": [
+        {
+          "guide_stars": null,
+          "id": "4038834778035032430:rv:海爺四號乾麵店",
+          "likes": -1,
+          "price_max": null,
+          "price_min": null,
+          "rating": null,
+          "rating_axes": {},
+          "roundup": true,
+          "roundup_title": "雙北皮蛋麵地圖｜5家實吃心得",
+          "shortcode": "DgM0tT7RZFu",
+          "source_account": "born2eat_taiwan",
+          "tagline": null,
+          "timestamp": "2026-11-26T09:50:05.000Z",
+          "url": "https://www.instagram.com/p/DgM0tT7RZFu/",
+          "visits": null
+        }
+      ],
+      "price_max": null,
+      "price_min": null,
+      "rating": null,
+      "rating_derived": false,
+      "rating_source": null,
+      "reviews": {
+        "born2eat_taiwan": {
+          "extras": {},
+          "guide_stars": null,
+          "last_visit": "2026-11-26T09:50:05.000Z",
+          "post_count": 1,
+          "price_max": null,
+          "price_min": null,
+          "rating": null,
+          "rating_axes": {},
+          "rating_derived": false,
+          "tagline": null,
+          "tier": null,
+          "visited_on": null,
+          "visits": null
+        }
+      },
+      "serves_dinner": true,
+      "serves_lunch": true,
+      "tagline": null,
+      "tier": null,
+      "visits": null
+    },
+    {
+      "accounts": [
+        "born2eat_taiwan"
+      ],
+      "address": "105臺北市松山區新聚里南京東路五段250巷3號",
+      "aka": [],
+      "business_status": "OPERATIONAL",
+      "categories": [
+        "麵包烘焙",
+        "小吃"
+      ],
+      "closed_days": 0,
+      "dinner_days": 7,
+      "from_roundup": true,
+      "guide_stars": null,
+      "id": "rv:揉揉麵食館",
+      "last_visit": "2026-11-26T09:50:05.000Z",
+      "lat": 25.050486499999998,
+      "lng": 121.5660006,
+      "location_tag": null,
+      "lunch_days": 7,
+      "name": "揉揉麵食館",
+      "place_id": "ChIJm6sSZRyrQjQRTJjySfENM34",
+      "post_count": 1,
+      "posts": [
+        {
+          "guide_stars": null,
+          "id": "4038834778035032430:rv:揉揉麵食館",
+          "likes": -1,
+          "price_max": null,
+          "price_min": null,
+          "rating": null,
+          "rating_axes": {},
+          "roundup": true,
+          "roundup_title": "雙北皮蛋麵地圖｜5家實吃心得",
+          "shortcode": "DgM0tT7RZFu",
+          "source_account": "born2eat_taiwan",
+          "tagline": null,
+          "timestamp": "2026-11-26T09:50:05.000Z",
+          "url": "https://www.instagram.com/p/DgM0tT7RZFu/",
+          "visits": null
+        }
+      ],
+      "price_max": null,
+      "price_min": null,
+      "rating": null,
+      "rating_derived": false,
+      "rating_source": null,
+      "reviews": {
+        "born2eat_taiwan": {
+          "extras": {},
+          "guide_stars": null,
+          "last_visit": "2026-11-26T09:50:05.000Z",
+          "post_count": 1,
+          "price_max": null,
+          "price_min": null,
+          "rating": null,
+          "rating_axes": {},
+          "rating_derived": false,
+          "tagline": null,
+          "tier": null,
+          "visited_on": null,
+          "visits": null
+        }
+      },
+      "serves_dinner": true,
+      "serves_lunch": true,
+      "tagline": null,
+      "tier": null,
+      "visits": null
+    },
+    {
+      "accounts": [
+        "born2eat_taiwan"
+      ],
+      "address": "11462臺北市內湖區港富里內湖路一段737巷91號老皮麵店",
+      "aka": [],
+      "business_status": "OPERATIONAL",
+      "categories": [
+        "小吃"
+      ],
+      "closed_days": 1,
+      "dinner_days": 6,
+      "from_roundup": true,
+      "guide_stars": null,
+      "id": "rv:老皮の麵館",
+      "last_visit": "2026-11-26T09:50:05.000Z",
+      "lat": 25.0823519,
+      "lng": 121.5792727,
+      "location_tag": null,
+      "lunch_days": 6,
+      "name": "老皮の麵館",
+      "place_id": "ChIJZ1gVcsytQjQRRG9Ug5cvjPs",
+      "post_count": 1,
+      "posts": [
+        {
+          "guide_stars": null,
+          "id": "4038834778035032430:rv:老皮の麵館",
+          "likes": -1,
+          "price_max": null,
+          "price_min": null,
+          "rating": null,
+          "rating_axes": {},
+          "roundup": true,
+          "roundup_title": "雙北皮蛋麵地圖｜5家實吃心得",
+          "shortcode": "DgM0tT7RZFu",
+          "source_account": "born2eat_taiwan",
+          "tagline": null,
+          "timestamp": "2026-11-26T09:50:05.000Z",
+          "url": "https://www.instagram.com/p/DgM0tT7RZFu/",
+          "visits": null
+        }
+      ],
+      "price_max": null,
+      "price_min": null,
+      "rating": null,
+      "rating_derived": false,
+      "rating_source": null,
+      "reviews": {
+        "born2eat_taiwan": {
+          "extras": {},
+          "guide_stars": null,
+          "last_visit": "2026-11-26T09:50:05.000Z",
+          "post_count": 1,
+          "price_max": null,
+          "price_min": null,
+          "rating": null,
+          "rating_axes": {},
+          "rating_derived": false,
+          "tagline": null,
+          "tier": null,
+          "visited_on": null,
+          "visits": null
+        }
+      },
+      "serves_dinner": true,
+      "serves_lunch": true,
+      "tagline": null,
+      "tier": null,
+      "visits": null
+    },
+    {
+      "accounts": [
+        "born2eat_taiwan"
+      ],
+      "address": "235新北市永和區中安里永貞路282巷2號",
+      "aka": [],
+      "business_status": "OPERATIONAL",
+      "categories": [
+        "小吃"
+      ],
+      "closed_days": 0,
+      "dinner_days": 7,
+      "from_roundup": true,
+      "guide_stars": null,
+      "id": "rv:好霖居麵食館",
+      "last_visit": "2026-11-26T09:50:05.000Z",
+      "lat": 25.004124599999997,
+      "lng": 121.5133374,
+      "location_tag": null,
+      "lunch_days": 7,
+      "name": "好霖居麵食館",
+      "place_id": "ChIJBWihrBupQjQRFyjtKDGSc74",
+      "post_count": 1,
+      "posts": [
+        {
+          "guide_stars": null,
+          "id": "4038834778035032430:rv:好霖居麵食館",
+          "likes": -1,
+          "price_max": null,
+          "price_min": null,
+          "rating": null,
+          "rating_axes": {},
+          "roundup": true,
+          "roundup_title": "雙北皮蛋麵地圖｜5家實吃心得",
+          "shortcode": "DgM0tT7RZFu",
+          "source_account": "born2eat_taiwan",
+          "tagline": null,
+          "timestamp": "2026-11-26T09:50:05.000Z",
+          "url": "https://www.instagram.com/p/DgM0tT7RZFu/",
+          "visits": null
+        }
+      ],
+      "price_max": null,
+      "price_min": null,
+      "rating": null,
+      "rating_derived": false,
+      "rating_source": null,
+      "reviews": {
+        "born2eat_taiwan": {
+          "extras": {},
+          "guide_stars": null,
+          "last_visit": "2026-11-26T09:50:05.000Z",
+          "post_count": 1,
+          "price_max": null,
+          "price_min": null,
+          "rating": null,
+          "rating_axes": {},
+          "rating_derived": false,
+          "tagline": null,
+          "tier": null,
+          "visited_on": null,
+          "visits": null
+        }
+      },
+      "serves_dinner": true,
+      "serves_lunch": true,
+      "tagline": null,
+      "tier": null,
+      "visits": null
+    },
+    {
+      "accounts": [
+        "born2eat_taiwan"
+      ],
+      "address": "110臺北市信義區景聯里吳興街37號",
+      "aka": [],
+      "business_status": "OPERATIONAL",
+      "categories": [
+        "麵包烘焙",
+        "小吃"
+      ],
+      "closed_days": 2,
+      "dinner_days": 5,
+      "from_roundup": true,
+      "guide_stars": null,
+      "id": "rv:查記麵館",
+      "last_visit": "2026-11-26T09:50:05.000Z",
+      "lat": 25.0313235,
+      "lng": 121.5600635,
+      "location_tag": null,
+      "lunch_days": 5,
+      "name": "查記麵館",
+      "place_id": "ChIJf8ogi7WrQjQRnKwuPbJ3uDM",
+      "post_count": 1,
+      "posts": [
+        {
+          "guide_stars": null,
+          "id": "4038834778035032430:rv:查記麵館",
+          "likes": -1,
+          "price_max": null,
+          "price_min": null,
+          "rating": null,
+          "rating_axes": {},
+          "roundup": true,
+          "roundup_title": "雙北皮蛋麵地圖｜5家實吃心得",
+          "shortcode": "DgM0tT7RZFu",
+          "source_account": "born2eat_taiwan",
+          "tagline": null,
+          "timestamp": "2026-11-26T09:50:05.000Z",
+          "url": "https://www.instagram.com/p/DgM0tT7RZFu/",
+          "visits": null
+        }
+      ],
+      "price_max": null,
+      "price_min": null,
+      "rating": null,
+      "rating_derived": false,
+      "rating_source": null,
+      "reviews": {
+        "born2eat_taiwan": {
+          "extras": {},
+          "guide_stars": null,
+          "last_visit": "2026-11-26T09:50:05.000Z",
+          "post_count": 1,
+          "price_max": null,
+          "price_min": null,
+          "rating": null,
+          "rating_axes": {},
+          "rating_derived": false,
+          "tagline": null,
+          "tier": null,
+          "visited_on": null,
+          "visits": null
+        }
+      },
+      "serves_dinner": true,
+      "serves_lunch": true,
+      "tagline": null,
+      "tier": null,
+      "visits": null
+    },
+    {
+      "accounts": [
+        "jc_foodidi"
+      ],
+      "address": "106臺北市大安區車層里仁愛路四段345巷2弄11號",
+      "aka": [],
+      "business_status": "OPERATIONAL",
+      "categories": [
+        "壽司",
+        "日本料理",
+        "fine dining"
+      ],
+      "closed_days": 2,
+      "dinner_days": 5,
+      "from_roundup": false,
+      "guide_stars": null,
+      "id": "loc:175956958927198",
+      "last_visit": "2026-11-26T04:35:48.000Z",
+      "lat": 25.038568500000004,
+      "lng": 121.5534808,
+      "location_tag": "山葵Wasabi",
+      "lunch_days": 5,
+      "name": "山葵wasabi",
+      "place_id": "ChIJN5XUYQ-rQjQRQ7Y3uq91B4U",
+      "post_count": 1,
+      "posts": [
+        {
+          "id": "4038675542458725073",
+          "likes": 171,
+          "price_max": null,
+          "price_min": null,
+          "rating": 3.75,
+          "rating_axes": {
+            "revisit": 3.75,
+            "taste": 3.75
+          },
+          "shortcode": "DgMQgIPT3LR",
+          "source_account": "jc_foodidi",
+          "tagline": "東區創新的現代日本Omakase☺️",
+          "timestamp": "2026-11-26T04:35:48.000Z",
+          "url": "https://www.instagram.com/p/DgMQgIPT3LR/",
+          "visits": 1
+        }
+      ],
+      "price_max": null,
+      "price_min": null,
+      "rating": 3.75,
+      "rating_derived": false,
+      "rating_source": "jc_foodidi",
+      "reviews": {
+        "jc_foodidi": {
+          "extras": {
+            "address_text": "臺北市大安區仁愛路四段345巷2弄11號",
+            "hours_text": "週二到週六12:00-14:00 18:00-22:00（日一休）",
+            "phone": "02-27780086",
+            "visited_on": "2026-11-11"
+          },
+          "guide_stars": null,
+          "last_visit": "2026-11-26T04:35:48.000Z",
+          "post_count": 1,
+          "price_max": null,
+          "price_min": null,
+          "rating": 3.75,
+          "rating_axes": {
+            "revisit": 3.75,
+            "taste": 3.75
+          },
+          "rating_derived": false,
+          "tagline": "東區創新的現代日本Omakase☺️",
+          "tier": 1,
+          "visited_on": "2026-11-11",
+          "visits": 1
+        }
+      },
+      "serves_dinner": true,
+      "serves_lunch": true,
+      "tagline": "東區創新的現代日本Omakase☺️",
+      "tier": 1,
+      "visits": 1
+    },
+    {
+      "accounts": [
+        "born2eat_taiwan"
+      ],
+      "address": "10491臺北市中山區中吉里四平街45號",
+      "aka": [],
+      "business_status": "OPERATIONAL",
+      "categories": [
+        "火鍋"
+      ],
+      "closed_days": 0,
+      "dinner_days": 7,
+      "from_roundup": false,
+      "guide_stars": null,
+      "id": "loc:2060839323994897",
+      "last_visit": "2026-11-25T09:45:02.000Z",
+      "lat": 25.0537431,
+      "lng": 121.53230809999998,
+      "location_tag": "四平小館",
+      "lunch_days": 7,
+      "name": "四平小館",
+      "place_id": "ChIJPUaCx2CpQjQR1WHoOgjHAJ0",
+      "post_count": 1,
+      "posts": [
+        {
+          "id": "4038107578915301908",
+          "likes": -1,
+          "price_max": 1200,
+          "price_min": 800,
+          "rating": 4.4,
+          "rating_axes": {},
+          "shortcode": "DgKPXK-DyoU",
+          "source_account": "born2eat_taiwan",
+          "tagline": "價格親民的酸菜白肉鍋老店，湯頭酸度溫和",
+          "timestamp": "2026-11-25T09:45:02.000Z",
+          "url": "https://www.instagram.com/p/DgKPXK-DyoU/",
+          "visits": 1
+        }
+      ],
+      "price_max": 1200,
+      "price_min": 800,
+      "rating": 4.4,
+      "rating_derived": false,
+      "rating_source": "born2eat_taiwan",
+      "reviews": {
+        "born2eat_taiwan": {
+          "extras": {},
+          "guide_stars": null,
+          "last_visit": "2026-11-25T09:45:02.000Z",
+          "post_count": 1,
+          "price_max": 1200,
+          "price_min": 800,
+          "rating": 4.4,
+          "rating_axes": {},
+          "rating_derived": false,
+          "tagline": "價格親民的酸菜白肉鍋老店，湯頭酸度溫和",
+          "tier": 2,
+          "visited_on": null,
+          "visits": 1
+        }
+      },
+      "serves_dinner": true,
+      "serves_lunch": true,
+      "tagline": "價格親民的酸菜白肉鍋老店，湯頭酸度溫和",
+      "tier": 2,
+      "visits": 1
+    },
+    {
+      "accounts": [
+        "born2eat_taiwan"
+      ],
+      "address": "111臺北市士林區舊佳里美德街74號",
+      "aka": [
+        "第二人生咖啡館士林店 Second Life Coffee Plus"
+      ],
+      "business_status": "OPERATIONAL",
+      "categories": [
+        "早午餐"
+      ],
+      "closed_days": 1,
+      "dinner_days": 0,
+      "from_roundup": false,
+      "guide_stars": null,
+      "id": "loc:107130635683326",
+      "last_visit": "2026-11-22T09:45:01.000Z",
+      "lat": 25.095782399999997,
+      "lng": 121.5251466,
+      "location_tag": "第二人生咖啡館士林店 Second Life Coffee Plus",
+      "lunch_days": 6,
+      "name": "第二人生咖啡館士林店",
+      "place_id": "ChIJdeVTvFyvQjQRc4pooOFuA90",
+      "post_count": 1,
+      "posts": [
+        {
+          "id": "4035933142812408599",
+          "likes": -1,
+          "price_max": 500,
+          "price_min": 350,
+          "rating": 4.3,
+          "rating_axes": {},
+          "shortcode": "DgCg89ijzsX",
+          "source_account": "born2eat_taiwan",
+          "tagline": "餐點精緻、擺盤用心的士林早午餐",
+          "timestamp": "2026-11-22T09:45:01.000Z",
+          "url": "https://www.instagram.com/p/DgCg89ijzsX/",
+          "visits": 1
+        }
+      ],
+      "price_max": 500,
+      "price_min": 350,
+      "rating": 4.3,
+      "rating_derived": false,
+      "rating_source": "born2eat_taiwan",
+      "reviews": {
+        "born2eat_taiwan": {
+          "extras": {},
+          "guide_stars": null,
+          "last_visit": "2026-11-22T09:45:01.000Z",
+          "post_count": 1,
+          "price_max": 500,
+          "price_min": 350,
+          "rating": 4.3,
+          "rating_axes": {},
+          "rating_derived": false,
+          "tagline": "餐點精緻、擺盤用心的士林早午餐",
+          "tier": 1,
+          "visited_on": null,
+          "visits": 1
+        }
+      },
+      "serves_dinner": false,
+      "serves_lunch": true,
+      "tagline": "餐點精緻、擺盤用心的士林早午餐",
+      "tier": 1,
+      "visits": 1
+    },
+    {
+      "accounts": [
+        "born2eat_taiwan"
+      ],
+      "address": "103臺北市大同區延平里保安街84號",
+      "aka": [
+        "老撈麻辣鍋 x 順天外科醫院 大稻埕店"
+      ],
+      "business_status": "OPERATIONAL",
+      "categories": [
+        "火鍋"
+      ],
+      "closed_days": 0,
+      "dinner_days": 7,
+      "from_roundup": false,
+      "guide_stars": null,
+      "id": "loc:907317395807070",
+      "last_visit": "2026-11-20T09:50:06.000Z",
+      "lat": 25.058895099999997,
+      "lng": 121.511918,
+      "location_tag": "老撈麻辣鍋 x 順天外科醫院 大稻埕店",
+      "lunch_days": 7,
+      "name": "老撈麻辣火鍋鴛鴦火鍋 大稻埕店",
+      "place_id": "ChIJUd3VhlWpQjQRD93Ne2iPWwI",
+      "post_count": 1,
+      "posts": [
+        {
+          "id": "4034486186403164781",
+          "likes": -1,
+          "price_max": 1000,
+          "price_min": 800,
+          "rating": 4.4,
+          "rating_axes": {},
+          "shortcode": "Df9X8-Xx_Jt",
+          "source_account": "born2eat_taiwan",
+          "tagline": "主打「新派火鍋及私房料理」，麻辣香鍋鴨很有特色",
+          "timestamp": "2026-11-20T09:50:06.000Z",
+          "url": "https://www.instagram.com/p/Df9X8-Xx_Jt/",
+          "visits": 1
+        }
+      ],
+      "price_max": 1000,
+      "price_min": 800,
+      "rating": 4.4,
+      "rating_derived": false,
+      "rating_source": "born2eat_taiwan",
+      "reviews": {
+        "born2eat_taiwan": {
+          "extras": {},
+          "guide_stars": null,
+          "last_visit": "2026-11-20T09:50:06.000Z",
+          "post_count": 1,
+          "price_max": 1000,
+          "price_min": 800,
+          "rating": 4.4,
+          "rating_axes": {},
+          "rating_derived": false,
+          "tagline": "主打「新派火鍋及私房料理」，麻辣香鍋鴨很有特色",
+          "tier": 2,
+          "visited_on": null,
+          "visits": 1
+        }
+      },
+      "serves_dinner": true,
+      "serves_lunch": true,
+      "tagline": "主打「新派火鍋及私房料理」，麻辣香鍋鴨很有特色",
+      "tier": 2,
+      "visits": 1
+    },
+    {
+      "accounts": [
+        "jc_foodidi"
+      ],
+      "address": "3-chōme-1-23 Maizuru, Chuo Ward, Fukuoka, 810-0073日本",
+      "aka": [],
+      "business_status": "OPERATIONAL",
+      "categories": [
+        "燒肉"
+      ],
+      "closed_days": 0,
+      "dinner_days": 7,
+      "from_roundup": false,
+      "guide_stars": null,
+      "id": "loc:996634138957312",
+      "last_visit": "2026-11-20T04:32:28.000Z",
+      "lat": 33.5904759,
+      "lng": 130.38926469999998,
+      "location_tag": "泰元別館",
+      "lunch_days": 0,
+      "name": "泰元別館",
+      "place_id": "ChIJPQIDOSiSQTURfJNNe8Dgmpg",
+      "post_count": 1,
+      "posts": [
+        {
+          "id": "4034317377482655299",
+          "likes": 168,
+          "price_max": null,
+          "price_min": null,
+          "rating": 4.0,
+          "rating_axes": {
+            "revisit": 4.0,
+            "taste": 4.0
+          },
+          "shortcode": "Df8xke0CgZD",
+          "source_account": "jc_foodidi",
+          "tagline": "福岡超美味的百名店和牛燒肉 😀",
+          "timestamp": "2026-11-20T04:32:28.000Z",
+          "url": "https://www.instagram.com/p/Df8xke0CgZD/",
+          "visits": null
+        }
+      ],
+      "price_max": null,
+      "price_min": null,
+      "rating": 4.0,
+      "rating_derived": false,
+      "rating_source": "jc_foodidi",
+      "reviews": {
+        "jc_foodidi": {
+          "extras": {
+            "address_text": "福岡県福岡市中央区舞鶴３丁目１−23",
+            "hours_text": "週一到週日 17:00-22:00",
+            "phone": "+81 92 752 1567",
+            "visited_on": "2026-09-27"
+          },
+          "guide_stars": null,
+          "last_visit": "2026-11-20T04:32:28.000Z",
+          "post_count": 1,
+          "price_max": null,
+          "price_min": null,
+          "rating": 4.0,
+          "rating_axes": {
+            "revisit": 4.0,
+            "taste": 4.0
+          },
+          "rating_derived": false,
+          "tagline": "福岡超美味的百名店和牛燒肉 😀",
+          "tier": 2,
+          "visited_on": "2026-09-27",
+          "visits": 1
+        }
+      },
+      "serves_dinner": true,
+      "serves_lunch": false,
+      "tagline": "福岡超美味的百名店和牛燒肉 😀",
+      "tier": 2,
+      "visits": 1
+    },
     {
       "accounts": [
         "born2eat_taiwan"
@@ -232,7 +1083,7 @@
       "posts": [
         {
           "id": "4029412644385433172",
-          "likes": 357,
+          "likes": 412,
           "price_max": 1000,
           "price_min": 700,
           "rating": 4.9,
@@ -509,7 +1360,7 @@
       "posts": [
         {
           "id": "4027960353186845596",
-          "likes": 365,
+          "likes": 440,
           "price_max": 2200,
           "price_min": 2200,
           "rating": 4.5,
@@ -580,7 +1431,7 @@
       "posts": [
         {
           "id": "4026501131295197103",
-          "likes": 449,
+          "likes": 510,
           "price_max": 800,
           "price_min": 600,
           "rating": 4.5,
@@ -594,7 +1445,7 @@
         },
         {
           "id": "4020567677357263690",
-          "likes": 162,
+          "likes": 165,
           "price_max": null,
           "price_min": null,
           "rating": 4.0,
@@ -711,7 +1562,7 @@
       "posts": [
         {
           "id": "4025068913783939583",
-          "likes": 218,
+          "likes": 234,
           "price_max": 10800,
           "price_min": 10800,
           "rating": 4.3,
@@ -807,7 +1658,7 @@
       "posts": [
         {
           "id": "4023605624449205140",
-          "likes": 321,
+          "likes": 343,
           "price_max": 1200,
           "price_min": 800,
           "rating": 4.3,
@@ -877,7 +1728,7 @@
       "posts": [
         {
           "id": "4022167546413170568",
-          "likes": 248,
+          "likes": 254,
           "price_max": 5000,
           "price_min": 3500,
           "rating": 4.3,
@@ -1082,7 +1933,7 @@
       "posts": [
         {
           "id": "4016359069375751401",
-          "likes": 507,
+          "likes": 510,
           "price_max": 600,
           "price_min": 400,
           "rating": 4.6,
@@ -1152,7 +2003,7 @@
       "posts": [
         {
           "id": "4015501273864176761",
-          "likes": 116,
+          "likes": 109,
           "price_max": null,
           "price_min": null,
           "rating": 4.0,
@@ -1235,7 +2086,7 @@
       "posts": [
         {
           "id": "4018388072437568504",
-          "likes": 128,
+          "likes": 120,
           "price_max": null,
           "price_min": null,
           "rating": 4.0,
@@ -1346,7 +2197,7 @@
       "posts": [
         {
           "id": "4014031559963134783",
-          "likes": 205,
+          "likes": 178,
           "price_max": null,
           "price_min": null,
           "rating": 4.25,
@@ -1428,7 +2279,7 @@
       "posts": [
         {
           "id": "4013464942447392306",
-          "likes": 211,
+          "likes": 210,
           "price_max": 2680,
           "price_min": 2680,
           "rating": 4.3,
@@ -1555,7 +2406,7 @@
         },
         {
           "id": "4005350435237790556",
-          "likes": 294,
+          "likes": 289,
           "price_max": null,
           "price_min": null,
           "rating": 4.25,
@@ -1666,7 +2517,7 @@
         {
           "guide_stars": null,
           "id": "4007669305004984434:rv:白金茶房圖25",
-          "likes": 809,
+          "likes": 811,
           "price_max": null,
           "price_min": null,
           "rating": 4.75,
@@ -1737,7 +2588,7 @@
         {
           "guide_stars": null,
           "id": "4007669305004984434:rv:十魚十色",
-          "likes": 809,
+          "likes": 811,
           "price_max": null,
           "price_min": null,
           "rating": 5.0,
@@ -1807,7 +2658,7 @@
         {
           "guide_stars": null,
           "id": "4007669305004984434:rv:dacomecca圖1011",
-          "likes": 809,
+          "likes": 811,
           "price_max": null,
           "price_min": null,
           "rating": 4.0,
@@ -1879,7 +2730,7 @@
         {
           "guide_stars": null,
           "id": "4007669305004984434:rv:tanya博多",
-          "likes": 809,
+          "likes": 811,
           "price_max": null,
           "price_min": null,
           "rating": 4.25,
@@ -1951,7 +2802,7 @@
       "posts": [
         {
           "id": "4006296833277894254",
-          "likes": 202,
+          "likes": 200,
           "price_max": null,
           "price_min": null,
           "rating": 3.75,
@@ -2495,7 +3346,7 @@
       "posts": [
         {
           "id": "3997522182909418606",
-          "likes": 685,
+          "likes": 686,
           "price_max": 350,
           "price_min": 250,
           "rating": 4.5,
@@ -2581,7 +3432,7 @@
         },
         {
           "id": "3983599270443703946",
-          "likes": 249,
+          "likes": 245,
           "price_max": null,
           "price_min": null,
           "rating": 3.75,
@@ -2827,7 +3678,7 @@
         },
         {
           "id": "3985931023904905612",
-          "likes": 239,
+          "likes": 238,
           "price_max": 2500,
           "price_min": 2500,
           "rating": 4.9,
@@ -3462,7 +4313,7 @@
         },
         {
           "id": "3971515503839490941",
-          "likes": 176,
+          "likes": 175,
           "price_max": null,
           "price_min": null,
           "rating": 4.5,
@@ -4159,7 +5010,7 @@
       "posts": [
         {
           "id": "3982129968691763453",
-          "likes": 193,
+          "likes": 192,
           "price_max": null,
           "price_min": null,
           "rating": 3.0,
@@ -4176,7 +5027,7 @@
         },
         {
           "id": "3977935276348296296",
-          "likes": 292,
+          "likes": 295,
           "price_max": 1500,
           "price_min": 1200,
           "rating": 4.4,
@@ -4517,7 +5368,7 @@
       "posts": [
         {
           "id": "3973629606032799999",
-          "likes": 541,
+          "likes": 540,
           "price_max": 400,
           "price_min": 200,
           "rating": 4.3,
@@ -4686,7 +5537,7 @@
         },
         {
           "id": "3964967800309522615",
-          "likes": 216,
+          "likes": 215,
           "price_max": null,
           "price_min": null,
           "rating": 3.75,
@@ -4703,7 +5554,7 @@
         },
         {
           "id": "3955324648124479045",
-          "likes": 460,
+          "likes": 456,
           "price_max": null,
           "price_min": null,
           "rating": 3.75,
@@ -4798,7 +5649,7 @@
       "posts": [
         {
           "id": "3969866635536131560",
-          "likes": 289,
+          "likes": 283,
           "price_max": null,
           "price_min": null,
           "rating": 3.75,
@@ -5119,7 +5970,7 @@
         },
         {
           "id": "3953149893925652433",
-          "likes": 268,
+          "likes": 260,
           "price_max": null,
           "price_min": null,
           "rating": 4.0,
@@ -5487,7 +6338,7 @@
       "posts": [
         {
           "id": "3957500712087032197",
-          "likes": 226,
+          "likes": 222,
           "price_max": null,
           "price_min": null,
           "rating": 4.0,
@@ -5600,7 +6451,7 @@
         },
         {
           "id": "3951910023487915064",
-          "likes": 358,
+          "likes": 356,
           "price_max": null,
           "price_min": null,
           "rating": 4.0,
@@ -5676,9 +6527,10 @@
       "aka": [],
       "business_status": "OPERATIONAL",
       "categories": [
+        "居酒屋",
+        "燒肉",
         "日本料理",
         "燒烤",
-        "居酒屋",
         "天婦羅",
         "丼飯定食"
       ],
@@ -5694,8 +6546,25 @@
       "lunch_days": 0,
       "name": "破壞者珈琲食堂",
       "place_id": "ChIJz1T2tG6rQjQRKHE78TizCxg",
-      "post_count": 5,
+      "post_count": 6,
       "posts": [
+        {
+          "id": "4036720161763568113",
+          "likes": -1,
+          "price_max": null,
+          "price_min": null,
+          "rating": 4.0,
+          "rating_axes": {
+            "revisit": 4.0,
+            "taste": 4.0
+          },
+          "shortcode": "DgFT5mDkynx",
+          "source_account": "jc_foodidi",
+          "tagline": "簡單有內斂的燒鳥小料理😀",
+          "timestamp": "2026-11-23T11:49:24.000Z",
+          "url": "https://www.instagram.com/p/DgFT5mDkynx/",
+          "visits": 3
+        },
         {
           "id": "3960401597905980313",
           "likes": -1,
@@ -5729,7 +6598,7 @@
         },
         {
           "id": "3937209997662784361",
-          "likes": 238,
+          "likes": 236,
           "price_max": null,
           "price_min": null,
           "rating": 4.0,
@@ -5799,11 +6668,11 @@
             "address_text": "臺北市松山區八德路二段366巷27號",
             "hours_text": "週二到週六 18:00-23:00",
             "phone": "02-23751585",
-            "visited_on": "2026-08-04"
+            "visited_on": "2026-11-14"
           },
           "guide_stars": null,
-          "last_visit": "2026-08-10T04:38:02.000Z",
-          "post_count": 2,
+          "last_visit": "2026-11-23T11:49:24.000Z",
+          "post_count": 3,
           "price_max": null,
           "price_min": null,
           "rating": 4.0,
@@ -5812,10 +6681,10 @@
             "taste": 4.0
           },
           "rating_derived": false,
-          "tagline": "下班後最療癒的行程，就是來一輪燒鳥補充幸福感😀",
+          "tagline": "簡單有內斂的燒鳥小料理😀",
           "tier": 2,
-          "visited_on": "2026-08-04",
-          "visits": 2
+          "visited_on": "2026-11-14",
+          "visits": 3
         }
       },
       "serves_dinner": true,
@@ -6078,7 +6947,7 @@
         },
         {
           "id": "3936479720363676471",
-          "likes": 331,
+          "likes": 324,
           "price_max": null,
           "price_min": null,
           "rating": 4.0,
@@ -6174,7 +7043,7 @@
       "posts": [
         {
           "id": "3945902897066018215",
-          "likes": 291,
+          "likes": 282,
           "price_max": null,
           "price_min": null,
           "rating": 3.75,
@@ -6561,7 +7430,7 @@
         },
         {
           "id": "3934331864127249467",
-          "likes": 325,
+          "likes": 312,
           "price_max": null,
           "price_min": null,
           "rating": 4.0,
@@ -6660,7 +7529,7 @@
       "posts": [
         {
           "id": "4000278785282578771",
-          "likes": 1197,
+          "likes": 1199,
           "price_max": null,
           "price_min": null,
           "rating": 4.0,
@@ -6800,7 +7669,7 @@
         },
         {
           "id": "3932858460027067813",
-          "likes": 388,
+          "likes": 381,
           "price_max": null,
           "price_min": null,
           "rating": 4.0,
@@ -7511,7 +8380,7 @@
       "posts": [
         {
           "id": "3927781903776559412",
-          "likes": 291,
+          "likes": 284,
           "price_max": null,
           "price_min": null,
           "rating": 3.75,
@@ -7695,7 +8564,7 @@
       "posts": [
         {
           "id": "3926334240002417088",
-          "likes": 270,
+          "likes": 264,
           "price_max": null,
           "price_min": null,
           "rating": 3.75,
@@ -7847,7 +8716,7 @@
       "posts": [
         {
           "id": "3925100453394390387",
-          "likes": 248,
+          "likes": 247,
           "price_max": null,
           "price_min": null,
           "rating": 3.75,
@@ -12160,7 +13029,7 @@
       "posts": [
         {
           "id": "3948078397985161296",
-          "likes": 147,
+          "likes": 148,
           "price_max": null,
           "price_min": null,
           "rating": 3.75,
@@ -39006,7 +39875,9 @@
         "jc_foodidi"
       ],
       "address": "103臺北市大同區建明里華陰街227巷2號",
-      "aka": [],
+      "aka": [
+        "台北車站"
+      ],
       "business_status": "OPERATIONAL",
       "categories": [
         "台菜",
@@ -39027,8 +39898,25 @@
       "lunch_days": 6,
       "name": "元味料理",
       "place_id": "ChIJwUAi9vapQjQRkHT_qA280kA",
-      "post_count": 3,
+      "post_count": 4,
       "posts": [
+        {
+          "id": "4041068445542090529",
+          "likes": -1,
+          "price_max": null,
+          "price_min": null,
+          "rating": 4.5,
+          "rating_axes": {
+            "revisit": 4.5,
+            "taste": 4.5
+          },
+          "shortcode": "DgUwlc5k4ch",
+          "source_account": "jc_foodidi",
+          "tagline": "功夫極佳細膩美味台菜😀",
+          "timestamp": "2026-11-29T11:48:40.000Z",
+          "url": "https://www.instagram.com/p/DgUwlc5k4ch/",
+          "visits": 3
+        },
         {
           "id": "3644448468497824827",
           "likes": 202,
@@ -39104,11 +39992,11 @@
             "address_text": "台北市大同區華陰街227巷2號",
             "hours_text": "週一到週六 12:00-15:00",
             "phone": "02-25590721",
-            "visited_on": "2025-05-30"
+            "visited_on": "2026-11-14"
           },
           "guide_stars": null,
-          "last_visit": "2025-05-31T06:17:33.000Z",
-          "post_count": 2,
+          "last_visit": "2026-11-29T11:48:40.000Z",
+          "post_count": 3,
           "price_max": null,
           "price_min": null,
           "rating": 4.5,
@@ -39117,10 +40005,10 @@
             "taste": 4.5
           },
           "rating_derived": false,
-          "tagline": "細膩調味的美味台菜😋",
+          "tagline": "功夫極佳細膩美味台菜😀",
           "tier": 3,
-          "visited_on": "2025-05-30",
-          "visits": 2
+          "visited_on": "2026-11-14",
+          "visits": 3
         }
       },
       "serves_dinner": false,

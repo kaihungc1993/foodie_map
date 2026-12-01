@@ -2014,6 +2014,19 @@
     "status": "OK",
     "version": 3
   },
+  "107130635683326": {
+    "formatted_address": "111臺北市士林區舊佳里美德街74號",
+    "lat": 25.095782399999997,
+    "lng": 121.5251466,
+    "low_confidence": false,
+    "matched_name": "第二人生咖啡館士林店",
+    "place_id": "ChIJdeVTvFyvQjQRc4pooOFuA90",
+    "query": "第二人生咖啡館士林店 Second Life Coffee Plus 台北",
+    "score": 1.0,
+    "source": "places",
+    "status": "OK",
+    "version": 3
+  },
   "107156035639545": {
     "formatted_address": "105臺北市松山區吉仁里延吉街30巷12號1樓",
     "lat": 25.0462986,
@@ -4237,6 +4250,19 @@
     "status": "OK",
     "version": 3
   },
+  "175956958927198": {
+    "formatted_address": "106臺北市大安區車層里仁愛路四段345巷2弄11號",
+    "lat": 25.038568500000004,
+    "lng": 121.5534808,
+    "low_confidence": false,
+    "matched_name": "山葵wasabi",
+    "place_id": "ChIJN5XUYQ-rQjQRQ7Y3uq91B4U",
+    "query": "臺北市大安區仁愛路四段345巷2弄11號",
+    "score": 1.0,
+    "source": "places-address",
+    "status": "OK",
+    "version": 3
+  },
   "176091599771811": {
     "formatted_address": "104臺北市中山區正義里林森北路119巷20號",
     "lat": 25.0505379,
@@ -4714,6 +4740,19 @@
     "place_id": "ChIJvZJNMROtQjQRRPz270eqznc",
     "query": "天鍋宴 西湖店 西湖站",
     "score": 0.9230769230769231,
+    "source": "places",
+    "status": "OK",
+    "version": 3
+  },
+  "2060839323994897": {
+    "formatted_address": "10491臺北市中山區中吉里四平街45號",
+    "lat": 25.0537431,
+    "lng": 121.53230809999998,
+    "low_confidence": false,
+    "matched_name": "四平小館",
+    "place_id": "ChIJPUaCx2CpQjQR1WHoOgjHAJ0",
+    "query": "四平小館 台北",
+    "score": 1.0,
     "source": "places",
     "status": "OK",
     "version": 3
@@ -5797,6 +5836,19 @@
     "status": "OK",
     "version": 3
   },
+  "278747271980839": {
+    "formatted_address": "103臺北市大同區朝陽里延平北路二段93號",
+    "lat": 25.0564572,
+    "lng": 121.5117193,
+    "low_confidence": false,
+    "matched_name": "叁壹居酒屋Izakaya",
+    "place_id": "ChIJ64f1pcepQjQR98aluL4ktvY",
+    "query": "叁壹居酒屋Izakaya 台北",
+    "score": 1.0,
+    "source": "places",
+    "status": "OK",
+    "version": 3
+  },
   "281347718": {
     "formatted_address": "106臺北市大安區德安里仁愛路四段48巷30-2號",
     "lat": 25.0362875,
@@ -5948,6 +6000,19 @@
     "matched_name": "THE FLOW",
     "place_id": "ChIJQ1PE-zWpQjQR5Zub1pjM4eI",
     "query": "The FLOW 中山區",
+    "score": 1.0,
+    "source": "places",
+    "status": "OK",
+    "version": 3
+  },
+  "296291050228944": {
+    "formatted_address": "104臺北市中山區江山里錦州街396號",
+    "lat": 25.0601126,
+    "lng": 121.54139399999998,
+    "low_confidence": false,
+    "matched_name": "禾盛小料理-錦州店",
+    "place_id": "ChIJV0Ziu6erQjQRxuv1kPvmd_c",
+    "query": "禾盛小料理 台北",
     "score": 1.0,
     "source": "places",
     "status": "OK",
@@ -8176,6 +8241,19 @@
     "status": "OK",
     "version": 3
   },
+  "907317395807070": {
+    "formatted_address": "103臺北市大同區延平里保安街84號",
+    "lat": 25.058895099999997,
+    "lng": 121.511918,
+    "low_confidence": false,
+    "matched_name": "老撈麻辣火鍋鴛鴦火鍋(Spicy Hot Pot)(マーラー鍋) 順天外科醫院 大稻埕店",
+    "place_id": "ChIJUd3VhlWpQjQRD93Ne2iPWwI",
+    "query": "老撈麻辣鍋 x 順天外科醫院 大稻埕店",
+    "score": 0.5714285714285714,
+    "source": "places",
+    "status": "OK",
+    "version": 3
+  },
   "911127538755677": {
     "formatted_address": "231新北市新店區公崙里安康路二段85巷2號",
     "lat": 24.9627043,
@@ -8420,6 +8498,19 @@
     "query": "玉喜飯店 東區",
     "score": 1.0,
     "source": "places",
+    "status": "OK",
+    "version": 3
+  },
+  "996634138957312": {
+    "formatted_address": "3-chōme-1-23 Maizuru, Chuo Ward, Fukuoka, 810-0073日本",
+    "lat": 33.5904759,
+    "lng": 130.38926469999998,
+    "low_confidence": false,
+    "matched_name": "泰元 別館",
+    "place_id": "ChIJPQIDOSiSQTURfJNNe8Dgmpg",
+    "query": "福岡県福岡市中央区舞鶴３丁目１−23",
+    "score": 1.0,
+    "source": "places-address",
     "status": "OK",
     "version": 3
   },
@@ -9275,6 +9366,19 @@
     "status": "OK",
     "version": 3
   },
+  "rv:好霖居麵食館": {
+    "formatted_address": "235新北市永和區中安里永貞路282巷2號",
+    "lat": 25.004124599999997,
+    "lng": 121.5133374,
+    "low_confidence": false,
+    "matched_name": "好霖居麵食館",
+    "place_id": "ChIJBWihrBupQjQRFyjtKDGSc74",
+    "query": "好霖居麵食館 永和",
+    "score": 1.0,
+    "source": "places",
+    "status": "OK",
+    "version": 3
+  },
   "rv:嵩sung": {
     "formatted_address": "106臺北市大安區華聲里延吉街131巷35號在萊爾富右手邊",
     "lat": 25.0430657,
@@ -9284,6 +9388,19 @@
     "place_id": "ChIJl92ABjKrQjQRUGV4VQcIRaQ",
     "query": "嵩SUNG 台北",
     "score": 0.625,
+    "source": "places",
+    "status": "OK",
+    "version": 3
+  },
+  "rv:揉揉麵食館": {
+    "formatted_address": "105臺北市松山區新聚里南京東路五段250巷3號",
+    "lat": 25.050486499999998,
+    "lng": 121.5660006,
+    "low_confidence": false,
+    "matched_name": "揉揉麵食館",
+    "place_id": "ChIJm6sSZRyrQjQRTJjySfENM34",
+    "query": "揉揉麵食館 松山",
+    "score": 1.0,
     "source": "places",
     "status": "OK",
     "version": 3
@@ -9379,6 +9496,19 @@
     "status": "OK",
     "version": 3
   },
+  "rv:查記麵館": {
+    "formatted_address": "110臺北市信義區景聯里吳興街37號",
+    "lat": 25.0313235,
+    "lng": 121.5600635,
+    "low_confidence": false,
+    "matched_name": "查記麵館",
+    "place_id": "ChIJf8ogi7WrQjQRnKwuPbJ3uDM",
+    "query": "查記麵館 信義",
+    "score": 1.0,
+    "source": "places",
+    "status": "OK",
+    "version": 3
+  },
   "rv:樂魚料亭": {
     "formatted_address": "320桃園市中壢區中壢里中正路302巷6號1樓",
     "lat": 24.9552554,
@@ -9387,6 +9517,19 @@
     "matched_name": "樂魚料亭",
     "place_id": "ChIJf663LTQjaDQRpBk7eTVHKBE",
     "query": "樂魚料亭 桃園中壢",
+    "score": 1.0,
+    "source": "places",
+    "status": "OK",
+    "version": 3
+  },
+  "rv:海爺四號乾麵店": {
+    "formatted_address": "234新北市永和區永安里秀朗路一段102號",
+    "lat": 25.0040019,
+    "lng": 121.51664430000001,
+    "low_confidence": false,
+    "matched_name": "海爺四號乾麵店(秀朗店）",
+    "place_id": "ChIJIwTvtuepQjQRE3JylVpylYY",
+    "query": "海爺四號乾麵店 永和",
     "score": 1.0,
     "source": "places",
     "status": "OK",
@@ -9492,6 +9635,19 @@
     "place_id": "ChIJ01uXlLipQjQRgjs6N5giqsM",
     "query": "絢鳥 炭火燒鳥 在地",
     "score": 0.3684210526315789,
+    "source": "places",
+    "status": "OK",
+    "version": 3
+  },
+  "rv:老皮の麵館": {
+    "formatted_address": "11462臺北市內湖區港富里內湖路一段737巷91號老皮麵店",
+    "lat": 25.0823519,
+    "lng": 121.5792727,
+    "low_confidence": false,
+    "matched_name": "老皮の麵館",
+    "place_id": "ChIJZ1gVcsytQjQRRG9Ug5cvjPs",
+    "query": "老皮の麵館 內湖",
+    "score": 1.0,
     "source": "places",
     "status": "OK",
     "version": 3
@@ -9870,6 +10026,19 @@
     "query": "丰清揚小吃店 排隊",
     "score": 1.0,
     "source": "places",
+    "status": "OK",
+    "version": 3
+  },
+  "元味料理": {
+    "formatted_address": "103臺北市大同區建明里華陰街227巷2號",
+    "lat": 25.0507827,
+    "lng": 121.51412089999998,
+    "low_confidence": false,
+    "matched_name": "元味料理",
+    "place_id": "ChIJwUAi9vapQjQRkHT_qA280kA",
+    "query": "台北市大同區華陰街227巷2號",
+    "score": 1.0,
+    "source": "places-address",
     "status": "OK",
     "version": 3
   },

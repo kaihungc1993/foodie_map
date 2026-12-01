@@ -60437,5 +60437,580 @@
     "rating": 4.4,
     "tagline": "許多人戲稱為「被啤酒耽誤的漢堡店」，美式漢堡爽度極高",
     "visits": 1
+  },
+  "4034317377482655299": {
+    "dishes": [
+      {
+        "favourite": false,
+        "name": "上等鹽味薄切牛舌",
+        "price": 1700
+      },
+      {
+        "favourite": false,
+        "name": "菲力牛排",
+        "price": 4000
+      },
+      {
+        "favourite": false,
+        "name": "幻之牛五花",
+        "price": 3000
+      },
+      {
+        "favourite": false,
+        "name": "特選橫隔膜",
+        "price": 2900
+      },
+      {
+        "favourite": false,
+        "name": "牛臀肉",
+        "price": 2500
+      },
+      {
+        "favourite": false,
+        "name": "牛肩胛肉",
+        "price": 2000
+      },
+      {
+        "favourite": false,
+        "name": "牛尾湯",
+        "price": 1200
+      },
+      {
+        "favourite": false,
+        "name": "韓式冷麵",
+        "price": 1100
+      },
+      {
+        "favourite": false,
+        "name": "蔬菜拼盤",
+        "price": 1000
+      },
+      {
+        "favourite": false,
+        "name": "韓式泡菜拼盤",
+        "price": 1000
+      },
+      {
+        "favourite": false,
+        "name": "烤大蒜",
+        "price": 600
+      },
+      {
+        "favourite": false,
+        "name": "白飯",
+        "price": 300
+      }
+    ],
+    "extras": {
+      "address_text": "福岡県福岡市中央区舞鶴３丁目１−23",
+      "hours_text": "週一到週日 17:00-22:00",
+      "phone": "+81 92 752 1567",
+      "visited_on": "2026-09-27"
+    },
+    "llm": {
+      "categories": [
+        "燒肉"
+      ],
+      "is_restaurant": true
+    },
+    "name": "泰元別館",
+    "parser": "jc_foodidi",
+    "parser_version": 1,
+    "pin_count": 0,
+    "price_max": null,
+    "price_min": null,
+    "rating": 4.0,
+    "rating_axes": {
+      "revisit": 4.0,
+      "taste": 4.0
+    },
+    "tagline": "福岡超美味的百名店和牛燒肉 😀",
+    "visits": null
+  },
+  "4034486186403164781": {
+    "dishes": [
+      {
+        "favourite": true,
+        "name": "麻辣香鍋鴨-小份（1080）"
+      },
+      {
+        "favourite": true,
+        "name": "拍黃瓜（160）"
+      },
+      {
+        "favourite": false,
+        "name": "黃牛胸肉（520）"
+      },
+      {
+        "favourite": false,
+        "name": "老撈滑魚（280）"
+      },
+      {
+        "favourite": false,
+        "name": "土耕茼蒿（冬季限定）（100）"
+      },
+      {
+        "favourite": true,
+        "name": "Prime無骨牛小排（680）"
+      },
+      {
+        "favourite": true,
+        "name": "滷三拼（450）"
+      },
+      {
+        "favourite": false,
+        "name": "甜菊葉紫蘇酸梅汁（120）"
+      },
+      {
+        "favourite": false,
+        "name": "礦泉水-小（30）"
+      },
+      {
+        "favourite": false,
+        "name": "四季春茶-無糖（120）"
+      }
+    ],
+    "extras": {},
+    "llm": {
+      "categories": [
+        "火鍋"
+      ],
+      "is_restaurant": true
+    },
+    "name": "老撈麻辣火鍋鴛鴦火鍋 大稻埕店",
+    "parser": "born2eat_taiwan",
+    "parser_version": 1,
+    "pin_count": 1,
+    "price_max": 1000,
+    "price_min": 800,
+    "rating": 4.4,
+    "tagline": "主打「新派火鍋及私房料理」，麻辣香鍋鴨很有特色",
+    "visits": 1
+  },
+  "4035933142812408599": {
+    "dishes": [
+      {
+        "favourite": true,
+        "name": "香蒜鮮蝦可頌（360）"
+      },
+      {
+        "favourite": false,
+        "name": "煙燻鮭魚酪梨開放三明治（420）"
+      },
+      {
+        "favourite": false,
+        "name": "法蘭西法式吐司（360）"
+      },
+      {
+        "favourite": false,
+        "name": "美式脆薯（160）"
+      },
+      {
+        "favourite": true,
+        "name": "西西里咖啡（150）"
+      },
+      {
+        "favourite": false,
+        "name": "抹茶歐蕾（160）"
+      }
+    ],
+    "extras": {},
+    "llm": {
+      "categories": [
+        "早午餐"
+      ],
+      "is_restaurant": true
+    },
+    "name": "第二人生咖啡館士林店",
+    "parser": "born2eat_taiwan",
+    "parser_version": 1,
+    "pin_count": 1,
+    "price_max": 500,
+    "price_min": 350,
+    "rating": 4.3,
+    "tagline": "餐點精緻、擺盤用心的士林早午餐",
+    "visits": 1
+  },
+  "4036720161763568113": {
+    "dishes": [
+      {
+        "favourite": false,
+        "name": "稻燻鰹魚",
+        "price": 380
+      },
+      {
+        "favourite": false,
+        "name": "汁男炸雞",
+        "price": 180
+      },
+      {
+        "favourite": false,
+        "name": "烤阿基里斯腱",
+        "price": 260
+      },
+      {
+        "favourite": false,
+        "name": "烤雞橫隔膜",
+        "price": 170
+      },
+      {
+        "favourite": false,
+        "name": "烤提燈",
+        "price": 180
+      },
+      {
+        "favourite": false,
+        "name": "烤雞腳筋",
+        "price": 170
+      },
+      {
+        "favourite": false,
+        "name": "海膽和牛燒肉飯",
+        "price": 380
+      },
+      {
+        "favourite": false,
+        "name": "玉米鬚茶",
+        "price": 100
+      }
+    ],
+    "extras": {
+      "address_text": "臺北市松山區八德路二段366巷27號",
+      "hours_text": "週二到週六 18:00-23:00",
+      "phone": "02-23751585",
+      "visited_on": "2026-11-14"
+    },
+    "llm": {
+      "categories": [
+        "居酒屋",
+        "燒肉"
+      ],
+      "is_restaurant": true
+    },
+    "name": "破壞者珈琲食堂",
+    "parser": "jc_foodidi",
+    "parser_version": 1,
+    "pin_count": 0,
+    "price_max": null,
+    "price_min": null,
+    "rating": 4.0,
+    "rating_axes": {
+      "revisit": 4.0,
+      "taste": 4.0
+    },
+    "tagline": "簡單有內斂的燒鳥小料理😀",
+    "visits": 3
+  },
+  "4038107578915301908": {
+    "dishes": [
+      {
+        "favourite": false,
+        "name": "超值四人餐（3680）"
+      },
+      {
+        "favourite": false,
+        "name": "蘿蔔酥餅（65）"
+      },
+      {
+        "favourite": true,
+        "name": "酸菜肥腸（420）"
+      }
+    ],
+    "extras": {},
+    "llm": {
+      "categories": [
+        "火鍋"
+      ],
+      "is_restaurant": true
+    },
+    "name": "四平小館",
+    "parser": "born2eat_taiwan",
+    "parser_version": 1,
+    "pin_count": 1,
+    "price_max": 1200,
+    "price_min": 800,
+    "rating": 4.4,
+    "tagline": "價格親民的酸菜白肉鍋老店，湯頭酸度溫和",
+    "visits": 1
+  },
+  "4038675542458725073": {
+    "dishes": [
+      {
+        "favourite": false,
+        "name": "如果是想安排約會、生日或紀念日，想找一間除了料理之外，也有完整用餐儀式感的板前料理，山葵會是值得收藏的新選擇～",
+        "price": 3600
+      }
+    ],
+    "extras": {
+      "address_text": "臺北市大安區仁愛路四段345巷2弄11號",
+      "hours_text": "週二到週六12:00-14:00 18:00-22:00（日一休）",
+      "phone": "02-27780086",
+      "visited_on": "2026-11-11"
+    },
+    "llm": {
+      "categories": [
+        "壽司",
+        "日本料理",
+        "fine dining"
+      ],
+      "is_restaurant": true
+    },
+    "name": "山葵wasabi",
+    "parser": "jc_foodidi",
+    "parser_version": 1,
+    "pin_count": 0,
+    "price_max": null,
+    "price_min": null,
+    "rating": 3.75,
+    "rating_axes": {
+      "revisit": 3.75,
+      "taste": 3.75
+    },
+    "tagline": "東區創新的現代日本Omakase☺️",
+    "visits": 1
+  },
+  "4038834778035032430": {
+    "dishes": [
+      {
+        "favourite": false,
+        "name": "四號乾麵（小／80）"
+      },
+      {
+        "favourite": false,
+        "name": "紅油皮蛋飯（小／60）"
+      },
+      {
+        "favourite": false,
+        "name": "麻醬擔擔皮蛋麵（110）"
+      },
+      {
+        "favourite": false,
+        "name": "麻辣重慶小麵（85）"
+      },
+      {
+        "favourite": false,
+        "name": "雙椒皮蛋麵（小／90）"
+      },
+      {
+        "favourite": false,
+        "name": "紅油抄手（小／80）"
+      },
+      {
+        "favourite": false,
+        "name": "椒麻皮蛋麵（95）"
+      },
+      {
+        "favourite": false,
+        "name": "排骨蛋炒飯（160）"
+      },
+      {
+        "favourite": false,
+        "name": "濃味雙醬皮蛋抄手麵（135）"
+      },
+      {
+        "favourite": false,
+        "name": "紅油皮蛋飯（70）"
+      }
+    ],
+    "extras": {},
+    "llm": {
+      "categories": [
+        "小吃"
+      ],
+      "is_restaurant": true
+    },
+    "name": "海爺四號乾麵店｜永和",
+    "parser": "born2eat_taiwan",
+    "parser_version": 1,
+    "pin_count": 5,
+    "price_max": null,
+    "price_min": null,
+    "rating": null,
+    "tagline": null,
+    "venues": [
+      {
+        "blurb": "",
+        "guide_stars": null,
+        "ig": null,
+        "name": "海爺四號乾麵店",
+        "rating": null,
+        "region": "永和",
+        "visits": null
+      },
+      {
+        "blurb": "",
+        "guide_stars": null,
+        "ig": null,
+        "name": "揉揉麵食館",
+        "rating": null,
+        "region": "松山",
+        "visits": null
+      },
+      {
+        "blurb": "",
+        "guide_stars": null,
+        "ig": null,
+        "name": "老皮の麵館",
+        "rating": null,
+        "region": "內湖",
+        "visits": null
+      },
+      {
+        "blurb": "",
+        "guide_stars": null,
+        "ig": null,
+        "name": "好霖居麵食館",
+        "rating": null,
+        "region": "永和",
+        "visits": null
+      },
+      {
+        "blurb": "",
+        "guide_stars": null,
+        "ig": null,
+        "name": "查記麵館",
+        "rating": null,
+        "region": "信義",
+        "visits": null
+      }
+    ],
+    "visits": null
+  },
+  "4041030347890061630": {
+    "dishes": [
+      {
+        "favourite": true,
+        "name": "照燒雞腿肉定食（210）"
+      },
+      {
+        "favourite": false,
+        "name": "鹽烤松阪豬定食（350）"
+      },
+      {
+        "favourite": false,
+        "name": "厚切象勝炸豬排定食（360）"
+      },
+      {
+        "favourite": true,
+        "name": "番茄燉牛頰定食（250）"
+      }
+    ],
+    "extras": {},
+    "llm": {
+      "categories": [
+        "日本料理"
+      ],
+      "is_restaurant": true
+    },
+    "name": "禾盛小料理",
+    "parser": "born2eat_taiwan",
+    "parser_version": 1,
+    "pin_count": 1,
+    "price_max": 400,
+    "price_min": 200,
+    "rating": 4.7,
+    "tagline": "從主菜到配菜和白飯都讓人滿意的定食小店，已回訪多次",
+    "visits": 7
+  },
+  "4041068445542090529": {
+    "dishes": [],
+    "extras": {
+      "address_text": "台北市大同區華陰街227巷2號",
+      "hours_text": "週一到週六 12:00-15:00",
+      "phone": "02-25590721",
+      "visited_on": "2026-11-14"
+    },
+    "llm": {
+      "categories": [
+        "台菜"
+      ],
+      "is_restaurant": true
+    },
+    "name": "元味料理",
+    "parser": "jc_foodidi",
+    "parser_version": 1,
+    "pin_count": 0,
+    "price_max": null,
+    "price_min": null,
+    "rating": 4.5,
+    "rating_axes": {
+      "revisit": 4.5,
+      "taste": 4.5
+    },
+    "tagline": "功夫極佳細膩美味台菜😀",
+    "visits": 3
+  },
+  "4042474328201042138": {
+    "dishes": [
+      {
+        "favourite": true,
+        "name": "南蠻塔塔炸雞（240)"
+      },
+      {
+        "favourite": false,
+        "name": "松阪豬炒水蓮（180）"
+      },
+      {
+        "favourite": false,
+        "name": "明太子烤山藥（200）"
+      },
+      {
+        "favourite": true,
+        "name": "每日生蠔（180）"
+      },
+      {
+        "favourite": false,
+        "name": "鹽烤雞腿肉串（150/2串）"
+      },
+      {
+        "favourite": true,
+        "name": "醬燒雞腿肉串（150/2串）"
+      },
+      {
+        "favourite": true,
+        "name": "明太子雞腿肉串（170/2串）"
+      },
+      {
+        "favourite": false,
+        "name": "蔥鹽雞腿肉串（170/2串）"
+      },
+      {
+        "favourite": false,
+        "name": "烤手羽一串（120）"
+      },
+      {
+        "favourite": false,
+        "name": "蔥鹽牛舌（250）"
+      },
+      {
+        "favourite": false,
+        "name": "和風炒烏龍麵（200）"
+      },
+      {
+        "favourite": false,
+        "name": "蜜桃氣泡飲（100）"
+      },
+      {
+        "favourite": false,
+        "name": "接骨木氣泡飲（110）"
+      }
+    ],
+    "extras": {},
+    "llm": {
+      "categories": [
+        "居酒屋",
+        "日本料理"
+      ],
+      "is_restaurant": true
+    },
+    "name": "叁壹居酒屋Izakaya",
+    "parser": "born2eat_taiwan",
+    "parser_version": 1,
+    "pin_count": 1,
+    "price_max": 1000,
+    "price_min": 700,
+    "rating": 4.4,
+    "tagline": "平價無雷的日式居酒屋，適合聚餐",
+    "visits": 1
   }
 }

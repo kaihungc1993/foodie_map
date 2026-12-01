@@ -6719,6 +6719,93 @@
       "星期日: 11:30 – 14:30, 17:30 – 21:30"
     ]
   },
+  "ChIJ64f1pcepQjQR98aluL4ktvY": {
+    "business_status": "OPERATIONAL",
+    "periods": [
+      {
+        "close": {
+          "day": 1,
+          "hour": 0,
+          "minute": 0
+        },
+        "open": {
+          "day": 0,
+          "hour": 17,
+          "minute": 30
+        }
+      },
+      {
+        "close": {
+          "day": 3,
+          "hour": 0,
+          "minute": 0
+        },
+        "open": {
+          "day": 2,
+          "hour": 17,
+          "minute": 30
+        }
+      },
+      {
+        "close": {
+          "day": 4,
+          "hour": 0,
+          "minute": 0
+        },
+        "open": {
+          "day": 3,
+          "hour": 17,
+          "minute": 30
+        }
+      },
+      {
+        "close": {
+          "day": 5,
+          "hour": 0,
+          "minute": 0
+        },
+        "open": {
+          "day": 4,
+          "hour": 17,
+          "minute": 30
+        }
+      },
+      {
+        "close": {
+          "day": 6,
+          "hour": 1,
+          "minute": 0
+        },
+        "open": {
+          "day": 5,
+          "hour": 17,
+          "minute": 30
+        }
+      },
+      {
+        "close": {
+          "day": 0,
+          "hour": 1,
+          "minute": 0
+        },
+        "open": {
+          "day": 6,
+          "hour": 17,
+          "minute": 30
+        }
+      }
+    ],
+    "status": "OK",
+    "weekday_text": [
+      "星期一: 休息",
+      "星期二: 17:30 – 00:00",
+      "星期三: 17:30 – 00:00",
+      "星期四: 17:30 – 00:00",
+      "星期五: 17:30 – 01:00",
+      "星期六: 17:30 – 01:00",
+      "星期日: 17:30 – 00:00"
+    ]
+  },
   "ChIJ65N02rivQjQRXWUEGAzxJrk": {
     "business_status": "OPERATIONAL",
     "periods": [
@@ -14988,6 +15075,189 @@
       "星期五: 11:00 – 22:30",
       "星期六: 11:00 – 22:30",
       "星期日: 11:00 – 22:30"
+    ]
+  },
+  "ChIJBWihrBupQjQRFyjtKDGSc74": {
+    "business_status": "OPERATIONAL",
+    "periods": [
+      {
+        "close": {
+          "day": 0,
+          "hour": 14,
+          "minute": 0
+        },
+        "open": {
+          "day": 0,
+          "hour": 11,
+          "minute": 0
+        }
+      },
+      {
+        "close": {
+          "day": 0,
+          "hour": 20,
+          "minute": 10
+        },
+        "open": {
+          "day": 0,
+          "hour": 17,
+          "minute": 0
+        }
+      },
+      {
+        "close": {
+          "day": 1,
+          "hour": 14,
+          "minute": 0
+        },
+        "open": {
+          "day": 1,
+          "hour": 11,
+          "minute": 0
+        }
+      },
+      {
+        "close": {
+          "day": 1,
+          "hour": 20,
+          "minute": 10
+        },
+        "open": {
+          "day": 1,
+          "hour": 17,
+          "minute": 0
+        }
+      },
+      {
+        "close": {
+          "day": 2,
+          "hour": 14,
+          "minute": 0
+        },
+        "open": {
+          "day": 2,
+          "hour": 11,
+          "minute": 0
+        }
+      },
+      {
+        "close": {
+          "day": 2,
+          "hour": 20,
+          "minute": 10
+        },
+        "open": {
+          "day": 2,
+          "hour": 17,
+          "minute": 0
+        }
+      },
+      {
+        "close": {
+          "day": 3,
+          "hour": 14,
+          "minute": 0
+        },
+        "open": {
+          "day": 3,
+          "hour": 11,
+          "minute": 0
+        }
+      },
+      {
+        "close": {
+          "day": 3,
+          "hour": 20,
+          "minute": 10
+        },
+        "open": {
+          "day": 3,
+          "hour": 17,
+          "minute": 0
+        }
+      },
+      {
+        "close": {
+          "day": 4,
+          "hour": 14,
+          "minute": 0
+        },
+        "open": {
+          "day": 4,
+          "hour": 11,
+          "minute": 0
+        }
+      },
+      {
+        "close": {
+          "day": 4,
+          "hour": 20,
+          "minute": 10
+        },
+        "open": {
+          "day": 4,
+          "hour": 17,
+          "minute": 0
+        }
+      },
+      {
+        "close": {
+          "day": 5,
+          "hour": 14,
+          "minute": 0
+        },
+        "open": {
+          "day": 5,
+          "hour": 11,
+          "minute": 0
+        }
+      },
+      {
+        "close": {
+          "day": 5,
+          "hour": 20,
+          "minute": 10
+        },
+        "open": {
+          "day": 5,
+          "hour": 17,
+          "minute": 0
+        }
+      },
+      {
+        "close": {
+          "day": 6,
+          "hour": 14,
+          "minute": 0
+        },
+        "open": {
+          "day": 6,
+          "hour": 11,
+          "minute": 0
+        }
+      },
+      {
+        "close": {
+          "day": 6,
+          "hour": 20,
+          "minute": 10
+        },
+        "open": {
+          "day": 6,
+          "hour": 17,
+          "minute": 0
+        }
+      }
+    ],
+    "status": "OK",
+    "weekday_text": [
+      "星期一: 11:00 – 14:00, 17:00 – 20:10",
+      "星期二: 11:00 – 14:00, 17:00 – 20:10",
+      "星期三: 11:00 – 14:00, 17:00 – 20:10",
+      "星期四: 11:00 – 14:00, 17:00 – 20:10",
+      "星期五: 11:00 – 14:00, 17:00 – 20:10",
+      "星期六: 11:00 – 14:00, 17:00 – 20:10",
+      "星期日: 11:00 – 14:00, 17:00 – 20:10"
     ]
   },
   "ChIJBXLZ1c-pQjQRBcjlC7knQv8": {
@@ -23922,6 +24192,165 @@
     "status": "OK",
     "weekday_text": null
   },
+  "ChIJIwTvtuepQjQRE3JylVpylYY": {
+    "business_status": "OPERATIONAL",
+    "periods": [
+      {
+        "close": {
+          "day": 1,
+          "hour": 14,
+          "minute": 25
+        },
+        "open": {
+          "day": 1,
+          "hour": 12,
+          "minute": 0
+        }
+      },
+      {
+        "close": {
+          "day": 1,
+          "hour": 20,
+          "minute": 0
+        },
+        "open": {
+          "day": 1,
+          "hour": 17,
+          "minute": 0
+        }
+      },
+      {
+        "close": {
+          "day": 2,
+          "hour": 14,
+          "minute": 25
+        },
+        "open": {
+          "day": 2,
+          "hour": 12,
+          "minute": 0
+        }
+      },
+      {
+        "close": {
+          "day": 2,
+          "hour": 20,
+          "minute": 0
+        },
+        "open": {
+          "day": 2,
+          "hour": 17,
+          "minute": 0
+        }
+      },
+      {
+        "close": {
+          "day": 3,
+          "hour": 14,
+          "minute": 25
+        },
+        "open": {
+          "day": 3,
+          "hour": 12,
+          "minute": 0
+        }
+      },
+      {
+        "close": {
+          "day": 3,
+          "hour": 20,
+          "minute": 0
+        },
+        "open": {
+          "day": 3,
+          "hour": 17,
+          "minute": 0
+        }
+      },
+      {
+        "close": {
+          "day": 4,
+          "hour": 14,
+          "minute": 25
+        },
+        "open": {
+          "day": 4,
+          "hour": 12,
+          "minute": 0
+        }
+      },
+      {
+        "close": {
+          "day": 4,
+          "hour": 20,
+          "minute": 0
+        },
+        "open": {
+          "day": 4,
+          "hour": 17,
+          "minute": 0
+        }
+      },
+      {
+        "close": {
+          "day": 5,
+          "hour": 14,
+          "minute": 25
+        },
+        "open": {
+          "day": 5,
+          "hour": 12,
+          "minute": 0
+        }
+      },
+      {
+        "close": {
+          "day": 5,
+          "hour": 20,
+          "minute": 0
+        },
+        "open": {
+          "day": 5,
+          "hour": 17,
+          "minute": 0
+        }
+      },
+      {
+        "close": {
+          "day": 6,
+          "hour": 14,
+          "minute": 25
+        },
+        "open": {
+          "day": 6,
+          "hour": 12,
+          "minute": 0
+        }
+      },
+      {
+        "close": {
+          "day": 6,
+          "hour": 20,
+          "minute": 0
+        },
+        "open": {
+          "day": 6,
+          "hour": 17,
+          "minute": 0
+        }
+      }
+    ],
+    "status": "OK",
+    "weekday_text": [
+      "星期一: 12:00 – 14:25, 17:00 – 20:00",
+      "星期二: 12:00 – 14:25, 17:00 – 20:00",
+      "星期三: 12:00 – 14:25, 17:00 – 20:00",
+      "星期四: 12:00 – 14:25, 17:00 – 20:00",
+      "星期五: 12:00 – 14:25, 17:00 – 20:00",
+      "星期六: 12:00 – 14:25, 17:00 – 20:00",
+      "星期日: 休息"
+    ]
+  },
   "ChIJIwdxLwWrQjQRzS-RECVp1XU": {
     "business_status": "OPERATIONAL",
     "periods": [
@@ -30351,6 +30780,141 @@
       "星期日: 12:00 – 14:30, 18:00 – 21:00"
     ]
   },
+  "ChIJN5XUYQ-rQjQRQ7Y3uq91B4U": {
+    "business_status": "OPERATIONAL",
+    "periods": [
+      {
+        "close": {
+          "day": 2,
+          "hour": 14,
+          "minute": 0
+        },
+        "open": {
+          "day": 2,
+          "hour": 12,
+          "minute": 0
+        }
+      },
+      {
+        "close": {
+          "day": 2,
+          "hour": 22,
+          "minute": 0
+        },
+        "open": {
+          "day": 2,
+          "hour": 18,
+          "minute": 0
+        }
+      },
+      {
+        "close": {
+          "day": 3,
+          "hour": 14,
+          "minute": 0
+        },
+        "open": {
+          "day": 3,
+          "hour": 12,
+          "minute": 0
+        }
+      },
+      {
+        "close": {
+          "day": 3,
+          "hour": 22,
+          "minute": 0
+        },
+        "open": {
+          "day": 3,
+          "hour": 18,
+          "minute": 0
+        }
+      },
+      {
+        "close": {
+          "day": 4,
+          "hour": 14,
+          "minute": 0
+        },
+        "open": {
+          "day": 4,
+          "hour": 12,
+          "minute": 0
+        }
+      },
+      {
+        "close": {
+          "day": 4,
+          "hour": 22,
+          "minute": 0
+        },
+        "open": {
+          "day": 4,
+          "hour": 18,
+          "minute": 0
+        }
+      },
+      {
+        "close": {
+          "day": 5,
+          "hour": 14,
+          "minute": 0
+        },
+        "open": {
+          "day": 5,
+          "hour": 12,
+          "minute": 0
+        }
+      },
+      {
+        "close": {
+          "day": 5,
+          "hour": 22,
+          "minute": 0
+        },
+        "open": {
+          "day": 5,
+          "hour": 18,
+          "minute": 0
+        }
+      },
+      {
+        "close": {
+          "day": 6,
+          "hour": 14,
+          "minute": 0
+        },
+        "open": {
+          "day": 6,
+          "hour": 12,
+          "minute": 0
+        }
+      },
+      {
+        "close": {
+          "day": 6,
+          "hour": 22,
+          "minute": 0
+        },
+        "open": {
+          "day": 6,
+          "hour": 18,
+          "minute": 0
+        }
+      }
+    ],
+    "status": "OK",
+    "weekday_text": [
+      "星期一: 休息",
+      "星期二: 12:00 – 14:00, 18:00 – 22:00",
+      "星期三: 12:00 – 14:00, 18:00 – 22:00",
+      "星期四: 12:00 – 14:00, 18:00 – 22:00",
+      "星期五: 12:00 – 14:00, 18:00 – 22:00",
+      "星期六: 12:00 – 14:00, 18:00 – 22:00",
+      "星期日: 休息"
+    ]
+  },
   "ChIJNUigR6qrQjQRL5dPax-QQSs": {
     "business_status": "OPERATIONAL",
     "periods": [
@@ -32817,6 +33381,105 @@
       "星期日: 12:00 – 14:30, 18:00 – 21:30"
     ]
   },
+  "ChIJPQIDOSiSQTURfJNNe8Dgmpg": {
+    "business_status": "OPERATIONAL",
+    "periods": [
+      {
+        "close": {
+          "day": 0,
+          "hour": 22,
+          "minute": 0
+        },
+        "open": {
+          "day": 0,
+          "hour": 17,
+          "minute": 0
+        }
+      },
+      {
+        "close": {
+          "day": 1,
+          "hour": 22,
+          "minute": 0
+        },
+        "open": {
+          "day": 1,
+          "hour": 17,
+          "minute": 0
+        }
+      },
+      {
+        "close": {
+          "day": 2,
+          "hour": 22,
+          "minute": 0
+        },
+        "open": {
+          "day": 2,
+          "hour": 17,
+          "minute": 0
+        }
+      },
+      {
+        "close": {
+          "day": 3,
+          "hour": 22,
+          "minute": 0
+        },
+        "open": {
+          "day": 3,
+          "hour": 17,
+          "minute": 0
+        }
+      },
+      {
+        "close": {
+          "day": 4,
+          "hour": 22,
+          "minute": 0
+        },
+        "open": {
+          "day": 4,
+          "hour": 17,
+          "minute": 0
+        }
+      },
+      {
+        "close": {
+          "day": 5,
+          "hour": 22,
+          "minute": 0
+        },
+        "open": {
+          "day": 5,
+          "hour": 17,
+          "minute": 0
+        }
+      },
+      {
+        "close": {
+          "day": 6,
+          "hour": 22,
+          "minute": 0
+        },
+        "open": {
+          "day": 6,
+          "hour": 17,
+          "minute": 0
+        }
+      }
+    ],
+    "status": "OK",
+    "weekday_text": [
+      "星期一: 17:00 – 22:00",
+      "星期二: 17:00 – 22:00",
+      "星期三: 17:00 – 22:00",
+      "星期四: 17:00 – 22:00",
+      "星期五: 17:00 – 22:00",
+      "星期六: 17:00 – 22:00",
+      "星期日: 17:00 – 22:00"
+    ]
+  },
   "ChIJPQpyvYupQjQRRgd96jxz5_I": {
     "business_status": "OPERATIONAL",
     "periods": [
@@ -33403,6 +34066,189 @@
       "星期五: 11:30 – 14:30, 17:30 – 21:30",
       "星期六: 11:30 – 14:30, 17:30 – 21:30",
       "星期日: 11:30 – 14:30, 17:30 – 21:30"
+    ]
+  },
+  "ChIJPUaCx2CpQjQR1WHoOgjHAJ0": {
+    "business_status": "OPERATIONAL",
+    "periods": [
+      {
+        "close": {
+          "day": 0,
+          "hour": 14,
+          "minute": 30
+        },
+        "open": {
+          "day": 0,
+          "hour": 11,
+          "minute": 30
+        }
+      },
+      {
+        "close": {
+          "day": 0,
+          "hour": 22,
+          "minute": 0
+        },
+        "open": {
+          "day": 0,
+          "hour": 17,
+          "minute": 0
+        }
+      },
+      {
+        "close": {
+          "day": 1,
+          "hour": 14,
+          "minute": 30
+        },
+        "open": {
+          "day": 1,
+          "hour": 11,
+          "minute": 30
+        }
+      },
+      {
+        "close": {
+          "day": 1,
+          "hour": 22,
+          "minute": 0
+        },
+        "open": {
+          "day": 1,
+          "hour": 17,
+          "minute": 0
+        }
+      },
+      {
+        "close": {
+          "day": 2,
+          "hour": 14,
+          "minute": 30
+        },
+        "open": {
+          "day": 2,
+          "hour": 11,
+          "minute": 30
+        }
+      },
+      {
+        "close": {
+          "day": 2,
+          "hour": 22,
+          "minute": 0
+        },
+        "open": {
+          "day": 2,
+          "hour": 17,
+          "minute": 0
+        }
+      },
+      {
+        "close": {
+          "day": 3,
+          "hour": 14,
+          "minute": 30
+        },
+        "open": {
+          "day": 3,
+          "hour": 11,
+          "minute": 30
+        }
+      },
+      {
+        "close": {
+          "day": 3,
+          "hour": 22,
+          "minute": 0
+        },
+        "open": {
+          "day": 3,
+          "hour": 17,
+          "minute": 0
+        }
+      },
+      {
+        "close": {
+          "day": 4,
+          "hour": 14,
+          "minute": 30
+        },
+        "open": {
+          "day": 4,
+          "hour": 11,
+          "minute": 30
+        }
+      },
+      {
+        "close": {
+          "day": 4,
+          "hour": 22,
+          "minute": 0
+        },
+        "open": {
+          "day": 4,
+          "hour": 17,
+          "minute": 0
+        }
+      },
+      {
+        "close": {
+          "day": 5,
+          "hour": 14,
+          "minute": 30
+        },
+        "open": {
+          "day": 5,
+          "hour": 11,
+          "minute": 30
+        }
+      },
+      {
+        "close": {
+          "day": 5,
+          "hour": 22,
+          "minute": 0
+        },
+        "open": {
+          "day": 5,
+          "hour": 17,
+          "minute": 0
+        }
+      },
+      {
+        "close": {
+          "day": 6,
+          "hour": 14,
+          "minute": 30
+        },
+        "open": {
+          "day": 6,
+          "hour": 11,
+          "minute": 30
+        }
+      },
+      {
+        "close": {
+          "day": 6,
+          "hour": 22,
+          "minute": 0
+        },
+        "open": {
+          "day": 6,
+          "hour": 17,
+          "minute": 0
+        }
+      }
+    ],
+    "status": "OK",
+    "weekday_text": [
+      "星期一: 11:30 – 14:30, 17:00 – 22:00",
+      "星期二: 11:30 – 14:30, 17:00 – 22:00",
+      "星期三: 11:30 – 14:30, 17:00 – 22:00",
+      "星期四: 11:30 – 14:30, 17:00 – 22:00",
+      "星期五: 11:30 – 14:30, 17:00 – 22:00",
+      "星期六: 11:30 – 14:30, 17:00 – 22:00",
+      "星期日: 11:30 – 14:30, 17:00 – 22:00"
     ]
   },
   "ChIJPbGtQU__ZzQRDH64pQvTSG8": {
@@ -38715,6 +39561,189 @@
       "星期日: 17:00 – 22:00"
     ]
   },
+  "ChIJUd3VhlWpQjQRD93Ne2iPWwI": {
+    "business_status": "OPERATIONAL",
+    "periods": [
+      {
+        "close": {
+          "day": 0,
+          "hour": 14,
+          "minute": 0
+        },
+        "open": {
+          "day": 0,
+          "hour": 11,
+          "minute": 30
+        }
+      },
+      {
+        "close": {
+          "day": 0,
+          "hour": 22,
+          "minute": 30
+        },
+        "open": {
+          "day": 0,
+          "hour": 17,
+          "minute": 30
+        }
+      },
+      {
+        "close": {
+          "day": 1,
+          "hour": 14,
+          "minute": 0
+        },
+        "open": {
+          "day": 1,
+          "hour": 11,
+          "minute": 30
+        }
+      },
+      {
+        "close": {
+          "day": 1,
+          "hour": 22,
+          "minute": 30
+        },
+        "open": {
+          "day": 1,
+          "hour": 17,
+          "minute": 30
+        }
+      },
+      {
+        "close": {
+          "day": 2,
+          "hour": 14,
+          "minute": 0
+        },
+        "open": {
+          "day": 2,
+          "hour": 11,
+          "minute": 30
+        }
+      },
+      {
+        "close": {
+          "day": 2,
+          "hour": 22,
+          "minute": 30
+        },
+        "open": {
+          "day": 2,
+          "hour": 17,
+          "minute": 30
+        }
+      },
+      {
+        "close": {
+          "day": 3,
+          "hour": 14,
+          "minute": 0
+        },
+        "open": {
+          "day": 3,
+          "hour": 11,
+          "minute": 30
+        }
+      },
+      {
+        "close": {
+          "day": 3,
+          "hour": 22,
+          "minute": 30
+        },
+        "open": {
+          "day": 3,
+          "hour": 17,
+          "minute": 30
+        }
+      },
+      {
+        "close": {
+          "day": 4,
+          "hour": 14,
+          "minute": 0
+        },
+        "open": {
+          "day": 4,
+          "hour": 11,
+          "minute": 30
+        }
+      },
+      {
+        "close": {
+          "day": 4,
+          "hour": 22,
+          "minute": 30
+        },
+        "open": {
+          "day": 4,
+          "hour": 17,
+          "minute": 30
+        }
+      },
+      {
+        "close": {
+          "day": 5,
+          "hour": 14,
+          "minute": 0
+        },
+        "open": {
+          "day": 5,
+          "hour": 11,
+          "minute": 30
+        }
+      },
+      {
+        "close": {
+          "day": 5,
+          "hour": 22,
+          "minute": 30
+        },
+        "open": {
+          "day": 5,
+          "hour": 17,
+          "minute": 30
+        }
+      },
+      {
+        "close": {
+          "day": 6,
+          "hour": 14,
+          "minute": 0
+        },
+        "open": {
+          "day": 6,
+          "hour": 11,
+          "minute": 30
+        }
+      },
+      {
+        "close": {
+          "day": 6,
+          "hour": 22,
+          "minute": 30
+        },
+        "open": {
+          "day": 6,
+          "hour": 17,
+          "minute": 30
+        }
+      }
+    ],
+    "status": "OK",
+    "weekday_text": [
+      "星期一: 11:30 – 14:00, 17:30 – 22:30",
+      "星期二: 11:30 – 14:00, 17:30 – 22:30",
+      "星期三: 11:30 – 14:00, 17:30 – 22:30",
+      "星期四: 11:30 – 14:00, 17:30 – 22:30",
+      "星期五: 11:30 – 14:00, 17:30 – 22:30",
+      "星期六: 11:30 – 14:00, 17:30 – 22:30",
+      "星期日: 11:30 – 14:00, 17:30 – 22:30"
+    ]
+  },
   "ChIJUdK0XHYXbjQRVbrkdQwVmYA": {
     "business_status": "OPERATIONAL",
     "periods": [
@@ -38983,6 +40012,189 @@
       "星期五: 12:00 – 14:00, 18:00 – 22:00",
       "星期六: 12:00 – 14:00, 18:00 – 22:00",
       "星期日: 12:00 – 14:00, 18:00 – 22:00"
+    ]
+  },
+  "ChIJV0Ziu6erQjQRxuv1kPvmd_c": {
+    "business_status": "OPERATIONAL",
+    "periods": [
+      {
+        "close": {
+          "day": 0,
+          "hour": 14,
+          "minute": 0
+        },
+        "open": {
+          "day": 0,
+          "hour": 11,
+          "minute": 30
+        }
+      },
+      {
+        "close": {
+          "day": 0,
+          "hour": 20,
+          "minute": 30
+        },
+        "open": {
+          "day": 0,
+          "hour": 17,
+          "minute": 0
+        }
+      },
+      {
+        "close": {
+          "day": 1,
+          "hour": 14,
+          "minute": 0
+        },
+        "open": {
+          "day": 1,
+          "hour": 11,
+          "minute": 30
+        }
+      },
+      {
+        "close": {
+          "day": 1,
+          "hour": 20,
+          "minute": 30
+        },
+        "open": {
+          "day": 1,
+          "hour": 17,
+          "minute": 0
+        }
+      },
+      {
+        "close": {
+          "day": 2,
+          "hour": 14,
+          "minute": 0
+        },
+        "open": {
+          "day": 2,
+          "hour": 11,
+          "minute": 30
+        }
+      },
+      {
+        "close": {
+          "day": 2,
+          "hour": 20,
+          "minute": 30
+        },
+        "open": {
+          "day": 2,
+          "hour": 17,
+          "minute": 0
+        }
+      },
+      {
+        "close": {
+          "day": 3,
+          "hour": 14,
+          "minute": 0
+        },
+        "open": {
+          "day": 3,
+          "hour": 11,
+          "minute": 30
+        }
+      },
+      {
+        "close": {
+          "day": 3,
+          "hour": 20,
+          "minute": 30
+        },
+        "open": {
+          "day": 3,
+          "hour": 17,
+          "minute": 0
+        }
+      },
+      {
+        "close": {
+          "day": 4,
+          "hour": 14,
+          "minute": 0
+        },
+        "open": {
+          "day": 4,
+          "hour": 11,
+          "minute": 30
+        }
+      },
+      {
+        "close": {
+          "day": 4,
+          "hour": 20,
+          "minute": 30
+        },
+        "open": {
+          "day": 4,
+          "hour": 17,
+          "minute": 0
+        }
+      },
+      {
+        "close": {
+          "day": 5,
+          "hour": 14,
+          "minute": 0
+        },
+        "open": {
+          "day": 5,
+          "hour": 11,
+          "minute": 30
+        }
+      },
+      {
+        "close": {
+          "day": 5,
+          "hour": 20,
+          "minute": 30
+        },
+        "open": {
+          "day": 5,
+          "hour": 17,
+          "minute": 0
+        }
+      },
+      {
+        "close": {
+          "day": 6,
+          "hour": 14,
+          "minute": 0
+        },
+        "open": {
+          "day": 6,
+          "hour": 11,
+          "minute": 30
+        }
+      },
+      {
+        "close": {
+          "day": 6,
+          "hour": 20,
+          "minute": 30
+        },
+        "open": {
+          "day": 6,
+          "hour": 17,
+          "minute": 0
+        }
+      }
+    ],
+    "status": "OK",
+    "weekday_text": [
+      "星期一: 11:30 – 14:00, 17:00 – 20:30",
+      "星期二: 11:30 – 14:00, 17:00 – 20:30",
+      "星期三: 11:30 – 14:00, 17:00 – 20:30",
+      "星期四: 11:30 – 14:00, 17:00 – 20:30",
+      "星期五: 11:30 – 14:00, 17:00 – 20:30",
+      "星期六: 11:30 – 14:00, 17:00 – 20:30",
+      "星期日: 11:30 – 14:00, 17:00 – 20:30"
     ]
   },
   "ChIJV3RZCwCrQjQRbudFw_pqZTg": {
@@ -44869,6 +46081,165 @@
       "星期五: 11:30 – 14:30, 18:00 – 21:30",
       "星期六: 11:30 – 14:30, 18:00 – 21:30",
       "星期日: 休息"
+    ]
+  },
+  "ChIJZ1gVcsytQjQRRG9Ug5cvjPs": {
+    "business_status": "OPERATIONAL",
+    "periods": [
+      {
+        "close": {
+          "day": 0,
+          "hour": 14,
+          "minute": 0
+        },
+        "open": {
+          "day": 0,
+          "hour": 11,
+          "minute": 0
+        }
+      },
+      {
+        "close": {
+          "day": 0,
+          "hour": 20,
+          "minute": 0
+        },
+        "open": {
+          "day": 0,
+          "hour": 17,
+          "minute": 0
+        }
+      },
+      {
+        "close": {
+          "day": 1,
+          "hour": 14,
+          "minute": 0
+        },
+        "open": {
+          "day": 1,
+          "hour": 11,
+          "minute": 0
+        }
+      },
+      {
+        "close": {
+          "day": 1,
+          "hour": 20,
+          "minute": 0
+        },
+        "open": {
+          "day": 1,
+          "hour": 17,
+          "minute": 0
+        }
+      },
+      {
+        "close": {
+          "day": 2,
+          "hour": 14,
+          "minute": 0
+        },
+        "open": {
+          "day": 2,
+          "hour": 11,
+          "minute": 0
+        }
+      },
+      {
+        "close": {
+          "day": 2,
+          "hour": 20,
+          "minute": 0
+        },
+        "open": {
+          "day": 2,
+          "hour": 17,
+          "minute": 0
+        }
+      },
+      {
+        "close": {
+          "day": 4,
+          "hour": 14,
+          "minute": 0
+        },
+        "open": {
+          "day": 4,
+          "hour": 11,
+          "minute": 0
+        }
+      },
+      {
+        "close": {
+          "day": 4,
+          "hour": 20,
+          "minute": 0
+        },
+        "open": {
+          "day": 4,
+          "hour": 17,
+          "minute": 0
+        }
+      },
+      {
+        "close": {
+          "day": 5,
+          "hour": 14,
+          "minute": 0
+        },
+        "open": {
+          "day": 5,
+          "hour": 11,
+          "minute": 0
+        }
+      },
+      {
+        "close": {
+          "day": 5,
+          "hour": 20,
+          "minute": 0
+        },
+        "open": {
+          "day": 5,
+          "hour": 17,
+          "minute": 0
+        }
+      },
+      {
+        "close": {
+          "day": 6,
+          "hour": 14,
+          "minute": 0
+        },
+        "open": {
+          "day": 6,
+          "hour": 11,
+          "minute": 0
+        }
+      },
+      {
+        "close": {
+          "day": 6,
+          "hour": 20,
+          "minute": 0
+        },
+        "open": {
+          "day": 6,
+          "hour": 17,
+          "minute": 0
+        }
+      }
+    ],
+    "status": "OK",
+    "weekday_text": [
+      "星期一: 11:00 – 14:00, 17:00 – 20:00",
+      "星期二: 11:00 – 14:00, 17:00 – 20:00",
+      "星期三: 休息",
+      "星期四: 11:00 – 14:00, 17:00 – 20:00",
+      "星期五: 11:00 – 14:00, 17:00 – 20:00",
+      "星期六: 11:00 – 14:00, 17:00 – 20:00",
+      "星期日: 11:00 – 14:00, 17:00 – 20:00"
     ]
   },
   "ChIJZ3DVR3OpQjQR0hH_RqtbCgs": {
@@ -53578,6 +54949,93 @@
       "星期日: 18:00 – 01:30"
     ]
   },
+  "ChIJdeVTvFyvQjQRc4pooOFuA90": {
+    "business_status": "OPERATIONAL",
+    "periods": [
+      {
+        "close": {
+          "day": 0,
+          "hour": 17,
+          "minute": 30
+        },
+        "open": {
+          "day": 0,
+          "hour": 9,
+          "minute": 30
+        }
+      },
+      {
+        "close": {
+          "day": 1,
+          "hour": 17,
+          "minute": 30
+        },
+        "open": {
+          "day": 1,
+          "hour": 9,
+          "minute": 30
+        }
+      },
+      {
+        "close": {
+          "day": 3,
+          "hour": 17,
+          "minute": 30
+        },
+        "open": {
+          "day": 3,
+          "hour": 9,
+          "minute": 30
+        }
+      },
+      {
+        "close": {
+          "day": 4,
+          "hour": 17,
+          "minute": 30
+        },
+        "open": {
+          "day": 4,
+          "hour": 9,
+          "minute": 30
+        }
+      },
+      {
+        "close": {
+          "day": 5,
+          "hour": 17,
+          "minute": 30
+        },
+        "open": {
+          "day": 5,
+          "hour": 9,
+          "minute": 30
+        }
+      },
+      {
+        "close": {
+          "day": 6,
+          "hour": 17,
+          "minute": 30
+        },
+        "open": {
+          "day": 6,
+          "hour": 9,
+          "minute": 30
+        }
+      }
+    ],
+    "status": "OK",
+    "weekday_text": [
+      "星期一: 09:30 – 17:30",
+      "星期二: 休息",
+      "星期三: 09:30 – 17:30",
+      "星期四: 09:30 – 17:30",
+      "星期五: 09:30 – 17:30",
+      "星期六: 09:30 – 17:30",
+      "星期日: 09:30 – 17:30"
+    ]
+  },
   "ChIJdwIm5FCpQjQRB5XMte9_y1A": {
     "business_status": "CLOSED_PERMANENTLY",
     "periods": null,
@@ -55307,6 +56765,141 @@
       "星期五: 09:00 – 19:30",
       "星期六: 10:00 – 19:30",
       "星期日: 10:00 – 19:30"
+    ]
+  },
+  "ChIJf8ogi7WrQjQRnKwuPbJ3uDM": {
+    "business_status": "OPERATIONAL",
+    "periods": [
+      {
+        "close": {
+          "day": 1,
+          "hour": 14,
+          "minute": 0
+        },
+        "open": {
+          "day": 1,
+          "hour": 11,
+          "minute": 0
+        }
+      },
+      {
+        "close": {
+          "day": 1,
+          "hour": 19,
+          "minute": 30
+        },
+        "open": {
+          "day": 1,
+          "hour": 16,
+          "minute": 30
+        }
+      },
+      {
+        "close": {
+          "day": 2,
+          "hour": 14,
+          "minute": 0
+        },
+        "open": {
+          "day": 2,
+          "hour": 11,
+          "minute": 0
+        }
+      },
+      {
+        "close": {
+          "day": 2,
+          "hour": 19,
+          "minute": 30
+        },
+        "open": {
+          "day": 2,
+          "hour": 16,
+          "minute": 30
+        }
+      },
+      {
+        "close": {
+          "day": 3,
+          "hour": 14,
+          "minute": 0
+        },
+        "open": {
+          "day": 3,
+          "hour": 11,
+          "minute": 0
+        }
+      },
+      {
+        "close": {
+          "day": 3,
+          "hour": 19,
+          "minute": 30
+        },
+        "open": {
+          "day": 3,
+          "hour": 16,
+          "minute": 30
+        }
+      },
+      {
+        "close": {
+          "day": 4,
+          "hour": 14,
+          "minute": 0
+        },
+        "open": {
+          "day": 4,
+          "hour": 11,
+          "minute": 0
+        }
+      },
+      {
+        "close": {
+          "day": 4,
+          "hour": 19,
+          "minute": 30
+        },
+        "open": {
+          "day": 4,
+          "hour": 16,
+          "minute": 30
+        }
+      },
+      {
+        "close": {
+          "day": 5,
+          "hour": 14,
+          "minute": 0
+        },
+        "open": {
+          "day": 5,
+          "hour": 11,
+          "minute": 0
+        }
+      },
+      {
+        "close": {
+          "day": 5,
+          "hour": 19,
+          "minute": 30
+        },
+        "open": {
+          "day": 5,
+          "hour": 16,
+          "minute": 30
+        }
+      }
+    ],
+    "status": "OK",
+    "weekday_text": [
+      "星期一: 11:00 – 14:00, 16:30 – 19:30",
+      "星期二: 11:00 – 14:00, 16:30 – 19:30",
+      "星期三: 11:00 – 14:00, 16:30 – 19:30",
+      "星期四: 11:00 – 14:00, 16:30 – 19:30",
+      "星期五: 11:00 – 14:00, 16:30 – 19:30",
+      "星期六: 休息",
+      "星期日: 休息"
     ]
   },
   "ChIJfRB98nypQjQRIKH2q1YtDI0": {
@@ -63749,6 +65342,189 @@
       "星期五: 11:00 – 14:00, 17:00 – 22:00",
       "星期六: 11:00 – 14:30, 17:00 – 22:00",
       "星期日: 11:00 – 14:30, 17:00 – 22:00"
+    ]
+  },
+  "ChIJm6sSZRyrQjQRTJjySfENM34": {
+    "business_status": "OPERATIONAL",
+    "periods": [
+      {
+        "close": {
+          "day": 0,
+          "hour": 15,
+          "minute": 0
+        },
+        "open": {
+          "day": 0,
+          "hour": 12,
+          "minute": 0
+        }
+      },
+      {
+        "close": {
+          "day": 0,
+          "hour": 20,
+          "minute": 0
+        },
+        "open": {
+          "day": 0,
+          "hour": 17,
+          "minute": 0
+        }
+      },
+      {
+        "close": {
+          "day": 1,
+          "hour": 14,
+          "minute": 30
+        },
+        "open": {
+          "day": 1,
+          "hour": 11,
+          "minute": 30
+        }
+      },
+      {
+        "close": {
+          "day": 1,
+          "hour": 20,
+          "minute": 0
+        },
+        "open": {
+          "day": 1,
+          "hour": 17,
+          "minute": 0
+        }
+      },
+      {
+        "close": {
+          "day": 2,
+          "hour": 14,
+          "minute": 30
+        },
+        "open": {
+          "day": 2,
+          "hour": 11,
+          "minute": 30
+        }
+      },
+      {
+        "close": {
+          "day": 2,
+          "hour": 20,
+          "minute": 0
+        },
+        "open": {
+          "day": 2,
+          "hour": 17,
+          "minute": 0
+        }
+      },
+      {
+        "close": {
+          "day": 3,
+          "hour": 14,
+          "minute": 30
+        },
+        "open": {
+          "day": 3,
+          "hour": 11,
+          "minute": 30
+        }
+      },
+      {
+        "close": {
+          "day": 3,
+          "hour": 20,
+          "minute": 0
+        },
+        "open": {
+          "day": 3,
+          "hour": 17,
+          "minute": 0
+        }
+      },
+      {
+        "close": {
+          "day": 4,
+          "hour": 14,
+          "minute": 30
+        },
+        "open": {
+          "day": 4,
+          "hour": 11,
+          "minute": 30
+        }
+      },
+      {
+        "close": {
+          "day": 4,
+          "hour": 20,
+          "minute": 0
+        },
+        "open": {
+          "day": 4,
+          "hour": 17,
+          "minute": 0
+        }
+      },
+      {
+        "close": {
+          "day": 5,
+          "hour": 14,
+          "minute": 30
+        },
+        "open": {
+          "day": 5,
+          "hour": 11,
+          "minute": 30
+        }
+      },
+      {
+        "close": {
+          "day": 5,
+          "hour": 20,
+          "minute": 0
+        },
+        "open": {
+          "day": 5,
+          "hour": 17,
+          "minute": 0
+        }
+      },
+      {
+        "close": {
+          "day": 6,
+          "hour": 15,
+          "minute": 0
+        },
+        "open": {
+          "day": 6,
+          "hour": 12,
+          "minute": 0
+        }
+      },
+      {
+        "close": {
+          "day": 6,
+          "hour": 20,
+          "minute": 0
+        },
+        "open": {
+          "day": 6,
+          "hour": 17,
+          "minute": 0
+        }
+      }
+    ],
+    "status": "OK",
+    "weekday_text": [
+      "星期一: 11:30 – 14:30, 17:00 – 20:00",
+      "星期二: 11:30 – 14:30, 17:00 – 20:00",
+      "星期三: 11:30 – 14:30, 17:00 – 20:00",
+      "星期四: 11:30 – 14:30, 17:00 – 20:00",
+      "星期五: 11:30 – 14:30, 17:00 – 20:00",
+      "星期六: 12:00 – 15:00, 17:00 – 20:00",
+      "星期日: 12:00 – 15:00, 17:00 – 20:00"
     ]
   },
   "ChIJmUDadC2qQjQRmwx0x69Yq7I": {
