@@ -7,10 +7,16 @@ from pathlib import Path
 from unittest.mock import Mock, patch
 
 import anthropic
+import httpx2
 import openai
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 import extract
+
+
+def unauthorized_response():
+    request = httpx2.Request("POST", "https://example.test/")
+    return httpx2.Response(401, request=request)
 
 
 class ExtractionFailureTests(unittest.TestCase):
@@ -25,10 +31,9 @@ class ExtractionFailureTests(unittest.TestCase):
         self.addCleanup(self.load_env_patch.stop)
 
     def test_sync_authentication_error_is_not_swallowed(self):
-        response = Mock(status_code=401, headers={})
         client = Mock()
         client.messages.create.side_effect = anthropic.AuthenticationError(
-            "invalid x-api-key", response=response, body=None)
+            "invalid x-api-key", response=unauthorized_response(), body=None)
         with self.assertRaises(anthropic.AuthenticationError):
             extract.classify_sync(
                 client, [("post1", {}, {"name": "Cafe", "tagline": "", "dishes": []})], {})
@@ -111,7 +116,7 @@ class ExtractionFailureTests(unittest.TestCase):
     def test_openai_authentication_error_propagates(self):
         client = Mock()
         client.responses.create.side_effect = openai.AuthenticationError(
-            "invalid key", response=Mock(status_code=401, headers={}), body=None)
+            "invalid key", response=unauthorized_response(), body=None)
         with self.assertRaises(openai.AuthenticationError):
             extract.openai_verdict(client, "system", "prompt", extract.build_schema([]), "m")
 
