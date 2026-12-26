@@ -14852,16 +14852,10 @@
     "version": 3
   },
   "A STAND x 蜷尾家": {
-    "formatted_address": "700臺南市中西區淺草里正興街92號",
-    "lat": 22.9943353,
-    "lng": 120.19710479999999,
-    "low_confidence": true,
-    "matched_name": "蜷尾家 甘味処",
-    "place_id": "ChIJbTv_-WR2bjQR77wGAOikk1o",
+    "formatted_address": "台北市松山區新中街12-1號（2022 限時快閃）",
     "query": "A STAND x 蜷尾家",
-    "score": 0.3,
-    "source": "places",
-    "status": "OK",
+    "source": "caption",
+    "status": "POPUP_ENDED",
     "version": 3
   },
   "AOKI 土を喰う 焼とり あお季": {

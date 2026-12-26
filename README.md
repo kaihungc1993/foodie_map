@@ -192,3 +192,46 @@ stop the refresh instead of publishing incomplete results.
 
 The job commits directly to `main`; Pages serves `/docs` from that branch.
 Pushes retry with rebase because the browser writes notes to the same branch.
+
+## Dessert mode
+
+Preview at [localhost](http://localhost:8000/?mode=dessert). The static,
+curated snapshot in `docs/data/sweets.json` is independent of the weekly
+Instagram refresh. The map uses the latest edition by default. Gray pins
+include past winners and IG-only dessert venues. Numeric filters select only
+winning venues in the chosen period. Item filters use keywords across both
+editions, so they do not guarantee a dessert is still on the menu.
+
+The sources are the [2025 edition](https://500times.udn.com/wtimes/story/124537/8931871)
+and [2026 edition](https://500times.udn.com/wtimes/story/124537/9696471),
+their linked judge articles and the official
+[2025 map](https://www.google.com/maps/d/viewer?mid=1v9Zv2yJF3JRzsOZ4yx9yPv6SqbQtrMM)
+and [2026 map](https://www.google.com/maps/d/viewer?mid=1_mkY4nu0pD41456aD3EoJC9yOgAdMHo).
+Each judge entry is one vote. Group by venue, year and item. Use the stable
+venue ID for new editions, keep aliases, and set igId only on a reviewed
+branch match. Coordinates are reference locations, not evidence of current
+opening status. Keep non-geographic records searchable without a pin.
+
+To add an edition, reconcile the ten selections from each of 50 judges with
+the publisher's map by shop, city and item. Verify individual shop totals
+before adding the year to editions and extending tests/test_sweets.py.
+The initial snapshot has 357 and 387 distinct annual entries after name and
+branch reconciliation. The 2026 Henry selection for EIKA follows the final
+map and graphic over the conflicting Bencotto article. It links to the
+edition overview. The 2025 貳玖甜室 entry uses the judges' shop name in
+place of a mismatched map title. No Google Places queries are needed to
+build, test or view this snapshot.
+
+### Dessert unit prices
+
+The optional `docs/data/sweet-prices.json` snapshot keys each quote by
+stable award venue ID and exact item name. Store the integer amount in TWD
+for one serving, source label, HTTPS URL, date checked and optional variant
+note. The check date is not the menu effective date. Where the same item
+recurs across editions the quote is shared. Never divide gift boxes,
+whole cakes or set menus to fabricate a unit price. Retain unknowns.
+Review portions, branch and price context before adding a new quote.
+The buckets end at 300, 500, 800 and 1,200 inclusive. A venue can match
+several prices. A specific item query narrows the price match to that item.
+IG-only venues have no award prices. The snapshot is maintained separately
+from the scheduled IG refresh.

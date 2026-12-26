@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Foodie Map</title>
 <link rel="stylesheet" href="styles.css?v=shared-filters">
+<link rel="stylesheet" href="sweets.css?v=prices">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><text y='52' font-size='52'>🍜</text></svg>">
 </head>
 <body>
@@ -12,10 +13,42 @@
   <aside id="sidebar">
     <header id="brand">
       <button id="filter-toggle" type="button" aria-expanded="false" aria-controls="filters">篩選</button>
-      <h1>Foodie Map</h1>
+      <div class="brand-row">
+        <h1>Foodie Map</h1>
+        <div class="segments" id="modes" role="group" aria-label="地圖模式">
+          <button id="food-mode" aria-pressed="true">美食</button>
+          <button id="sweet-mode" aria-pressed="false" disabled>甜點</button>
+        </div>
+      </div>
       <p id="subtitle"><span id="current-source"></span><span id="stat"></span></p>
     </header>
 
+    <section id="sweet-filters" hidden>
+      <div class="filter">
+        <div class="filter-head"><label for="sweet-q">搜尋甜點</label><button class="linkish" id="sweet-reset">全部重設</button></div>
+        <input type="search" id="sweet-q" placeholder="店名、得獎品項、評審或地址" autocomplete="off">
+        <div id="sweet-results"></div>
+      </div>
+      <div class="filter">
+        <div class="filter-head"><span class="filter-label">500 甜</span><button id="sweet-clear" class="linkish">不限甜數</button></div>
+        <div class="segments" id="periods" role="group" aria-label="甜數計算期間">
+          <button id="annual"></button><button id="cumulative">歷年累計</button>
+        </div>
+        <div id="sweet-scale" role="group" aria-label="甜數，可複選"></div>
+        <div id="sweet-other"></div>
+      </div>
+      <div class="filter" id="sweet-price-filter">
+        <div class="filter-head"><span class="filter-label">得獎甜點單價 · NT$</span><button id="sweet-clear-price" class="linkish">不限價格</button></div>
+        <div id="sweet-prices" role="group" aria-label="每份單價，可複選"></div>
+        <div class="scale-hints" id="sweet-price-hint"></div>
+      </div>
+      <div class="filter"><div class="filter-head"><span class="filter-label">想吃什麼</span><button class="linkish" id="sweet-clear-tags">清除</button></div>
+        <div id="sweet-tags"></div>
+      </div>
+      <label class="sweet-check"><input type="checkbox" id="sweet-closed"> 顯示永久停業</label>
+      <details id="unmapped"><summary></summary><div></div></details>
+      <div id="award-sources">資料來源 · 500 甜　</div>
+    </section>
     <section id="filters">
       <div class="filter">
         <label for="search">搜尋</label>
@@ -122,6 +155,7 @@
   </div>
 </div>
 
-<script src="app.js?v=map-presets"></script>
+<script src="sweets.js?v=prices"></script>
+<script src="app.js?v=sweet-prices"></script>
 </body>
 </html>

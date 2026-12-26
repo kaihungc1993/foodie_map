@@ -129,6 +129,7 @@ const cssVar = (name) =>
   getComputedStyle(document.body).getPropertyValue(name).trim() || '#9a958c';
 
 function tierOf(r) {
+  if (Sweet.active) return Sweet.tier(r);
   return reviewOf(r)?.tier ?? null;
 }
 
@@ -366,6 +367,7 @@ function syncPresetNote() {
 }
 
 function visible() {
+  if (Sweet.active) return Sweet.visible();
   const { q, tiers, cats, budgets, recommendations } = S.filters;
   const terms = normalizeSearch(q.trim()).split(/\s+/).filter(Boolean);
   return S.restaurants.filter((r) => {
@@ -394,9 +396,9 @@ function visible() {
 }
 
 function applyFilters() {
-  syncPresetNote();
+  if (!Sweet.active) syncPresetNote();
   const rows = visible();
-  if (S.filters.cats.has('可續飯')) {
+  if (!Sweet.active && S.filters.cats.has('可續飯')) {
     rows.sort((a, b) => Number(!!b.rice_refills) - Number(!!a.rice_refills) ||
       (b.map_pr ?? -1) - (a.map_pr ?? -1));
   }
@@ -418,6 +420,7 @@ function applyFilters() {
   }
   syncLabels();
   hideCard();
+  if (Sweet.active) return Sweet.results(rows);
   renderStat(rows.length);
   renderResults(rows);
 }
@@ -462,6 +465,7 @@ function refreshMarker(id) {
   if (!m || !r) return;
   m.setIcon(markerIcon(r));
   m.setTitle(markerTitle(r));
+  m.setZIndex(Sweet.active ? Sweet.priority(r) : null);
   S.dirtyIcons.delete(id);
 }
 
@@ -609,29 +613,31 @@ function renderDetail(r) {
   if (r.aka && r.aka.length) {
     d.append(el('p', 'aka', `原名 ${r.aka.join('、')}`));
   }
-  const rev = reviewOf(r) || {};
-  if (rev.tagline) d.append(el('p', 'tagline', rev.tagline));
+  if (!Sweet.active) {
+    const rev = reviewOf(r) || {};
+    if (rev.tagline) d.append(el('p', 'tagline', rev.tagline));
 
-  const stats = el('div', 'stats');
-  const stat = (label, value) => {
-    const s = el('div', 'stat');
-    s.append(el('b', null, label), document.createTextNode(value));
-    return s;
-  };
-  stats.append(
-    stat(S.source === ALL ? '綜合評分' : accountMeta().label, scoreText(rev)),
-    ...(S.source === ALL ? [stat('參與評分', rev.ratedCount + ' 位')]
-      : [stat('造訪次數', rev.visits == null ? '—' : rev.visits + ' 次')]),
-    ...(rev.pendingCount ? [stat('待校準', rev.pendingCount + ' 位')] : []),
-    stat('全部博主推薦', (r.recommendation_count || 0) + ' 位'),
-    stat('人均預算', priceLabel(rev, r.currency) || '—'),
-    stat('最近一次', fmtDate(rev.last_visit) || '—'),
-    stat('用餐時段', mealLabel(r)),
-    ...(guideStarLabel(r) ? [stat('合輯評級', guideStarLabel(r))] : []),
-    stat('每週公休', r.closed_days == null ? '—'
-         : r.closed_days === 0 ? '無' : `${r.closed_days} 天`),
-  );
-  d.append(stats);
+    const stats = el('div', 'stats');
+    const stat = (label, value) => {
+      const s = el('div', 'stat');
+      s.append(el('b', null, label), document.createTextNode(value));
+      return s;
+    };
+    stats.append(
+      stat(S.source === ALL ? '綜合評分' : accountMeta().label, scoreText(rev)),
+      ...(S.source === ALL ? [stat('參與評分', rev.ratedCount + ' 位')]
+        : [stat('造訪次數', rev.visits == null ? '—' : rev.visits + ' 次')]),
+      ...(rev.pendingCount ? [stat('待校準', rev.pendingCount + ' 位')] : []),
+      stat('全部博主推薦', (r.recommendation_count || 0) + ' 位'),
+      stat('人均預算', priceLabel(rev, r.currency) || '—'),
+      stat('最近一次', fmtDate(rev.last_visit) || '—'),
+      stat('用餐時段', mealLabel(r)),
+      ...(guideStarLabel(r) ? [stat('合輯評級', guideStarLabel(r))] : []),
+      stat('每週公休', r.closed_days == null ? '—'
+           : r.closed_days === 0 ? '無' : `${r.closed_days} 天`),
+    );
+    d.append(stats);
+  } else Sweet.detail(r, d);
 
   if (r.searchTags.length) {
     const chips = el('div', 'chips');
@@ -656,7 +662,7 @@ function renderDetail(r) {
   gm.href = mapsUrl(r);
   gm.target = '_blank';
   gm.rel = 'noopener';
-  row.append(gm);
+  if (!Sweet.active || r.lat != null) row.append(gm);
   if (r.posts[0]?.url) {
     const ig = el('a', 'ghost', '最新貼文');
     ig.href = r.posts[0].url;
@@ -666,35 +672,37 @@ function renderDetail(r) {
   }
   d.append(row);
 
-  const table = el('table', 'review-table');
-  table.append(el('caption', null, '全部食記 · ' + Object.keys(r.reviews).length + ' 位博主'));
-  const headers = el('tr');
-  for (const title of ['博主', '原分', 'PR', '推薦', '人均']) {
-    const cell = el('th', null, title);
-    cell.scope = 'col';
-    headers.append(cell);
+  if (!Sweet.active) {
+    const table = el('table', 'review-table');
+    table.append(el('caption', null, '全部食記 · ' + Object.keys(r.reviews).length + ' 位博主'));
+    const headers = el('tr');
+    for (const title of ['博主', '原分', 'PR', '推薦', '人均']) {
+      const cell = el('th', null, title);
+      cell.scope = 'col';
+      headers.append(cell);
+    }
+    table.append(headers);
+    for (const [name, v] of Object.entries(r.reviews)) {
+      const tr = el('tr');
+      const author = el('th');
+      author.scope = 'row';
+      const link = el('a', null, accountMeta(name)?.label || name);
+      link.href = accountMeta(name)?.url || 'https://www.instagram.com/' + encodeURIComponent(name) + '/';
+      link.target = '_blank';
+      link.rel = 'noopener';
+      link.title = '@' + name;
+      author.append(link);
+      const recommendation = v.recommendation_source === 'percentile' ? '高分'
+        : v.recommendation == null ? '—' : v.recommendation ? '明推' : '不推';
+      const raw = v.rating_derived ? null : v.rating;
+      const pr = v.pr == null ? (raw == null ? '—' : '待校準') : String(Math.floor(v.pr));
+      tr.append(author, el('td', null, rawRating(raw, name) || '—'),
+        el('td', null, pr),
+        el('td', null, recommendation), el('td', null, priceLabel(v, r.currency) || '—'));
+      table.append(tr);
+    }
+    d.append(table);
   }
-  table.append(headers);
-  for (const [name, v] of Object.entries(r.reviews)) {
-    const tr = el('tr');
-    const author = el('th');
-    author.scope = 'row';
-    const link = el('a', null, accountMeta(name)?.label || name);
-    link.href = accountMeta(name)?.url || 'https://www.instagram.com/' + encodeURIComponent(name) + '/';
-    link.target = '_blank';
-    link.rel = 'noopener';
-    link.title = '@' + name;
-    author.append(link);
-    const recommendation = v.recommendation_source === 'percentile' ? '高分'
-      : v.recommendation == null ? '—' : v.recommendation ? '明推' : '不推';
-    const raw = v.rating_derived ? null : v.rating;
-    const pr = v.pr == null ? (raw == null ? '—' : '待校準') : String(Math.floor(v.pr));
-    tr.append(author, el('td', null, rawRating(raw, name) || '—'),
-      el('td', null, pr),
-      el('td', null, recommendation), el('td', null, priceLabel(v, r.currency) || '—'));
-    table.append(tr);
-  }
-  d.append(table);
 
   /* --- personal note --- */
   d.append(el('div', 'section-title', '我的筆記'));
@@ -728,6 +736,7 @@ function renderDetail(r) {
     d.append(el('div', 'post-date', `上次儲存 ${fmtDate(S.notes[r.id].updated)}`));
   }
 
+  if (!r.posts.length) return;
   /* --- posts --- */
   d.append(el('div', 'section-title', `貼文（${r.posts.length}）`));
   for (const p of r.posts) {
@@ -740,7 +749,8 @@ function renderDetail(r) {
     }
     const right = el('span', `score ${ratingClassFor(p.rating, p.source_account)}`,
       p.rating == null ? '' : `${rawRating(p.rating, p.source_account)}${p.visits ? ` · ${p.visits}訪` : ''}`);
-    head.append(left, right);
+    head.append(left);
+    if (!Sweet.active) head.append(right);
     box.append(head);
 
     if (p.roundup) {
@@ -899,6 +909,11 @@ function showCard(r, ev) {
   const box = $('hovercard');
   box.textContent = '';
 
+  if (Sweet.active) {
+    Sweet.card(r, box);
+    box.hidden = false;
+    return moveCard(ev);
+  }
   const top = el('div', 'hc-top');
   top.append(el('h4', null, r.name || '(無店名)'));
   const rev = reviewOf(r) || {};
@@ -977,7 +992,7 @@ const pinIcons = new Map();
 function markerIcon(r) {
   const t = tierOf(r);
   if (pinIcons.has(t)) return pinIcons.get(t);
-  const star = t != null && t >= tierCount() - 1;
+  const star = Sweet.active ? t === 5 : t != null && t >= tierCount() - 1;
   const low = t == null || t === 0;
   const size = star ? 24 : low ? 12 : 16;
   const canvas = document.createElement('canvas');
@@ -988,7 +1003,7 @@ function markerIcon(r) {
   const path = new Path2D(star ? STAR_PATH : '');
   if (star) ctx.scale(1.07, 1.07);
   else path.arc(0, 0, low ? 4.8 : 6.5, 0, Math.PI * 2);
-  ctx.fillStyle = ratingColor(r);
+  ctx.fillStyle = Sweet.active ? Sweet.color(t) : ratingColor(r);
   ctx.globalAlpha = star ? 1 : low ? 0.8 : 0.95;
   ctx.fill(path);
   ctx.globalAlpha = 1;
@@ -1007,6 +1022,7 @@ function markerIcon(r) {
 }
 
 function markerTitle(r) {
+  if (Sweet.active) return r.name + " · " + Sweet.label(r);
   return r.name + ' · ' + scoreText(reviewOf(r));
 }
 
@@ -1078,7 +1094,7 @@ function syncLabels() {
   const zoom = S.map.getZoom();
   const showNames = zoom >= NAME_ZOOM;
   // Reviewers use different scales. Only show numbers for a single source.
-  const showScores = zoom >= LABEL_ZOOM && S.source !== ALL;
+  const showScores = !Sweet.active && zoom >= LABEL_ZOOM && S.source !== ALL;
   S.labels.anchor = null;
   layer.style.transform = '';
   layer.replaceChildren();
@@ -1101,7 +1117,7 @@ function syncLabels() {
     const tier = tierOf(row);
     const rating = reviewOf(row)?.rating;
     const radius = marker.getIcon().scaledSize.width / 2;
-    const pin = { x, y, radius, priority: tier ?? -1, rating: showScores ? rating : null };
+    const pin = { x, y, radius, priority: Sweet.active ? Sweet.priority(row) : tier ?? -1, rating: showScores ? rating : null };
     if (showScores && rating != null && tier !== 0) {
       pin.score = el('span', 'pin-score', scoreText(reviewOf(row)));
       fragment.append(pin.score);
@@ -1169,12 +1185,13 @@ function initMap() {
   });
   installLabels();
 
-  for (const r of S.restaurants) {
+  for (const r of S.byId.values()) {
     if (r.lat == null) continue;
     const m = new google.maps.Marker({
       position: { lat: r.lat, lng: r.lng },
       map: null,     // attached by applyFilters; see below
       title: markerTitle(r),
+      zIndex: Sweet.active ? Sweet.priority(r) : undefined,
       icon: markerIcon(r),
       optimized: true,
     });
@@ -1186,7 +1203,7 @@ function initMap() {
     });
     m.addListener('mousemove', (e) => moveCard(e.domEvent));
     m.addListener('mouseout', () => {
-      m.setZIndex(null);
+      m.setZIndex(Sweet.active ? Sweet.priority(r) : null);
       hideCard();
     });
     S.markers.set(r.id, m);
@@ -1194,7 +1211,7 @@ function initMap() {
   applyFilters();
 
   if (S.selected) {
-    const r = S.restaurants.find((x) => x.id === S.selected);
+    const r = S.byId.get(S.selected);
     if (r?.lat != null) { S.map.setCenter({ lat: r.lat, lng: r.lng }); S.map.setZoom(16); }
   }
 }
@@ -1642,10 +1659,12 @@ function wireFilters() {
 /* ---------- boot ---------- */
 
 async function main() {
-  const [config, data, notes] = await Promise.all([
+  const [config, data, notes, prices, sweets] = await Promise.all([
     fetch('data/config.json', { cache: 'no-cache' }).then((r) => r.json()),
     fetch('data/restaurants.json', { cache: 'no-cache' }).then((r) => r.json()),
     fetch('data/notes.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : {})).catch(() => ({})),
+    fetch('data/sweet-prices.json', { cache: 'no-cache' }).then(r => r.json()).catch(() => null),
+    fetch('data/sweets.json', { cache: 'no-cache' }).then(r => r.json()).catch(() => null),
   ]);
 
   S.config = config;
@@ -1678,15 +1697,13 @@ async function main() {
   renderCategories(data.categories);
   updateSources();
 
-  const asked = new URLSearchParams(location.search).get('r');
-  const deepLink = asked && !S.restaurants.some((r) => r.id === asked)
-    ? S.aliases[asked] : asked;
-  if (deepLink && S.restaurants.some((r) => r.id === deepLink)) {
-    // A deep link may point at a restaurant the current reviewer never wrote
-    // about; switch to one who did rather than opening an empty panel.
-    const r = S.restaurants.find((x) => x.id === deepLink);
-    if (!reviewOf(r)) { S.sources.clear(); updateSources(); }
-    select(deepLink, false);
+  const params = new URLSearchParams(location.search);
+  const asked = params.get('r');
+  Sweet.init(sweets, prices, params.get('mode') === 'dessert' || !!asked?.startsWith('sweet-'));
+  const r = S.byId.get(asked) || S.byId.get(S.aliases[asked]);
+  if (r && (Sweet.active ? Sweet.includes(r) : S.restaurants.includes(r))) {
+    if (!Sweet.active && !reviewOf(r)) { S.sources.clear(); updateSources(); }
+    select(r.id, false);
   }
 
   try {

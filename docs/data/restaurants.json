@@ -148619,27 +148619,27 @@
       "accounts": [
         "jc_foodidi"
       ],
-      "address": "700臺南市中西區淺草里正興街92號",
+      "address": "台北市松山區新中街12-1號（2022 限時快閃）",
       "aka": [],
-      "business_status": "OPERATIONAL",
+      "business_status": null,
       "categories": [
         "咖啡廳",
         "冰品",
         "甜點"
       ],
-      "closed_days": 0,
-      "dinner_days": 6,
+      "closed_days": null,
+      "dinner_days": null,
       "from_roundup": false,
       "guide_stars": null,
       "id": "name:astandx蜷尾家",
       "last_visit": "2022-07-31T14:28:40.000Z",
-      "lat": 22.9943353,
-      "lng": 120.19710479999999,
+      "lat": null,
+      "lng": null,
       "location_tag": null,
-      "lunch_days": 7,
+      "lunch_days": null,
       "map_pr": 99.17763,
       "name": "A STAND x 蜷尾家",
-      "place_id": "ChIJbTv_-WR2bjQR77wGAOikk1o",
+      "place_id": null,
       "post_count": 1,
       "posts": [
         {
@@ -148693,8 +148693,8 @@
           "visits": 1
         }
       },
-      "serves_dinner": true,
-      "serves_lunch": true,
+      "serves_dinner": null,
+      "serves_lunch": null,
       "tagline": "🍦日曬海鹽牛奶x義式提拉米蘇 💰160",
       "tags": [],
       "tier": 3,

@@ -1,0 +1,1114 @@
+{
+  "venues": {
+    "sweet-0815535b18c0": {
+      "Shibusa─招牌黑巧克力蛋糕": {
+        "amount": 270,
+        "source": "官網",
+        "url": "https://www.yuchocolatier.com.tw/zh-hant/pages/daily-pastries",
+        "checked": "2026-12-27"
+      },
+      "煦─畬室經典巧克力塔": {
+        "amount": 220,
+        "source": "官網",
+        "url": "https://www.yuchocolatier.com.tw/zh-hant/pages/daily-pastries",
+        "checked": "2026-12-27"
+      },
+      "畬室四產地香草千層派": {
+        "amount": 450,
+        "source": "官網",
+        "url": "https://www.yuchocolatier.com.tw/zh-hant/pages/daily-pastries",
+        "checked": "2026-12-27"
+      },
+      "若水─Lagavulin16年泥煤威士忌巧克力蛋糕": {
+        "amount": 270,
+        "source": "官網",
+        "url": "https://www.yuchocolatier.com.tw/zh-hant/pages/daily-pastries",
+        "checked": "2026-12-27"
+      },
+      "金桔茉莉─多層次蛋糕": {
+        "amount": 270,
+        "source": "官網",
+        "url": "https://www.yuchocolatier.com.tw/zh-hant/pages/daily-pastries",
+        "checked": "2026-12-27"
+      },
+      "踏雪歸林─畬室黑森林蛋糕": {
+        "amount": 310,
+        "source": "官網",
+        "url": "https://www.yuchocolatier.com.tw/zh-hant/pages/daily-pastries",
+        "checked": "2026-12-27"
+      },
+      "百香一百香果巧克力蛋糕": {
+        "amount": 240,
+        "source": "官網",
+        "url": "https://www.yuchocolatier.com.tw/zh-hant/pages/daily-pastries",
+        "checked": "2026-12-27"
+      },
+      "醺紅─陳年櫻桃白蘭地巧克力塔": {
+        "amount": 235,
+        "source": "官網",
+        "url": "https://www.yuchocolatier.com.tw/zh-hant/pages/daily-pastries",
+        "checked": "2026-12-27"
+      },
+      "畬室巧克力千層派": {
+        "amount": 450,
+        "source": "官網",
+        "url": "https://www.yuchocolatier.com.tw/products/millefeuille-chocolat-signature",
+        "checked": "2026-12-27"
+      },
+      "經典草莓千層派": {
+        "amount": 480,
+        "source": "參考",
+        "url": "https://www.sdareso.com/food/7813/2026%E5%8F%B0%E5%8C%97%E6%B3%95%E5%BC%8F%E7%94%9C%E9%BB%9E%E6%8E%A8%E8%96%A6TOP9%EF%BD%9C%E5%89%8D9%E5%90%8D%E7%AB%9F%E7%84%B6%E9%83%BD%E5%9C%A8%E5%A4%A7%E5%AE%89%E5%8D%80%EF%BC%81Google%E8%A9%95%E5%88%86%E3%80%81500%E7%94%9C%E8%A9%95%E9%91%91%E8%88%87%E6%8E%92%E9%9A%8A%E7%86%B1%E5%BA%A6%E5%AE%8C%E6%95%B4%E6%8E%92%E8%A1%8C",
+        "checked": "2026-12-27",
+        "note": "內用限定"
+      }
+    },
+    "sweet-a02e08499303": {
+      "冷凍芋": {
+        "amount": 55,
+        "source": "食記",
+        "url": "https://flyblog.cc/post-38938591/",
+        "checked": "2026-12-27"
+      }
+    },
+    "sweet-b878cc1a94ea": {
+      "FReNCHIE招牌法式吐司": {
+        "amount": 320,
+        "source": "食記",
+        "url": "https://ewithu.app/%E5%8F%B0%E7%81%A3%E7%BE%8E%E9%A3%9F/%E5%8F%B0%E4%B8%AD%E7%BE%8E%E9%A3%9F/2585/",
+        "checked": "2026-12-27"
+      }
+    },
+    "sweet-d48cc3d15e79": {
+      "大溪地香草聖多諾黑": {
+        "amount": 320,
+        "source": "官網",
+        "url": "https://www.quelques-patisseries.com/categories/%E5%B0%8F%E8%9B%8B%E7%B3%95",
+        "checked": "2026-12-27"
+      },
+      "鐵觀音巧克力塔": {
+        "amount": 230,
+        "source": "官網",
+        "url": "https://www.quelques-patisseries.com/categories/%E5%B0%8F%E8%9B%8B%E7%B3%95",
+        "checked": "2026-12-27"
+      },
+      "黑森林": {
+        "amount": 290,
+        "source": "官網",
+        "url": "https://www.quelques-patisseries.com/categories/%E5%B0%8F%E8%9B%8B%E7%B3%95",
+        "checked": "2026-12-27"
+      },
+      "花柚開好了": {
+        "amount": 250,
+        "source": "官網",
+        "url": "https://www.quelques-patisseries.com/categories/%E5%B0%8F%E8%9B%8B%E7%B3%95",
+        "checked": "2026-12-27"
+      }
+    },
+    "sweet-f0df0dd59e17": {
+      "黑米栗子鬆糕": {
+        "amount": 55,
+        "source": "報導",
+        "url": "https://news.ustv.com.tw/food/shop/9534",
+        "checked": "2026-12-27"
+      }
+    },
+    "sweet-27ceca6242d0": {
+      "豆花": {
+        "amount": 55,
+        "source": "食記",
+        "url": "https://tabelog.com/taiwan/A5403/A540314/54001350/",
+        "checked": "2026-12-27"
+      }
+    },
+    "sweet-3afb5d2048fa": {
+      "芝麻島Sesame Island": {
+        "amount": 240,
+        "source": "食記",
+        "url": "https://www.youtube.com/watch?v=82xr3xpB1SQ",
+        "checked": "2026-12-27"
+      }
+    },
+    "sweet-b4ae54bd62d5": {
+      "法式吐司 Fluffy French Toast": {
+        "amount": 380,
+        "source": "食記",
+        "url": "https://vocus.cc/article/67d410b5fd897800014a796f",
+        "checked": "2026-12-27"
+      }
+    },
+    "sweet-bde7981b0156": {
+      "檸檬橄欖油蛋糕": {
+        "amount": 180,
+        "source": "食記",
+        "url": "https://upssmile.com/222863/cafe-parmentier",
+        "checked": "2026-12-27"
+      }
+    },
+    "sweet-4ec344b70de7": {
+      "酸奶起司蛋糕": {
+        "amount": 160,
+        "source": "舊食記",
+        "url": "https://www.popdaily.com.tw/forum/food/1431726?amp=1&is_app=true",
+        "checked": "2026-12-27"
+      }
+    },
+    "sweet-0695a1617ab4": {
+      "嗜酒師": {
+        "amount": 210,
+        "source": "舊食記",
+        "url": "https://www.poponote.com/note/63832e868dca452637f0dc21",
+        "checked": "2026-12-27"
+      },
+      "提拉米蘇": {
+        "amount": 180,
+        "source": "舊食記",
+        "url": "https://www.poponote.com/note/63832e868dca452637f0dc21",
+        "checked": "2026-12-27"
+      }
+    },
+    "sweet-950f98227162": {
+      "吉那圈": {
+        "amount": 110,
+        "source": "平台",
+        "url": "https://www.cutaway.com.tw/makeOrder.php?sid=2627",
+        "checked": "2026-12-27"
+      }
+    },
+    "sweet-2e39aa9e1e5c": {
+      "招牌榕豆花": {
+        "amount": 90,
+        "source": "食記",
+        "url": "https://blake.com.tw/blog/post/ronmuseum",
+        "checked": "2026-12-27"
+      }
+    },
+    "sweet-35aefbee6045": {
+      "炸豆腐奶": {
+        "amount": 480,
+        "source": "舊食記",
+        "url": "https://www.poponote.com/note/64d6685e296aa57c4e27d8af",
+        "checked": "2026-12-27"
+      }
+    },
+    "sweet-c2faf4d40839": {
+      "芝麻湯圓+花生湯": {
+        "amount": 110,
+        "source": "報導",
+        "url": "https://v3.mnews.tw/story/mm-20261208bus001",
+        "checked": "2026-12-27"
+      }
+    },
+    "sweet-76caea2d953d": {
+      "草莓大福": {
+        "amount": 90,
+        "source": "食記",
+        "url": "https://almablog.tw/blog/post/sanmingtang",
+        "checked": "2026-12-27"
+      }
+    },
+    "sweet-407ac80774be": {
+      "本和香糖布丁": {
+        "amount": 100,
+        "source": "官網",
+        "url": "https://shop.muji.tw/muji-journal/cafe/pdf/assets/pdf/MENU-2.pdf#page=2",
+        "checked": "2026-12-27"
+      }
+    },
+    "sweet-ba942b1e96e2": {
+      "肉桂捲": {
+        "amount": 120,
+        "source": "參考",
+        "url": "https://ifoodie.tw/post/67aca367eb74c4f3118b01a5-Le-Cinq%EF%BD%9C%E4%BF%A1%E7%BE%A9%E5%8D%80%E6%AD%90%E5%BC%8F%E5%BE%A9%E5%8F%A4%E9%A2%A8%E6%A0%BC%EF%BC%8C%E5%A4%A7%E9%9A%B1",
+        "checked": "2026-12-27"
+      }
+    },
+    "sweet-6a9232e71514": {
+      "焦糖鹹奶油閃電泡芙": {
+        "amount": 190,
+        "source": "平台",
+        "url": "https://www.cutaway.com.tw/makeOrder.php?sid=2516",
+        "checked": "2026-12-27"
+      },
+      "馬卡龍": {
+        "amount": 75,
+        "source": "食記",
+        "url": "https://hedonistjun.com/1789-cafe-patisserie-2/",
+        "checked": "2026-12-27",
+        "note": "栗子口味"
+      }
+    },
+    "sweet-f131bee6b52b": {
+      "手工焦糖布丁與煉乳醬、花生": {
+        "amount": 160,
+        "source": "食記",
+        "url": "https://imcoidjz.pixnet.net/blog/posts/16058118527",
+        "checked": "2026-12-27"
+      }
+    },
+    "sweet-ec741bc07c32": {
+      "豆花": {
+        "amount": 50,
+        "source": "食記",
+        "url": "https://crea.bunshun.jp/articles/47096?page=3&pn=6",
+        "checked": "2026-12-27"
+      }
+    },
+    "sweet-34c98a4e5a7b": {
+      "草莓純生鮮奶油蛋糕": {
+        "amount": 200,
+        "source": "食記",
+        "url": "https://tw.openrice.com/zh-tw/taipei/review/%E5%8F%B0%E5%8C%97%E5%BF%85%E5%90%83%E7%94%9C%E9%BB%9E-%E6%B3%95%E6%9C%8B%E7%83%98%E7%84%99%E7%94%9C%E9%BB%9E%E5%9D%8A-2023%E8%8D%89%E8%8E%93%E5%AD%A3%E5%A4%A2%E5%B9%BB%E7%99%BB%E5%A0%B4-%E8%8D%89%E8%8E%93%E5%A4%A7%E7%A6%8F-%E8%8D%89%E8%8E%93%E5%8D%83%E5%B1%A4-e197274",
+        "checked": "2026-12-27",
+        "note": "切片"
+      }
+    },
+    "sweet-2b654eb0d6f0": {
+      "傳統法式舒芙蕾": {
+        "amount": 600,
+        "source": "食記",
+        "url": "https://sherry2003.pixnet.net/blog/posts/8233655846",
+        "checked": "2026-12-27"
+      }
+    },
+    "sweet-a992fe71b96b": {
+      "栗子蒙布朗": {
+        "amount": 180,
+        "source": "食記",
+        "url": "https://www.dcard.tw/f/food/p/241836490",
+        "checked": "2026-12-27"
+      }
+    },
+    "sweet-eb59c626a37f": {
+      "四種酒提拉米蘇": {
+        "amount": 220,
+        "source": "舊食記",
+        "url": "https://venuslin.tw/simple-kaffa/",
+        "checked": "2026-12-27"
+      },
+      "皺皺半熟蜂蜜蛋糕": {
+        "amount": 150,
+        "source": "食記",
+        "url": "https://ginatw.com/simple-kaffa-flagship-taipei/",
+        "checked": "2026-12-27"
+      }
+    },
+    "sweet-0627c96479c7": {
+      "胡桃派": {
+        "amount": 220,
+        "source": "參考",
+        "url": "https://menutaiwan.com/tw/restaurants/ih5TVTRPKq",
+        "checked": "2026-12-27"
+      }
+    },
+    "sweet-cbecb44ce02e": {
+      "聖多諾黑": {
+        "amount": 320,
+        "source": "食記",
+        "url": "https://www.dcard.tw/f/food/p/241773124",
+        "checked": "2026-12-27"
+      }
+    },
+    "sweet-4da2180c261a": {
+      "可麗露": {
+        "amount": 90,
+        "source": "官網",
+        "url": "https://www.dococodessert.com/zh-hant/pages/dococo-dessert-location",
+        "checked": "2026-12-27",
+        "note": "紅酒無花果口味"
+      }
+    },
+    "sweet-7a114a7913e7": {
+      "豆花": {
+        "amount": 60,
+        "source": "食記",
+        "url": "https://www.dcard.tw/%40agoodlife1986/post/259194130",
+        "checked": "2026-12-27",
+        "note": "綜合豆花"
+      }
+    },
+    "sweet-4c7a6a786f52": {
+      "開心果草莓塔": {
+        "amount": 240,
+        "source": "官網",
+        "url": "https://www.brillante.tw/collections/%E6%B3%95%E5%BC%8F%E5%B0%8F%E8%9B%8B%E7%B3%95",
+        "checked": "2026-12-27",
+        "note": "2 吋"
+      }
+    },
+    "sweet-2d26eed6edab": {
+      "鐵觀音無花果戚風": {
+        "amount": 240,
+        "source": "食記",
+        "url": "https://www.poponote.com/note/65eb6d158a7ae200083ddf7f",
+        "checked": "2026-12-27"
+      }
+    },
+    "sweet-dfad575930b4": {
+      "招牌鳳李冰": {
+        "amount": 55,
+        "source": "食記",
+        "url": "https://tw.trip.com/moments/detail/taipei-360-123461186/",
+        "checked": "2026-12-27"
+      }
+    },
+    "sweet-fb9a76c09f22": {
+      "巨大巧克力蛋糕": {
+        "amount": 590,
+        "source": "官網",
+        "url": "https://www.smithandwollensky.com.tw/zh_TW/menu/taipei",
+        "checked": "2026-12-27"
+      }
+    },
+    "sweet-a9a2707b569a": {
+      "法式鄉村蘋果派": {
+        "amount": 130,
+        "source": "官網",
+        "url": "https://www.boitedebijou.com.tw/cake-biscuit.html",
+        "checked": "2026-12-27"
+      }
+    },
+    "sweet-44f21064afac": {
+      "海鹽烤焦糖豆花": {
+        "amount": 50,
+        "source": "舊食記",
+        "url": "https://www.popdaily.com.tw/forum/food/1369497?amp=1",
+        "checked": "2026-12-27"
+      }
+    },
+    "sweet-a641f7d89a74": {
+      "綠豆湯": {
+        "amount": 20,
+        "source": "參考",
+        "url": "https://ifoodie.tw/restaurant/5b5376932756dd51fc8539d6-%E4%BB%81%E6%84%9B%E4%B8%80%E8%A1%97%E7%B6%A0%E8%B1%86%E6%B9%AF",
+        "checked": "2026-12-27"
+      }
+    },
+    "sweet-af72ce2ddce6": {
+      "北海道小樽布丁": {
+        "amount": 50,
+        "source": "報導",
+        "url": "https://news.ustv.com.tw/food/shop/1942",
+        "checked": "2026-12-27"
+      }
+    },
+    "sweet-f137ad9e7d5c": {
+      "聖多諾黑": {
+        "amount": 210,
+        "source": "舊食記",
+        "url": "https://www.lulucydiary.com/2023/02/wuniquetaipei/",
+        "checked": "2026-12-27"
+      },
+      "聖多諾黑 Saint Honoré": {
+        "amount": 210,
+        "source": "舊食記",
+        "url": "https://www.lulucydiary.com/2023/02/wuniquetaipei/",
+        "checked": "2026-12-27"
+      }
+    },
+    "sweet-e5865fd5d680": {
+      "蛋黃酥": {
+        "amount": 50,
+        "source": "食記",
+        "url": "https://food.timetables.tw/restaurant/ChIJq2eBLpQ4aTQRy82FrmcQHXs/",
+        "checked": "2026-12-27"
+      },
+      "小月餅": {
+        "amount": 40,
+        "source": "食記",
+        "url": "https://food.timetables.tw/restaurant/ChIJq2eBLpQ4aTQRy82FrmcQHXs/",
+        "checked": "2026-12-27"
+      }
+    },
+    "sweet-4f29f8383de6": {
+      "可麗露": {
+        "amount": 60,
+        "source": "食記",
+        "url": "https://tenjo.tw/la-fossette/",
+        "checked": "2026-12-27"
+      }
+    },
+    "sweet-26e331311a4b": {
+      "黑糖芋泥": {
+        "amount": 260,
+        "source": "平台",
+        "url": "https://www.ubereats.com/tw/store/%E5%A4%A9%E4%B8%8B%E4%B8%89%E7%B5%95%E9%BA%B5%E9%A3%9F%E9%A4%A8/dPNsUivoS_2r8w7Xf9QQQQ",
+        "checked": "2026-12-27"
+      }
+    },
+    "sweet-ca99373d5483": {
+      "香蕉奶油派": {
+        "amount": 150,
+        "source": "食記",
+        "url": "https://foodguidehub.pixnet.net/blog/posts/851662755955222808",
+        "checked": "2026-12-27"
+      }
+    },
+    "sweet-2393016da5e8": {
+      "米苔目冰": {
+        "amount": 55,
+        "source": "參考",
+        "url": "https://www.ifoodie.tw/restaurant/55a48901c03a1002ad8ace14-%E6%9E%97%E5%8F%A3%E7%B1%B3%E8%8B%94%E7%9B%AE%E5%86%B0",
+        "checked": "2026-12-27"
+      }
+    },
+    "sweet-ed0b76a88134": {
+      "綜合水果切盤": {
+        "amount": 60,
+        "source": "官網",
+        "url": "https://page.line.me/867lkvbv",
+        "checked": "2026-12-27",
+        "note": "小份"
+      }
+    },
+    "sweet-a210bfb85484": {
+      "紅心芭樂戚風蛋糕": {
+        "amount": 165,
+        "source": "食記",
+        "url": "https://ayuulife.com/%E3%80%90%E5%8F%B0%E5%8C%97%E3%80%91%E7%94%9C%E9%BB%9E%E6%8E%A7%E5%BF%85%E8%B8%A9%E9%BB%9E%EF%BC%81%E9%84%89%E6%9D%91%E6%99%82%E5%B0%9A%E9%A2%A8%E5%92%96%E5%95%A1%E5%BB%B3%EF%BD%9C%E7%B4%85%E5%BF%83/",
+        "checked": "2026-12-27"
+      },
+      "海鹽焦糖起司塔": {
+        "amount": 195,
+        "source": "食記",
+        "url": "https://ayuulife.com/%E3%80%90%E5%8F%B0%E5%8C%97%E3%80%91%E7%94%9C%E9%BB%9E%E6%8E%A7%E5%BF%85%E8%B8%A9%E9%BB%9E%EF%BC%81%E9%84%89%E6%9D%91%E6%99%82%E5%B0%9A%E9%A2%A8%E5%92%96%E5%95%A1%E5%BB%B3%EF%BD%9C%E7%B4%85%E5%BF%83/",
+        "checked": "2026-12-27"
+      }
+    },
+    "sweet-e8f72f71ade9": {
+      "食在好冰": {
+        "amount": 129,
+        "source": "舊食記",
+        "url": "https://ciaoz.tw/riceminicake/",
+        "checked": "2026-12-27"
+      }
+    },
+    "sweet-929fcfaf863d": {
+      "破酥糖包": {
+        "amount": 40,
+        "source": "報導",
+        "url": "https://www.walkerland.com.tw/article/view/394038",
+        "checked": "2026-12-27"
+      }
+    },
+    "sweet-09b577a9e117": {
+      "綜合冰": {
+        "amount": 50,
+        "source": "報導",
+        "url": "https://tw.news.yahoo.com/news/%E8%A3%B4%E7%A4%BE%E9%95%B7%E5%B0%8F%E5%90%83%E6%89%8B%E8%A8%9828-%E9%AB%98%E9%9B%84%E5%B7%B7%E4%BB%94%E5%85%A7%E7%BE%8E%E9%A3%9F%E4%B9%8B%E9%B9%BD%E5%9F%95%E5%B0%8F%E5%90%83-%E4%B8%8B-015700383.html",
+        "checked": "2026-12-27"
+      }
+    },
+    "sweet-88632fb5eb3f": {
+      "金糖原味": {
+        "amount": 60,
+        "source": "參考",
+        "url": "https://needmorefood.com/RUryK4.html",
+        "checked": "2026-12-27"
+      }
+    },
+    "sweet-fbba5be2d523": {
+      "酒釀芝麻湯圓": {
+        "amount": 110,
+        "source": "食記",
+        "url": "https://blake.com.tw/blog/post/yupinyuan",
+        "checked": "2026-12-27"
+      },
+      "桂花綜合湯圓(冰)": {
+        "amount": 90,
+        "source": "參考",
+        "url": "https://www.fonfood.com/store/249928",
+        "checked": "2026-12-27"
+      }
+    },
+    "sweet-b9d9c95f2f06": {
+      "鳳梨冰": {
+        "amount": 25,
+        "source": "食記",
+        "url": "https://food.timetables.tw/restaurant/ChIJ94pZXQ8aaTQRJa9yUok5M70/",
+        "checked": "2026-12-27",
+        "note": "小杯"
+      }
+    },
+    "sweet-43078e5caa38": {
+      "八寶冰": {
+        "amount": 60,
+        "source": "參考",
+        "url": "https://foods-map.blogspot.com/2025/11/blog-post_44.html",
+        "checked": "2026-12-27"
+      }
+    },
+    "sweet-74f31260a4ee": {
+      "餡蜜": {
+        "amount": 160,
+        "source": "食記",
+        "url": "https://havefunday.com/taiwan-foods/hualien-foods-10/",
+        "checked": "2026-12-27"
+      }
+    },
+    "sweet-928c28528a4d": {
+      "國王派": {
+        "amount": 275,
+        "source": "食記",
+        "url": "https://travelcom.com.tw/tehmag261126/09_%E6%B3%95%E5%BC%8F%E7%B6%93%E5%85%B8%E5%9C%8B%E7%8E%8B%E6%B4%BE%E5%88%87%E7%89%87-nt275%E3%80%82%E5%9C%96%E7%89%87%E4%BE%86%E6%BA%90%EF%BC%9A%E6%8B%BE%E7%A9%97bakery/",
+        "checked": "2026-12-27",
+        "note": "切片"
+      }
+    },
+    "sweet-03495676571c": {
+      "草莓純生鮮奶油蛋糕": {
+        "amount": 185,
+        "source": "食記",
+        "url": "https://flyblog.cc/kaju/",
+        "checked": "2026-12-27"
+      }
+    },
+    "sweet-ae0cbc1c8ee0": {
+      "豆花": {
+        "amount": 65,
+        "source": "食記",
+        "url": "https://litwenblog.com/datong-shanweidouhua/",
+        "checked": "2026-12-27",
+        "note": "兩種配料"
+      }
+    },
+    "sweet-9001d2a1c0d5": {
+      "Gelato": {
+        "amount": 120,
+        "source": "官網",
+        "url": "https://www.domanitaipei.com/menu/bar_festival.pdf#page=3",
+        "checked": "2026-12-27"
+      }
+    },
+    "sweet-426ba55ebd92": {
+      "蒙古炸奶豆腐": {
+        "amount": 60,
+        "source": "食記",
+        "url": "https://upssmile.com/273438/qin-wei-guan",
+        "checked": "2026-12-27"
+      },
+      "核桃酪": {
+        "amount": 220,
+        "source": "食記",
+        "url": "https://wunweistories.com/food-qin-wei-guan-20241201/",
+        "checked": "2026-12-27"
+      }
+    },
+    "sweet-ec2b9f4485b4": {
+      "柔玉 じゅうだま": {
+        "amount": 140,
+        "source": "報導",
+        "url": "https://www.walkerland.com.tw/article/view/401272",
+        "checked": "2026-12-27"
+      }
+    },
+    "sweet-c3c9d8cb4292": {
+      "燒麻糬": {
+        "amount": 40,
+        "source": "報導",
+        "url": "https://ajtravel.tw/2017-12-19-1428/",
+        "checked": "2026-12-27"
+      }
+    },
+    "sweet-793bcb9b081f": {
+      "焦糖起司布丁": {
+        "amount": 90,
+        "source": "舊食記",
+        "url": "https://www.ptt.cc/bbs/Food/M.1681392900.A.74E.html",
+        "checked": "2026-12-27"
+      }
+    },
+    "sweet-3b61b7be1519": {
+      "芒果冰": {
+        "amount": 110,
+        "source": "報導",
+        "url": "https://news.ustv.com.tw/food/shop/7534",
+        "checked": "2026-12-27"
+      }
+    },
+    "sweet-7301e7375650": {
+      "原味手打杏仁豆腐": {
+        "amount": 70,
+        "source": "食記",
+        "url": "https://ameblo.jp/piromeria/entry-12596526856.html",
+        "checked": "2026-12-27"
+      },
+      "手打杏仁豆腐": {
+        "amount": 70,
+        "source": "食記",
+        "url": "https://ameblo.jp/piromeria/entry-12596526856.html",
+        "checked": "2026-12-27"
+      }
+    },
+    "sweet-c0bc72ce25ae": {
+      "蜜柑大福": {
+        "amount": 200,
+        "source": "食記",
+        "url": "https://www.dcard.tw/%40bwfoodieh/post/239957366",
+        "checked": "2026-12-27"
+      }
+    },
+    "sweet-f4eb6f4f9aeb": {
+      "綠豆椪提拉米蘇": {
+        "amount": 180,
+        "source": "食記",
+        "url": "https://www.dcard.tw/%40fengfood0320/post/239660208",
+        "checked": "2026-12-27"
+      }
+    },
+    "sweet-c592d725f8f9": {
+      "可麗露": {
+        "amount": 230,
+        "source": "食記",
+        "url": "https://www.youtube.com/watch?v=qlrMkieTiv8",
+        "checked": "2026-12-27"
+      }
+    },
+    "sweet-ba52da8513eb": {
+      "小米甜甜圈": {
+        "amount": 35,
+        "source": "舊食記",
+        "url": "https://flyblog.cc/post-48705858/",
+        "checked": "2026-12-27"
+      }
+    },
+    "sweet-3d59b832aa8c": {
+      "肉桂捲": {
+        "amount": 160,
+        "source": "食記",
+        "url": "https://www.poponote.com/note/6989bbff3743610007bcb3ae",
+        "checked": "2026-12-27"
+      }
+    },
+    "sweet-b9b4e6d6e1f8": {
+      "燒麻糬": {
+        "amount": 35,
+        "source": "食記",
+        "url": "https://www.openrice.com/en/yunlin-chiayi/r-%E9%95%B7%E8%88%88%E5%9C%93%E4%BB%94%E5%86%B0-douliu-city-taiwanese-dessert-cake-r195583",
+        "checked": "2026-12-27"
+      },
+      "綜合圓仔冰": {
+        "amount": 45,
+        "source": "食記",
+        "url": "https://www.openrice.com/en/yunlin-chiayi/r-%E9%95%B7%E8%88%88%E5%9C%93%E4%BB%94%E5%86%B0-douliu-city-taiwanese-dessert-cake-r195583",
+        "checked": "2026-12-27"
+      }
+    },
+    "sweet-713f77cb7e4a": {
+      "莓香絮語": {
+        "amount": 230,
+        "source": "食記",
+        "url": "https://travelerliv.com/yoshi-bakery/",
+        "checked": "2026-12-27"
+      },
+      "布蕾千層酥": {
+        "amount": 80,
+        "source": "食記",
+        "url": "https://supertaste.tvbs.com.tw/pack/349112?from=readmore_article_349611",
+        "checked": "2026-12-27"
+      }
+    },
+    "sweet-120746f09922": {
+      "粳粽冰": {
+        "amount": 60,
+        "source": "食記",
+        "url": "https://eraser2407.pixnet.net/blog/posts/16172174078",
+        "checked": "2026-12-27"
+      }
+    },
+    "sweet-c2ce41ceb999": {
+      "五葉松吉拿棒 82% 美國部落巧克力": {
+        "amount": 220,
+        "source": "舊參考",
+        "url": "https://ifoodie.tw/post/64849a4c01ba33158b93cf5b",
+        "checked": "2026-12-27"
+      }
+    },
+    "sweet-d6c71453972a": {
+      "水蜜桃千層": {
+        "amount": 320,
+        "source": "舊食記",
+        "url": "https://www.dcard.tw/f/food/p/244944961",
+        "checked": "2026-12-27"
+      }
+    },
+    "sweet-17f8e7cb863a": {
+      "楊桃冰": {
+        "amount": 40,
+        "source": "參考",
+        "url": "https://foods-map.blogspot.com/2026/10/blog-post_966.html",
+        "checked": "2026-12-27"
+      }
+    },
+    "sweet-7a590fed976d": {
+      "醇厚起士蛋糕|MELLOW CHEESECAKE": {
+        "amount": 210,
+        "source": "食記",
+        "url": "https://www.dcard.tw/%40earth85_/post/260567017",
+        "checked": "2026-12-27"
+      }
+    },
+    "sweet-2cda175e4276": {
+      "花圈肉桂捲": {
+        "amount": 200,
+        "source": "食記",
+        "url": "https://www.popdaily.com.tw/forum/food/1551494?amp=1",
+        "checked": "2026-12-27"
+      }
+    },
+    "sweet-8e601a6c8c88": {
+      "法式杏仁可頌": {
+        "amount": 150,
+        "source": "舊參考",
+        "url": "https://khguide.com/la-belle-maison-cafe-%E6%B3%95%E5%9C%8B%E9%AC%8D%E5%AD%90%E6%89%8B%E5%B7%A5%E7%94%9C%E5%93%81%E5%92%96%E5%95%A1%E9%A4%90%E5%BB%B3/",
+        "checked": "2026-12-27"
+      }
+    },
+    "sweet-e2bf452765a1": {
+      "香橙干邑舒芙蕾": {
+        "amount": 460,
+        "source": "報導",
+        "url": "https://playing.ltn.com.tw/article/32071",
+        "checked": "2026-12-27"
+      },
+      "栗子普洱千層派": {
+        "amount": 520,
+        "source": "IG 食記",
+        "url": "https://www.instagram.com/p/DSwD46_gdnc/",
+        "checked": "2026-12-27"
+      }
+    },
+    "sweet-bde96a3bfcd8": {
+      "鳳梨酥(原味)": {
+        "amount": 40,
+        "source": "食記",
+        "url": "https://ameblo.jp/taiwanmiyage/entry-12972488170.html",
+        "checked": "2026-12-27"
+      }
+    },
+    "sweet-3d476f32ffb6": {
+      "芋角牛奶Q雪糕": {
+        "amount": 49,
+        "source": "食記",
+        "url": "https://www.dealbureau.tw/deal/deal-approved-cmxfhrxwa003ljs08simh4cu4",
+        "checked": "2026-12-27"
+      }
+    },
+    "sweet-6480428bed13": {
+      "富士山奶酪": {
+        "amount": 120,
+        "source": "食記",
+        "url": "https://www.dcard.tw/%40fooder_tw/post/262511565",
+        "checked": "2026-12-27"
+      }
+    },
+    "sweet-57d115fcf785": {
+      "暖潤蛋白杏仁露": {
+        "amount": 168,
+        "source": "食記",
+        "url": "https://www.ptt.cc/bbs/Food/M.1776605451.A.AE5.html",
+        "checked": "2026-12-27"
+      }
+    },
+    "sweet-c6acc57e7741": {
+      "超正常蛋塔": {
+        "amount": 90,
+        "source": "參考",
+        "url": "https://menutaiwan.com/tw/restaurants/tXiGMRB72b",
+        "checked": "2026-12-27"
+      }
+    },
+    "sweet-de176a5891be": {
+      "茶粿": {
+        "amount": 20,
+        "source": "報導",
+        "url": "https://news.ustv.com.tw/food/shop/574",
+        "checked": "2026-12-27"
+      }
+    },
+    "sweet-387dffde5cae": {
+      "原味濃奶司康": {
+        "amount": 65,
+        "source": "官網",
+        "url": "https://www.thebakingmissruby.com/pages/reserve-pickup",
+        "checked": "2026-12-27"
+      }
+    },
+    "sweet-cec972d5305f": {
+      "綠豆湯": {
+        "amount": 25,
+        "source": "舊食記",
+        "url": "https://dongwa.tw/happinessgreenbean/",
+        "checked": "2026-12-27",
+        "note": "小碗"
+      }
+    },
+    "sweet-31dd5785f9b5": {
+      "巴斯克起司蛋糕": {
+        "amount": 180,
+        "source": "食記",
+        "url": "https://www.poponote.com/note/69e4c15fde4ba40007feb508",
+        "checked": "2026-12-27"
+      }
+    },
+    "sweet-52b65b60f1a1": {
+      "豆沙餅": {
+        "amount": 30,
+        "source": "報導",
+        "url": "https://tw.news.yahoo.com/%E6%AD%A3%E7%94%B7%E5%A0%B1%E9%A3%9F%E4%BA%8B-%E9%83%AD%E5%8F%B0%E9%8A%98%E8%B7%91%E4%BE%86%E8%B2%B72%E6%AC%A1-%E6%9D%BF%E6%A9%8B2%E5%9D%AA%E8%80%81%E9%A4%85%E5%BA%97-%E4%BF%A1%E8%8A%B3-%E8%B1%86%E6%B2%99%E6%9C%88%E9%A4%85%E5%86%B0%E9%81%8E%E6%9B%B4%E9%8A%B7%E9%AD%82-080200055.html",
+        "checked": "2026-12-27"
+      }
+    },
+    "sweet-9363acdb3f9a": {
+      "提拉米蘇": {
+        "amount": 380,
+        "source": "舊食記",
+        "url": "https://jazko.com/food/fine-dining/bencotto-emanuele-bergamo-riccardo-pellino/",
+        "checked": "2026-12-27"
+      }
+    },
+    "sweet-17aeda9b0103": {
+      "珍多": {
+        "amount": 160,
+        "source": "官網",
+        "url": "https://bszloklok.oddle.me/zh_TW",
+        "checked": "2026-12-27"
+      }
+    },
+    "sweet-9cd91c23cecc": {
+      "熟成檸檬蛋糕": {
+        "amount": 80,
+        "source": "舊參考",
+        "url": "https://ifoodie.tw/post/6216dca5781cc02f917ab014",
+        "checked": "2026-12-27"
+      }
+    },
+    "sweet-e142a5d217df": {
+      "八寶冰": {
+        "amount": 90,
+        "source": "參考",
+        "url": "https://foodstar.tw/03867",
+        "checked": "2026-12-27"
+      }
+    },
+    "sweet-a87fc2f138a0": {
+      "脆餅阿芙朵布丁": {
+        "amount": 200,
+        "source": "舊食記",
+        "url": "https://www.tiffany0118.com/dunekoffeetw/",
+        "checked": "2026-12-27"
+      }
+    },
+    "sweet-1a9a98eed356": {
+      "烏金酥": {
+        "amount": 220,
+        "source": "食記",
+        "url": "https://www.dcard.tw/f/food/p/260015627",
+        "checked": "2026-12-27"
+      }
+    },
+    "sweet-8329450a6899": {
+      "肉桂捲": {
+        "amount": 85,
+        "source": "舊食記",
+        "url": "https://www.dcard.tw/f/food/p/253433429",
+        "checked": "2026-12-27"
+      }
+    },
+    "sweet-72132b5ddd83": {
+      "提拉米蘇": {
+        "amount": 350,
+        "source": "食記",
+        "url": "https://taiwanfoodie.org/restaurants/reale_cucina_italiana/",
+        "checked": "2026-12-27"
+      }
+    },
+    "sweet-80f409464e45": {
+      "蜂巢鮮奶油戚風": {
+        "amount": 160,
+        "source": "參考",
+        "url": "https://menutaiwan.com/tw/restaurants/qeH2HA1fEJ",
+        "checked": "2026-12-27"
+      }
+    },
+    "sweet-5f4007ec5f46": {
+      "招牌麻糬": {
+        "amount": 18,
+        "source": "舊食記",
+        "url": "https://almablog.tw/blog/post/kam-kee-machi",
+        "checked": "2026-12-27"
+      }
+    },
+    "sweet-c7216f5a8e3a": {
+      "百香果黑糖剉冰乳花": {
+        "amount": 90,
+        "source": "報導",
+        "url": "https://style.udn.com/style/gallery/9435612/34846080",
+        "checked": "2026-12-27"
+      }
+    },
+    "sweet-5b0ab55eb72d": {
+      "開心果狂熱冰淇淋": {
+        "amount": 250,
+        "source": "食記",
+        "url": "https://www.dcard.tw/%40kkk126666/post/262556393",
+        "checked": "2026-12-27"
+      }
+    },
+    "sweet-5272583e1923": {
+      "愛玉綜合冰": {
+        "amount": 50,
+        "source": "參考",
+        "url": "https://kakigoolist.com/shop/aiyuzhimengyouxiancao.html",
+        "checked": "2026-12-27"
+      }
+    },
+    "sweet-56dd6c4e0aca": {
+      "可露麗": {
+        "amount": 70,
+        "source": "舊食記",
+        "url": "https://lemonadellen.pixnet.net/blog/posts/48909344",
+        "checked": "2026-12-27"
+      }
+    },
+    "sweet-667539c7c436": {
+      "雞蛋布丁": {
+        "amount": 120,
+        "source": "報導",
+        "url": "https://news.ustv.com.tw/food/shop/9791",
+        "checked": "2026-12-27"
+      }
+    },
+    "sweet-57ab022b75b6": {
+      "牛油果官燕": {
+        "amount": 1680,
+        "source": "IG 食記",
+        "url": "https://www.instagram.com/p/DW3nKwgAUdY/",
+        "checked": "2026-12-27",
+        "note": "每位"
+      }
+    },
+    "sweet-048af700100b": {
+      "花生豆花": {
+        "amount": 45,
+        "source": "食記",
+        "url": "https://food.timetables.tw/restaurant/ChIJyycM8eQUaTQRrZ2bjGw7Gek/",
+        "checked": "2026-12-27",
+        "note": "小碗"
+      }
+    },
+    "sweet-09e2e30d7dcf": {
+      "地瓜球": {
+        "amount": 40,
+        "source": "參考",
+        "url": "https://www.ifoodie.tw/restaurant/59c00d4b2756dd0e8cb0fe2e",
+        "checked": "2026-12-27",
+        "note": "小份"
+      }
+    },
+    "sweet-e12fefc23c52": {
+      "香蕉巧克力可麗餅": {
+        "amount": 80,
+        "source": "平台",
+        "url": "https://www.foodpanda.com.tw/en/restaurant/lbwe/xiao-tuo-luo-ji-cui-ke-li-bing-nan-tou-nan-tou-dian",
+        "checked": "2026-12-27"
+      }
+    },
+    "sweet-fe4e00630dfa": {
+      "招牌芋圓": {
+        "amount": 55,
+        "source": "舊食記",
+        "url": "https://www.pttweb.cc/bbs/Food/M.1705235660.A.4B7",
+        "checked": "2026-12-27"
+      }
+    },
+    "sweet-575bae39e547": {
+      "香蕉煎餅": {
+        "amount": 199,
+        "source": "食記",
+        "url": "https://kyliechen.tw/%E3%80%8C%E6%8D%B7%E9%81%8B%EF%BC%9A%E8%B1%A1%E5%B1%B1%E7%AB%99%E3%80%8Dzaaptaipei%E6%B3%B0%E5%9C%8B%E8%8F%9C%EF%BD%9E%E4%B9%9D%E8%A8%AA/",
+        "checked": "2026-12-27"
+      }
+    },
+    "sweet-54a7fa63f240": {
+      "綠豆沙": {
+        "amount": 45,
+        "source": "食記",
+        "url": "https://bigsharkgogogo.tw/sengreenbean/",
+        "checked": "2026-12-27"
+      }
+    },
+    "sweet-8ba57ecd03d0": {
+      "芋泥球": {
+        "amount": 45,
+        "source": "食記",
+        "url": "https://food.timetables.tw/restaurant/ChIJTYU72Gw1aDQRMrpYtLMiO_8/",
+        "checked": "2026-12-27"
+      }
+    },
+    "sweet-7bb5712caa54": {
+      "紅心芭樂塔": {
+        "amount": 360,
+        "source": "官網",
+        "url": "https://capellahotels.com/assets/docs/taipei/Plume_All_Day_Dining.pdf?V1.06=#page=7",
+        "checked": "2026-12-27"
+      }
+    },
+    "sweet-548bb4412681": {
+      "麻糬豆花": {
+        "amount": 60,
+        "source": "舊參考",
+        "url": "https://ifoodie.tw/post/6569d742eb74c4058aedc308",
+        "checked": "2026-12-27"
+      }
+    },
+    "sweet-5edcdde7e83a": {
+      "紅烏龍脆脆泡芙": {
+        "amount": 65,
+        "source": "官網",
+        "url": "https://22dessert.com.tw/taipei-puffs-recs/",
+        "checked": "2026-12-27"
+      }
+    },
+    "sweet-66db4b1756f9": {
+      "香菜花生巴斯克": {
+        "amount": 140,
+        "source": "食記",
+        "url": "https://www.poponote.com/note/692d5edb318ff3000708e772",
+        "checked": "2026-12-27"
+      }
+    },
+    "sweet-2e59a269bf55": {
+      "鹹蛋黃麻糬": {
+        "amount": 85,
+        "source": "官網",
+        "url": "https://www.thenomzie.com/products",
+        "checked": "2026-12-27"
+      }
+    },
+    "sweet-a4e7f424f77a": {
+      "燒冷冰": {
+        "amount": 60,
+        "source": "食記",
+        "url": "https://www.taiwanplays.com/journal/liu-tangyuan-chiayi",
+        "checked": "2026-12-27"
+      }
+    },
+    "sweet-17bc02e7b4b2": {
+      "仙草布丁": {
+        "amount": 50,
+        "source": "參考",
+        "url": "https://marsfood.tw/grass-jelly-dragon/",
+        "checked": "2026-12-27"
+      }
+    },
+    "sweet-0b6e219cf633": {
+      "經典手工提拉米蘇": {
+        "amount": 250,
+        "source": "參考",
+        "url": "https://uptogo.com.tw/%E7%BE%8E%E9%A3%9F/botega-del-vin%E6%80%8E%E9%BA%BC%E8%A8%82%E4%BD%8D%EF%BC%9F/",
+        "checked": "2026-12-27"
+      }
+    }
+  }
+}
