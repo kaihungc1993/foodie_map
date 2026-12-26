@@ -17,7 +17,33 @@ const Sweet = (() => {
     '咖啡廳': /咖啡廳|咖啡店|cafe|coffee/,
   };
   const rows = [];
-  const tags = new Set(), buckets = new Set();
+  const tags = new Set(), excluded = new Set(), buckets = new Set();
+  const dateTags = ['法式甜點', '可麗露', '蛋糕', '巧克力', '布丁', '咖啡廳'];
+  const dateExcluded = ['台式甜點', '餅乾'];
+  function dateSelected() {
+    return tags.size === dateTags.length && dateTags.every(t => tags.has(t))
+      && excluded.size === dateExcluded.length && dateExcluded.every(t => excluded.has(t));
+  }
+  function clearTags() {
+    tags.clear();
+    excluded.clear();
+  }
+  function renderTags() {
+    $('sweet-date').setAttribute('aria-pressed', dateSelected());
+    for (const b of $('sweet-tags').children) {
+      b.setAttribute('aria-pressed', tags.has(b.textContent));
+      b.classList.toggle('excluded', excluded.has(b.textContent));
+    }
+    for (const o of $('sweet-exclude').options) o.disabled = excluded.has(o.value);
+    const chips = $('sweet-excluded');
+    chips.replaceChildren();
+    for (const t of excluded) {
+      const b = el('button', null, '排除 ' + t + ' ×');
+      b.setAttribute('aria-label', '取消排除' + t);
+      b.onclick = () => toggle(excluded, t);
+      chips.append(b);
+    }
+  }
   let active = false, cumulative = false, years, latest;
   const key = s => normalizeSearch(s).normalize('NFD').replace(/[\u0300-\u036f\s·|.。-]/g, '')
     .replace(/canneles?|caneles?|可露麗|可麗蕾/g, '可麗露');
@@ -112,18 +138,39 @@ const Sweet = (() => {
     $('sweet-q').oninput = applyFilters;
     $('sweet-closed').onchange = applyFilters;
     $('sweet-clear').onclick = () => { buckets.clear(); applyFilters(); };
-    $('sweet-clear-tags').onclick = () => { tags.clear(); applyFilters(); };
+    $('sweet-clear-tags').onclick = () => { clearTags(); applyFilters(); };
+    $('sweet-date').onclick = () => {
+      const enable = !dateSelected();
+      clearTags();
+      if (enable) {
+        dateTags.forEach(t => tags.add(t));
+        dateExcluded.forEach(t => excluded.add(t));
+      }
+      applyFilters();
+    };
+    $('sweet-exclude').onchange = e => {
+      const t = e.target.value;
+      if (!t) return;
+      tags.delete(t);
+      excluded.add(t);
+      e.target.value = '';
+      applyFilters();
+    };
     $('sweet-reset').onclick = () => {
       $('sweet-q').value = '';
       $('sweet-closed').checked = false;
       $('unmapped').open = false;
       pricesSelected.clear();
-      tags.clear();
+      clearTags();
       changePeriod(false);
     };
     for (const t of Object.keys(groups)) {
       const b = el('button', null, t);
-      b.onclick = () => toggle(tags, t);
+      $('sweet-exclude').add(new Option(t, t));
+      b.onclick = () => {
+        excluded.delete(t);
+        toggle(tags, t);
+      };
       $('sweet-tags').append(b);
     }
     if (start) switchMode(true);
@@ -175,6 +222,7 @@ const Sweet = (() => {
   function candidatesForFilters() {
     const q = $('sweet-q').value.trim().split(/\s+/).map(key);
     return rows.filter(r => ($('sweet-closed').checked || r.business_status !== 'CLOSED_PERMANENTLY')
+      && !r.sweetTags.some(t => excluded.has(t))
       && priceMatches(r, q)
       && (!tags.size || r.sweetTags.some(t => tags.has(t))) && q.every(term => r.sweetText.includes(term)));
   }
@@ -191,7 +239,7 @@ const Sweet = (() => {
     }
     $('annual').setAttribute('aria-pressed', !cumulative);
     $('cumulative').setAttribute('aria-pressed', cumulative);
-    for (const b of $('sweet-tags').children) b.setAttribute('aria-pressed', tags.has(b.textContent));
+    renderTags();
     const scale = $('sweet-scale'), other = $('sweet-other');
     const focused = document.activeElement?.dataset.bucket;
     scale.replaceChildren();

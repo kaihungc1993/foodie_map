@@ -72,3 +72,10 @@
 .award-item summary span { top: 7px; }
 .award-item summary .item-price { display: inline-block; padding: 0 0 0 8px; font-size: 12px; text-decoration: none; }
 .award-item summary .item-price:hover { text-decoration: underline; }
+#sweet-filters #sweet-tag-head { align-items: center; gap: 8px; }
+#sweet-filters #sweet-date { padding: 4px 11px; color: var(--berry); background: var(--bg); border-color: var(--border); }
+#sweet-filters #sweet-date[aria-pressed=true] { background: var(--berry); color: var(--bg); border-color: var(--berry); }
+#sweet-exclude { margin-left: auto; width: 74px; }
+#sweet-excluded { display: flex; flex-wrap: wrap; gap: 6px; }
+#sweet-filters #sweet-excluded button { margin-top: 7px; font-size: 12px; padding: 4px 8px; border-color: var(--border); color: var(--muted); }
+#sweet-tags .excluded { text-decoration: line-through; color: var(--muted); }

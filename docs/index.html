@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Foodie Map</title>
 <link rel="stylesheet" href="styles.css?v=shared-filters">
-<link rel="stylesheet" href="sweets.css?v=prices">
+<link rel="stylesheet" href="sweets.css?v=date">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><text y='52' font-size='52'>🍜</text></svg>">
 </head>
 <body>
@@ -30,6 +30,18 @@
         <div id="sweet-results"></div>
       </div>
       <div class="filter">
+        <div class="filter-head" id="sweet-tag-head">
+          <span class="filter-label">想吃什麼</span>
+          <button id="sweet-date" aria-pressed="false">♡ 約會</button>
+          <select id="sweet-exclude" class="filter-option" aria-label="排除甜點類別">
+            <option value="">排除…</option>
+          </select>
+          <button class="linkish" id="sweet-clear-tags">清除</button>
+        </div>
+        <div id="sweet-tags" role="group" aria-label="甜點類別，可複選"></div>
+        <div id="sweet-excluded" aria-live="polite"></div>
+      </div>
+      <div class="filter">
         <div class="filter-head"><span class="filter-label">500 甜</span><button id="sweet-clear" class="linkish">不限甜數</button></div>
         <div class="segments" id="periods" role="group" aria-label="甜數計算期間">
           <button id="annual"></button><button id="cumulative">歷年累計</button>
@@ -41,9 +53,6 @@
         <div class="filter-head"><span class="filter-label">得獎甜點單價 · NT$</span><button id="sweet-clear-price" class="linkish">不限價格</button></div>
         <div id="sweet-prices" role="group" aria-label="每份單價，可複選"></div>
         <div class="scale-hints" id="sweet-price-hint"></div>
-      </div>
-      <div class="filter"><div class="filter-head"><span class="filter-label">想吃什麼</span><button class="linkish" id="sweet-clear-tags">清除</button></div>
-        <div id="sweet-tags"></div>
       </div>
       <label class="sweet-check"><input type="checkbox" id="sweet-closed"> 顯示永久停業</label>
       <details id="unmapped"><summary></summary><div></div></details>
@@ -155,7 +164,7 @@
   </div>
 </div>
 
-<script src="sweets.js?v=prices"></script>
+<script src="sweets.js?v=date"></script>
 <script src="app.js?v=sweet-prices"></script>
 </body>
 </html>
