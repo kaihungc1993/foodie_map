@@ -11,7 +11,7 @@ const S = {
   byId: new Map(),       // id -> restaurant, so hot loops never scan the array
   onMap: new Map(),      // id -> currently attached, to avoid redundant setMap
   dirtyIcons: new Set(), // markers needing a repaint once they are on screen
-  labelled: new Set(),   // attached pins with visible scores
+  labels: null,
   map: null,
   selected: null,
   accounts: [],       // per-reviewer scale, from restaurants.json
@@ -262,7 +262,6 @@ function applyFilters() {
     const on = shown.has(id);
     if (on === S.onMap.get(id)) continue;
     if (on && S.dirtyIcons.has(id)) refreshMarker(id);
-    if (!on && S.labelled.delete(id)) marker.setLabel(null);
     marker.setMap(on ? S.map : null);
     S.onMap.set(id, on);
   }
@@ -283,7 +282,6 @@ function refreshMarker(id) {
   const r = S.byId.get(id);
   if (!m || !r) return;
   m.setIcon(markerIcon(r));
-  if (S.labelled.delete(id)) m.setLabel(null);
   m.setTitle(markerTitle(r));
   S.dirtyIcons.delete(id);
 }
@@ -853,70 +851,97 @@ function mapStyles(dark) {
   ]);
 }
 
-const LABEL_ZOOM = 14;  // ratings are short, so they can appear earlier than names did
+const LABEL_ZOOM = 14;
+const NAME_ZOOM = 16;
 
-function markerLabel(r, zoom) {
-  // The rating, not the name — the name is already in the list and the tooltip,
-  // whereas the exact score is the one thing the colour cannot fully carry.
-  const rev = reviewOf(r);
-  // No numeric labels in the combined view. 4.4 and 3.75 side by side reads as
-  // "one is better", when they are scores on two scales that do not compare —
-  // which is the whole reason the tiers exist. Colour carries the rank instead.
-  if (S.source === ALL) return null;
-  if (zoom < LABEL_ZOOM || !rev || rev.rating == null) return null;
-  // The bottom tier stays unlabelled: those pins are meant to recede, and
-  // dropping their labels thins out collisions in the dense blocks. Judged by
-  // tier rather than by an absolute number, because the reviewers' scales differ.
-  const n = tierCount();
-  if (rev.tier === 0) return null;
-  const star = rev.tier != null && rev.tier >= n - 1;
-  return {
-    text: fmtRating(rev.rating),
-    fontSize: '11.5px',
-    fontWeight: '600',
-    color: getComputedStyle(document.body).getPropertyValue('--text').trim() || '#1c1b19',
-    className: star ? 'pin-label star' : 'pin-label',
-  };
+// One non-interactive pane keeps the pins on Maps' shared raster tiles.
+// Maps moves the pane during pans. Only lay out text after motion settles.
+function installLabels() {
+  const overlay = new google.maps.OverlayView();
+  const layer = el('div', 'pin-labels');
+  overlay.onAdd = () => overlay.getPanes().overlayLayer.append(layer);
+  overlay.onRemove = () => layer.remove();
+  overlay.draw = () => {}; // The idle handler positions the entire layer.
+  S.labels = { overlay, layer };
+  S.map.addListener('zoom_changed', () => {
+    if (layer.hasChildNodes()) layer.replaceChildren();
+  });
+  S.map.addListener('idle', syncLabels);
+  overlay.setMap(S.map);
 }
 
-// Native labels are expensive. Only update them once motion stops, and
-// keep the combined view completely out of the per-marker loop.
 function syncLabels() {
-  const zoom = S.map?.getZoom();
-  const bounds = S.source !== ALL && zoom >= LABEL_ZOOM && S.map.getBounds();
-  if (!bounds && !S.labelled.size) return;
-  const next = new Set();
-  const projection = S.map.getProjection();
-  if (bounds && projection) {
-    // Compare in CSS pixels, independent of pan and device pixel ratio.
-    // Reserve space for the highest scores first in crowded blocks.
-    const pins = [];
-    const scale = 2 ** zoom;
-    for (const [id, marker] of S.markers) {
-      if (!S.onMap.get(id) || !bounds.contains(marker.getPosition())) continue;
-      const point = projection.fromLatLngToPoint(marker.getPosition());
-      const row = S.byId.get(id);
-      pins.push({ marker, row, x: point.x * scale, y: point.y * scale,
-                  score: reviewOf(row)?.rating ?? -1 });
+  if (!S.labels) return;
+  const { layer, overlay } = S.labels;
+  const zoom = S.map.getZoom();
+  const showNames = zoom >= NAME_ZOOM;
+  // Reviewers use different scales. Only show numbers for a single source.
+  const showScores = zoom >= LABEL_ZOOM && S.source !== ALL;
+  layer.replaceChildren();
+  if (!showNames && !showScores) return;
+  const bounds = S.map.getBounds();
+  const projection = overlay.getProjection();
+  if (!bounds || !projection) return;
+
+  // Map panes translate during panning. Convert viewport edges to the same
+  // div coordinates as the pins and leave space for Maps attribution.
+  const center = projection.fromLatLngToDivPixel(S.map.getCenter());
+  const halfWidth = $('map').clientWidth / 2;
+  const bottom = center.y + $('map').clientHeight / 2;
+  const pins = [];
+  const fragment = document.createDocumentFragment();
+  for (const [id, marker] of S.markers) {
+    if (!S.onMap.get(id) || !bounds.contains(marker.getPosition())) continue;
+    const row = S.byId.get(id);
+    const { x, y } = projection.fromLatLngToDivPixel(marker.getPosition());
+    const tier = tierOf(row);
+    const rating = reviewOf(row)?.rating;
+    const radius = marker.getIcon().scaledSize.width / 2;
+    const pin = { x, y, radius, priority: tier ?? -1, rating: showScores ? rating : null };
+    if (showScores && rating != null && tier !== 0) {
+      pin.score = el('span', 'pin-score', fmtRating(rating));
+      fragment.append(pin.score);
     }
-    pins.sort((a, b) => b.score - a.score);
-    const placed = [];
+    if (showNames && row.name) {
+      pin.name = el('span', 'pin-name', row.name);
+      fragment.append(pin.name);
+    }
+    pins.push(pin);
+  }
+
+  // Batch all text measurements before writing positions. This accounts for
+  // CJK, Latin fonts and the actual wrapping of long names on each device.
+  layer.append(fragment);
+  const sizes = new Map();
+  for (const node of layer.children) {
+    sizes.set(node, { w: node.offsetWidth, h: node.offsetHeight });
+  }
+  pins.sort((a, b) => b.priority - a.priority || (b.rating ?? -1) - (a.rating ?? -1));
+  const occupied = pins.map(({ x, y, radius }) =>
+    ({ x, y, w: radius * 2, h: radius * 2 }));
+
+  // Reserve scores first so a long name cannot displace a nearby score.
+  for (const key of ['score', 'name']) {
     for (const pin of pins) {
-      const { marker, row, x } = pin;
-      const label = markerLabel(row, zoom);
-      if (!label) continue;
-      const y = pin.y + (label.className.includes('star') ? 20 : 16);
-      if (pins.some(p => p !== pin && Math.abs(x - p.x) < 20 && Math.abs(y - p.y) < 14)) continue;
-      if (placed.some(p => Math.abs(x - p.x) < 30 && Math.abs(y - p.y) < 16)) continue;
-      placed.push({ x, y });
-      next.add(row.id);
-      if (!S.labelled.has(row.id)) marker.setLabel(label);
+      const node = pin[key];
+      if (!node) continue;
+      const { w, h } = sizes.get(node);
+      const x = Math.round(pin.x);
+      const top = Math.ceil(pin.y + pin.radius + 4) + (pin.scoreHeight || 0);
+      const y = top + h / 2;
+      const clipped = Math.abs(x - center.x) + w / 2 + 4 > halfWidth || top + h > bottom - 24;
+      const collides = occupied.some(b => Math.abs(x - b.x) < (w + b.w) / 2 + 4 &&
+                                           Math.abs(y - b.y) < (h + b.h) / 2 + 3);
+      if (clipped || collides) {
+        node.remove();
+        continue;
+      }
+      occupied.push({ x, y, w, h });
+      node.style.left = x + 'px';
+      node.style.top = top + 'px';
+      if (key === 'score') pin.scoreHeight = h + 3;
     }
   }
-  for (const id of S.labelled) {
-    if (!next.has(id)) S.markers.get(id).setLabel(null);
-  }
-  S.labelled = next;
 }
 
 function initMap() {
@@ -937,7 +962,7 @@ function initMap() {
     for (const id of S.markers.keys()) S.dirtyIcons.add(id);
     applyFilters();
   });
-  S.map.addListener('idle', syncLabels);
+  installLabels();
 
   for (const r of S.restaurants) {
     if (r.lat == null) continue;
