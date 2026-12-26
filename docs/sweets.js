@@ -32,9 +32,19 @@ const Sweet = (() => {
   function onlyAwarded() {
     return !graySelection().has(null) && (cumulative || !graySelection().has(0));
   }
-  function dateSelected() {
+  const dateBuckets = [2, 3, 4, 5];
+  function dateCategoriesSelected() {
     return tags.size === dateTags.length && dateTags.every(t => tags.has(t))
       && excluded.size === dateExcluded.length && dateExcluded.every(t => excluded.has(t));
+  }
+  function dateSelected() {
+    return dateCategoriesSelected() && !cumulative && onlyAwarded()
+      && buckets.size === dateBuckets.length && dateBuckets.every(t => buckets.has(t));
+  }
+  function applyDateAwards() {
+    cumulative = false;
+    clearBuckets();
+    dateBuckets.forEach(t => buckets.add(t));
   }
   function clearTags() {
     tags.clear();
@@ -128,7 +138,7 @@ const Sweet = (() => {
     return '$' + p.amount.toLocaleString('en-US') + ' · ' + p.source;
   }
   function snapshot() {
-    return {tags, excluded, buckets, pricesSelected, cumulative, gray, extraGray,
+    return {dateVersion: 2, tags, excluded, buckets, pricesSelected, cumulative, gray, extraGray,
       q: $('sweet-q').value, closed: $('sweet-closed').checked};
   }
   function restore(state) {
@@ -150,6 +160,8 @@ const Sweet = (() => {
     } else if (buckets.size) {
       fill(extraGray, state.buckets, [0,null]);
     }
+    // Upgrade the old annual preset once, preserving custom numeric filters.
+    if (!state.dateVersion && !cumulative && !buckets.size && dateCategoriesSelected()) applyDateAwards();
     if ($('sweet-prices').childElementCount) fill(pricesSelected, state.pricesSelected, [...priceLabels.keys()]);
     $('sweet-q').value = typeof state.q === 'string' ? state.q : '';
     $('sweet-closed').checked = state.closed === true;
@@ -201,8 +213,11 @@ const Sweet = (() => {
       if (enable) {
         dateTags.forEach(t => tags.add(t));
         dateExcluded.forEach(t => excluded.add(t));
+        applyDateAwards();
+      } else {
+        clearBuckets();
       }
-      applyFilters();
+      repaint();
     };
     $('sweet-exclude').onchange = e => {
       const t = e.target.value;

@@ -245,8 +245,9 @@ from the scheduled IG refresh.
 The manifest uses relative paths so it also works at the GitHub Pages project
 path. The main icon restores the last mode, both filter panels and map view
 using device-local storage. The food and dessert shortcuts choose a mode.
-The date shortcut applies the six dessert categories and three exclusions
-with no previous dessert search, price or award constraints. Opening a
+The date shortcut applies the six dessert categories and three exclusions,
+with at least two votes in the latest edition and no gray pins. Launching
+from this shortcut clears any previous dessert search and price constraints. Opening a
 normal browser link does not restore installed-app filters.
 
 Test with `/?app=1` on localhost. The scoped worker revalidates the page,
