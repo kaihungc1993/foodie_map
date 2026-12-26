@@ -163,9 +163,27 @@ details > summary { cursor: pointer; font-size: 12.5px; color: var(--accent); }
 
 [hidden] { display: none !important; }
 
+#current-source, #filter-toggle { display: none; }
 @media (max-width: 900px) {
-  #app { grid-template-columns: 1fr; grid-template-rows: 45vh 55vh; }
+  #app {
+    height: 100dvh;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+  }
   #sidebar { border-right: 0; border-bottom: 1px solid var(--border); }
+  #brand { padding: 8px 14px; }
+  #stat { margin: 0; }
+  #sidebar:not(.expanded) #current-source { display: inline; }
+  #filter-toggle {
+    display: block; float: right; margin-left: 8px;
+    min-height: 44px; min-width: 76px;
+    background: var(--bg); color: var(--accent); font: inherit; font-weight: 600;
+    border: 1px solid var(--border); border-radius: var(--radius);
+  }
+  #sidebar:not(.expanded) :is(#byline, #filters) { display: none; }
+  #sidebar.expanded { height: 66vh; height: 66dvh; }
+  #filters { overscroll-behavior: contain; }
+  #detail .close { top: 6px; right: 6px; width: 44px; height: 44px; }
   #detail { width: 100%; }
 }
 

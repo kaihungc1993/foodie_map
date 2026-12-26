@@ -11,7 +11,7 @@ const S = {
   byId: new Map(),       // id -> restaurant, so hot loops never scan the array
   onMap: new Map(),      // id -> currently attached, to avoid redundant setMap
   dirtyIcons: new Set(), // markers needing a repaint once they are on screen
-  labelZoomOn: null,     // last known "are labels showing" state
+  labelled: new Set(),   // attached pins with visible scores
   map: null,
   selected: null,
   accounts: [],       // per-reviewer scale, from restaurants.json
@@ -262,6 +262,7 @@ function applyFilters() {
     const on = shown.has(id);
     if (on === S.onMap.get(id)) continue;
     if (on && S.dirtyIcons.has(id)) refreshMarker(id);
+    if (!on && S.labelled.delete(id)) marker.setLabel(null);
     marker.setMap(on ? S.map : null);
     S.onMap.set(id, on);
   }
@@ -269,6 +270,7 @@ function applyFilters() {
   if (S.dirtyIcons.size) {
     for (const id of [...S.dirtyIcons]) if (S.onMap.get(id)) refreshMarker(id);
   }
+  syncLabels();
   hideCard();
   renderStat(rows.length);
 }
@@ -281,7 +283,8 @@ function refreshMarker(id) {
   const r = S.byId.get(id);
   if (!m || !r) return;
   m.setIcon(markerIcon(r));
-  m.setLabel(markerLabel(r, S.map ? S.map.getZoom() : 13));
+  if (S.labelled.delete(id)) m.setLabel(null);
+  m.setTitle(markerTitle(r));
   S.dirtyIcons.delete(id);
 }
 
@@ -775,33 +778,45 @@ function hideCard() {
 
 /* ---------- map ---------- */
 
+// Maps creates a separate canvas per Symbol even with optimized enabled.
+// Shared PNGs let the raster map batch pins into its tile canvases.
+const pinIcons = new Map();
+
 function markerIcon(r) {
   const t = tierOf(r);
-  const n = tierCount();
-  const tier = t == null ? 't-none' : (t >= n - 1 ? 't-star' : t === 0 ? 't-low' : 'mid');
-  const stroke = getComputedStyle(document.body).getPropertyValue('--bg').trim() || '#ffffff';
-  if (tier === 't-star') {
-    return {
-      path: STAR_PATH,
-      // A 5-point star covers only 41% of its circumscribed circle, so matching
-      // the circles on radius makes it read much smaller. 10.7 against a circle
-      // radius of 6.5 matches them by area, plus a little so 愛店 stands out.
-      scale: 1.07,
-      fillColor: ratingColor(r),
-      fillOpacity: 1,
-      strokeColor: stroke,
-      strokeWeight: 1.6,
-    };
-  }
-  return {
-    path: google.maps.SymbolPath.CIRCLE,
-    // Low-rated pins are smaller as well as greyer — two ways of receding.
-    scale: tier === 't-low' || tier === 't-none' ? 4.8 : 6.5,
-    fillColor: ratingColor(r),
-    fillOpacity: tier === 't-low' || tier === 't-none' ? 0.8 : 0.95,
-    strokeColor: stroke,
-    strokeWeight: 1.8,
+  if (pinIcons.has(t)) return pinIcons.get(t);
+  const star = t != null && t >= tierCount() - 1;
+  const low = t == null || t === 0;
+  const size = star ? 24 : low ? 12 : 16;
+  const canvas = document.createElement('canvas');
+  canvas.width = canvas.height = size * 3;
+  const ctx = canvas.getContext('2d');
+  ctx.scale(3, 3);
+  ctx.translate(size / 2, size / 2);
+  const path = new Path2D(star ? STAR_PATH : '');
+  if (star) ctx.scale(1.07, 1.07);
+  else path.arc(0, 0, low ? 4.8 : 6.5, 0, Math.PI * 2);
+  ctx.fillStyle = ratingColor(r);
+  ctx.globalAlpha = star ? 1 : low ? 0.8 : 0.95;
+  ctx.fill(path);
+  ctx.globalAlpha = 1;
+  ctx.strokeStyle = cssVar('--bg');
+  ctx.lineJoin = 'round';
+  ctx.lineWidth = star ? 1.5 : 1.8;
+  ctx.stroke(path);
+  const icon = {
+    url: canvas.toDataURL(),
+    scaledSize: new google.maps.Size(size, size),
+    anchor: new google.maps.Point(size / 2, size / 2),
+    labelOrigin: new google.maps.Point(size / 2, size / 2),
   };
+  pinIcons.set(t, icon);
+  return icon;
+}
+
+function markerTitle(r) {
+  const rating = reviewOf(r)?.rating;
+  return r.name + (rating == null ? '' : ' · ' + rating);
 }
 
 /* A muted basemap. Google's default styling puts a coloured icon on every
@@ -864,11 +879,52 @@ function markerLabel(r, zoom) {
   };
 }
 
+// Native labels are expensive. Only update them once motion stops, and
+// keep the combined view completely out of the per-marker loop.
+function syncLabels() {
+  const zoom = S.map?.getZoom();
+  const bounds = S.source !== ALL && zoom >= LABEL_ZOOM && S.map.getBounds();
+  if (!bounds && !S.labelled.size) return;
+  const next = new Set();
+  const projection = S.map.getProjection();
+  if (bounds && projection) {
+    // Compare in CSS pixels, independent of pan and device pixel ratio.
+    // Reserve space for the highest scores first in crowded blocks.
+    const pins = [];
+    const scale = 2 ** zoom;
+    for (const [id, marker] of S.markers) {
+      if (!S.onMap.get(id) || !bounds.contains(marker.getPosition())) continue;
+      const point = projection.fromLatLngToPoint(marker.getPosition());
+      const row = S.byId.get(id);
+      pins.push({ marker, row, x: point.x * scale, y: point.y * scale,
+                  score: reviewOf(row)?.rating ?? -1 });
+    }
+    pins.sort((a, b) => b.score - a.score);
+    const placed = [];
+    for (const pin of pins) {
+      const { marker, row, x } = pin;
+      const label = markerLabel(row, zoom);
+      if (!label) continue;
+      const y = pin.y + (label.className.includes('star') ? 20 : 16);
+      if (pins.some(p => p !== pin && Math.abs(x - p.x) < 20 && Math.abs(y - p.y) < 14)) continue;
+      if (placed.some(p => Math.abs(x - p.x) < 30 && Math.abs(y - p.y) < 16)) continue;
+      placed.push({ x, y });
+      next.add(row.id);
+      if (!S.labelled.has(row.id)) marker.setLabel(label);
+    }
+  }
+  for (const id of S.labelled) {
+    if (!next.has(id)) S.markers.get(id).setLabel(null);
+  }
+  S.labelled = next;
+}
+
 function initMap() {
   const dark = window.matchMedia('(prefers-color-scheme: dark)');
   S.map = new google.maps.Map($('map'), {
     center: { lat: 25.038, lng: 121.547 },   // Taipei
     zoom: 13,
+    gestureHandling: 'greedy',
     mapTypeControl: false,
     streetViewControl: false,
     fullscreenControl: false,
@@ -877,40 +933,19 @@ function initMap() {
   });
   dark.addEventListener('change', (e) => {
     S.map.setOptions({ styles: mapStyles(e.matches) });
-    // Tier colours are theme tokens, so the markers have to be repainted too.
-    for (const [id, m] of S.markers) {
-      const r = S.restaurants.find((x) => x.id === id);
-      if (r) m.setIcon(markerIcon(r));
-    }
+    pinIcons.clear();
+    for (const id of S.markers.keys()) S.dirtyIcons.add(id);
+    applyFilters();
   });
-
-  /* Labels appear only once you're zoomed in enough for them not to overlap.
-     Relabelling only happens when that threshold is actually crossed — it used
-     to run on every zoom step, and with a linear id lookup inside the loop. */
-  S.map.addListener('zoom_changed', () => {
-    const z = S.map.getZoom();
-    const on = z >= LABEL_ZOOM && S.source !== ALL;
-    if (on === S.labelZoomOn) return;
-    S.labelZoomOn = on;
-    for (const [id, m] of S.markers) {
-      if (!S.onMap.get(id)) { S.dirtyIcons.add(id); continue; }
-      const r = S.byId.get(id);
-      if (r) m.setLabel(markerLabel(r, z));
-    }
-  });
+  S.map.addListener('idle', syncLabels);
 
   for (const r of S.restaurants) {
     if (r.lat == null) continue;
     const m = new google.maps.Marker({
       position: { lat: r.lat, lng: r.lng },
       map: null,     // attached by applyFilters; see below
-      title: `${r.name}${reviewOf(r)?.rating != null ? ` · ${reviewOf(r).rating}` : ''}`,
+      title: markerTitle(r),
       icon: markerIcon(r),
-      label: markerLabel(r, 13),
-      /* Renders the pins into one shared canvas instead of an element each.
-         Google turns this off by itself for any marker carrying a label, so it
-         applies in the combined view (no labels) and to the unlabelled bottom
-         tier — which is most of them on a city-wide view. */
       optimized: true,
     });
     S.onMap.set(r.id, false);
@@ -1041,6 +1076,8 @@ function renderSources() {
 function renderByline() {
   const box = $('byline');
   if (!box) return;
+  const current = $('current-source');
+  if (current) current.textContent = S.source === ALL ? '' : accountMeta().label;
   box.textContent = 'from ';
   S.accounts.forEach((a, i) => {
     if (i) box.append(document.createTextNode('、'));
@@ -1073,7 +1110,7 @@ function setSource(username) {
   // Mark every pin as needing a repaint; applyFilters does the visible ones and
   // the rest are done lazily as they come into view.
   for (const id of S.markers.keys()) S.dirtyIcons.add(id);
-  S.labelZoomOn = null;
+  pinIcons.clear();
   applyFilters();
 }
 
@@ -1170,6 +1207,13 @@ function syncTierButtons() {
 }
 
 function wireFilters() {
+  const toggle = $('filter-toggle');
+  toggle?.addEventListener('click', () => {
+    const expanded = $('sidebar').classList.toggle('expanded');
+    toggle.setAttribute('aria-expanded', String(expanded));
+    toggle.textContent = expanded ? '收合' : '篩選';
+  });
+
   // Typing is the one filter that fires continuously, so it settles first.
   let searchTimer = null;
   $('search').addEventListener('input', (e) => {
