@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="tomato" x2=".7" y2="1">
+      <stop stop-color="#ff783e"/><stop offset="1" stop-color="#c33122"/>
+    </linearGradient>
+    <mask id="cut">
+      <path fill="white" d="M256 59c-89 0-161 70-161 159 0 95 102 190 147 228q14 12 28 0c45-38 147-133 147-228 0-89-72-159-161-159Z"/>
+      <g stroke="black" stroke-linecap="round">
+        <path stroke-width="15" d="M174 147v57m30-57v57m30-57v57"/>
+        <path stroke-width="29" d="M204 219v93m102-93v93"/>
+      </g>
+      <path fill="black" d="M167 192h74v14a37 37 0 0 1-74 0Z"/>
+      <ellipse fill="black" cx="306" cy="190" rx="39" ry="55"/>
+    </mask>
+  </defs>
+  <path fill="url(#tomato)" d="M0 0h512v512H0z"/>
+  <path fill="#fff8e4" mask="url(#cut)" d="M0 0h512v512H0z"/>
+</svg>

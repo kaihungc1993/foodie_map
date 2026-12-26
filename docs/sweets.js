@@ -107,7 +107,24 @@ const Sweet = (() => {
   function priceText(p) {
     return '$' + p.amount.toLocaleString('en-US') + ' · ' + p.source;
   }
-  function init(data, prices, start) {
+  function snapshot() {
+    return {tags, excluded, buckets, pricesSelected, cumulative,
+      q: $('sweet-q').value, closed: $('sweet-closed').checked};
+  }
+  function restore(state) {
+    if (!state) return;
+    const fill = (target, values, allowed) => {
+      if (Array.isArray(values)) for (const v of values) if (allowed.includes(v)) target.add(v);
+    };
+    cumulative = state.cumulative === true;
+    fill(tags, state.tags, Object.keys(groups));
+    fill(excluded, state.excluded, Object.keys(groups));
+    fill(buckets, state.buckets, cumulative ? [1,2,3,4,5,null] : [0,1,2,3,4,5,null]);
+    if ($('sweet-prices').childElementCount) fill(pricesSelected, state.pricesSelected, [...priceLabels.keys()]);
+    $('sweet-q').value = typeof state.q === 'string' ? state.q : '';
+    $('sweet-closed').checked = state.closed === true;
+  }
+  function init(data, prices, start, state) {
     if (!data) {
       $('sweet-mode').textContent = '甜點載入失敗';
       return;
@@ -173,6 +190,7 @@ const Sweet = (() => {
       };
       $('sweet-tags').append(b);
     }
+    restore(state);
     if (start) switchMode(true);
   }
   function repaint() {
@@ -353,6 +371,6 @@ const Sweet = (() => {
     if (r.sweet.chain) panel.append(el('small',null,'品牌入選，地標僅供參考。'));
     d.append(panel);
   }
-  return {init, get active() { return active; }, includes:r => rows.includes(r), visible, results, label, color, tier, card, detail,
+  return {init, snapshot, get active() { return active; }, includes:r => rows.includes(r), visible, results, label, color, tier, card, detail,
     priority: r => r.sweet ? 1 + score(r) * 30 + total(r) : 0};
 })();

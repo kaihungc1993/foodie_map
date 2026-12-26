@@ -1,0 +1,22 @@
+{
+  "name": "Foodie Map",
+  "short_name": "Foodie Map",
+  "lang": "zh-Hant",
+  "description": "收藏美食、尋找甜點，探索歷屆 500 甜。",
+  "id": "./",
+  "start_url": "./?app=1",
+  "scope": "./",
+  "display": "standalone",
+  "theme_color": "#f7f7f5",
+  "background_color": "#f7f7f5",
+  "icons": [
+    { "src": "icons/foodie-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/foodie-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "美食地圖", "url": "./?app=1&mode=food", "icons": [{"src":"icons/food.png","sizes":"96x96","type":"image/png"}] },
+    { "name": "甜點地圖", "url": "./?app=1&mode=dessert", "icons": [{"src":"icons/dessert.png","sizes":"96x96","type":"image/png"}] },
+    { "name": "約會甜點", "url": "./?app=1&mode=dessert&preset=date", "icons": [{"src":"icons/date.png","sizes":"96x96","type":"image/png"}] }
+  ]
+}

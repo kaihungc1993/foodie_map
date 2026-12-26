@@ -235,3 +235,18 @@ The buckets end at 300, 500, 800 and 1,200 inclusive. A venue can match
 several prices. A specific item query narrows the price match to that item.
 IG-only venues have no award prices. The snapshot is maintained separately
 from the scheduled IG refresh.
+
+## Installed web app
+
+The manifest uses relative paths so it also works at the GitHub Pages project
+path. The main icon restores the last mode, both filter panels and map view
+using device-local storage. The food and dessert shortcuts choose a mode.
+The date shortcut applies the six dessert categories and two exclusions
+with no previous dessert search, price or award constraints. Opening a
+normal browser link does not restore installed-app filters.
+
+Test with `/?app=1` on localhost. The scoped worker revalidates the page,
+scripts and styles at launch, and shows retry instructions if offline.
+Maps and venue data require connectivity. No tile or credential cache is
+maintained by the worker. After changing these files, check the published
+manifest, installability and shortcut URLs in Chrome.

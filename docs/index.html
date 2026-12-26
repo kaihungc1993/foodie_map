@@ -2,11 +2,16 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Foodie Map</title>
-<link rel="stylesheet" href="styles.css?v=shared-filters">
+<link rel="stylesheet" href="styles.css?v=pwa">
 <link rel="stylesheet" href="sweets.css?v=date">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><text y='52' font-size='52'>🍜</text></svg>">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/foodie-192.png">
+<link rel="apple-touch-icon" href="icons/foodie-180.png">
+<meta name="theme-color" content="#f7f7f5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1f1f23" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
 </head>
 <body>
 <div id="app">
@@ -164,7 +169,8 @@
   </div>
 </div>
 
-<script src="sweets.js?v=date"></script>
-<script src="app.js?v=sweet-prices"></script>
+<script src="sweets.js?v=pwa"></script>
+<script src="launch.js?v=pwa"></script>
+<script src="app.js?v=pwa"></script>
 </body>
 </html>

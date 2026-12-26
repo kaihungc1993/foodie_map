@@ -396,6 +396,7 @@ function visible() {
 }
 
 function applyFilters() {
+  Launch.persist();
   if (!Sweet.active) syncPresetNote();
   const rows = visible();
   if (!Sweet.active && S.filters.cats.has('可續飯')) {
@@ -1170,6 +1171,7 @@ function initMap() {
   S.map = new google.maps.Map($('map'), {
     center: { lat: 25.038, lng: 121.547 },   // Taipei
     zoom: 13,
+    ...Launch.viewport(),
     gestureHandling: 'greedy',
     mapTypeControl: false,
     streetViewControl: false,
@@ -1183,6 +1185,7 @@ function initMap() {
     for (const id of S.markers.keys()) S.dirtyIcons.add(id);
     applyFilters();
   });
+  S.map.addListener('idle', Launch.persist);
   installLabels();
 
   for (const r of S.byId.values()) {
@@ -1699,7 +1702,9 @@ async function main() {
 
   const params = new URLSearchParams(location.search);
   const asked = params.get('r');
-  Sweet.init(sweets, prices, params.get('mode') === 'dessert' || !!asked?.startsWith('sweet-'));
+  Launch.restoreFood();
+  Sweet.init(sweets, prices, Launch.dessert, Launch.sweets);
+  Launch.start();
   const r = S.byId.get(asked) || S.byId.get(S.aliases[asked]);
   if (r && (Sweet.active ? Sweet.includes(r) : S.restaurants.includes(r))) {
     if (!Sweet.active && !reviewOf(r)) { S.sources.clear(); updateSources(); }
