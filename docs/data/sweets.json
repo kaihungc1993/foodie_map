@@ -771,6 +771,7 @@
   },
   {
    "id": "sweet-5e07eedf59e8",
+   "mealFirst": true,
    "name": "JARANA",
    "years": {
     "2025": [
@@ -1610,6 +1611,7 @@
   },
   {
    "id": "sweet-fb6d42197640",
+   "mealFirst": true,
    "name": "鼎泰豐",
    "years": {
     "2025": [
@@ -2096,6 +2098,7 @@
   },
   {
    "id": "sweet-e23ac04f24b2",
+   "mealFirst": true,
    "name": "DE LOIN 德朗火鍋",
    "years": {
     "2025": [
@@ -2412,6 +2415,7 @@
   },
   {
    "id": "sweet-c1ae31b551d8",
+   "mealFirst": true,
    "name": "熟成餐廳",
    "years": {
     "2025": [
@@ -2450,6 +2454,7 @@
   },
   {
    "id": "sweet-24921c4efe32",
+   "mealFirst": true,
    "name": "Joey's Restaurant and bar",
    "years": {
     "2025": [
@@ -2491,6 +2496,7 @@
   },
   {
    "id": "sweet-f131bee6b52b",
+   "mealFirst": true,
    "name": "WILD DONKEY 野驢小餐館",
    "years": {
     "2025": [
@@ -2843,6 +2849,7 @@
   },
   {
    "id": "sweet-a992fe71b96b",
+   "mealFirst": true,
    "name": "Solo Pasta",
    "years": {
     "2025": [
@@ -3102,6 +3109,7 @@
   },
   {
    "id": "sweet-b02e1d359dfc",
+   "mealFirst": true,
    "name": "富錦樹台菜香檳",
    "years": {
     "2025": [
@@ -3780,6 +3788,7 @@
   },
   {
    "id": "sweet-fb9a76c09f22",
+   "mealFirst": true,
    "name": "Smith & Wollensky",
    "years": {
     "2025": [
@@ -3947,6 +3956,7 @@
   },
   {
    "id": "sweet-404bf35e8d02",
+   "mealFirst": true,
    "name": "橘色涮涮屋",
    "years": {
     "2025": [
@@ -5134,6 +5144,7 @@
   },
   {
    "id": "sweet-f710cb4d9fa8",
+   "mealFirst": true,
    "name": "EIKA 盈科",
    "years": {
     "2025": [
@@ -6460,6 +6471,7 @@
   },
   {
    "id": "sweet-a97cd32f3470",
+   "mealFirst": true,
    "name": "SENS",
    "years": {
     "2025": [
@@ -6746,6 +6758,7 @@
   },
   {
    "id": "sweet-f1b58f87f81a",
+   "mealFirst": true,
    "name": "JL STUDIO",
    "years": {
     "2025": [
@@ -6842,6 +6855,7 @@
   },
   {
    "id": "sweet-3d72ab627715",
+   "mealFirst": true,
    "name": "NOBUO",
    "years": {
     "2025": [
@@ -6926,6 +6940,7 @@
   },
   {
    "id": "sweet-e7fee360b676",
+   "mealFirst": true,
    "name": "靜岡勝政日式豬排 (統一時代台北店)",
    "years": {
     "2025": [
@@ -7483,6 +7498,7 @@
   },
   {
    "id": "sweet-a049c7762007",
+   "mealFirst": true,
    "name": "Restaurant A",
    "years": {
     "2025": [
@@ -7735,6 +7751,7 @@
   },
   {
    "id": "sweet-793bcb9b081f",
+   "mealFirst": true,
    "name": "吃麵吧Jai Mi Ba",
    "years": {
     "2025": [
@@ -8449,6 +8466,7 @@
   },
   {
    "id": "sweet-77555c0ef8c7",
+   "mealFirst": true,
    "name": "M&CO Restaurant & Tearoom",
    "years": {
     "2025": [
@@ -8470,6 +8488,7 @@
   },
   {
    "id": "sweet-0c66fb4239f0",
+   "mealFirst": true,
    "name": "屋頂上的貓",
    "years": {
     "2025": [
@@ -8778,6 +8797,7 @@
   },
   {
    "id": "sweet-d4fe82b8c443",
+   "mealFirst": true,
    "name": "陸 和洋私廚料理",
    "years": {
     "2025": [
@@ -9090,6 +9110,7 @@
   },
   {
    "id": "sweet-d1aa93844800",
+   "mealFirst": true,
    "name": "貓下去敦北俱樂部",
    "years": {
     "2025": [
@@ -9458,6 +9479,7 @@
   },
   {
    "id": "sweet-c2ce41ceb999",
+   "mealFirst": true,
    "name": "AKAME",
    "years": {
     "2025": [
@@ -10114,6 +10136,7 @@
   },
   {
    "id": "sweet-df3afcf5bb3e",
+   "mealFirst": true,
    "name": "八和和牛燒肉專門店",
    "years": {
     "2025": [
@@ -10597,6 +10620,7 @@
   },
   {
    "id": "sweet-0079bef6c58e",
+   "mealFirst": true,
    "name": "JOYCE EAST",
    "years": {
     "2026": [
@@ -10888,6 +10912,7 @@
   },
   {
    "id": "sweet-e2bf452765a1",
+   "mealFirst": true,
    "name": "Chaud Doux",
    "years": {
     "2026": [
@@ -12158,6 +12183,7 @@
   },
   {
    "id": "sweet-31dd5785f9b5",
+   "mealFirst": true,
    "name": "Munchies Mafia",
    "years": {
     "2026": [
@@ -12243,6 +12269,7 @@
   },
   {
    "id": "sweet-0696b9077166",
+   "mealFirst": true,
    "name": "波麗路餐廳",
    "years": {
     "2026": [
@@ -12349,6 +12376,7 @@
   },
   {
    "id": "sweet-9363acdb3f9a",
+   "mealFirst": true,
    "name": "Bencotto",
    "years": {
     "2026": [
@@ -12511,6 +12539,7 @@
   },
   {
    "id": "sweet-ac077c7962d0",
+   "mealFirst": true,
    "name": "WILDWOOD 原木燒烤牛排海鮮餐廳",
    "years": {
     "2026": [
@@ -13543,6 +13572,7 @@
   },
   {
    "id": "sweet-72132b5ddd83",
+   "mealFirst": true,
    "name": "Reale Cucina Italiana",
    "years": {
     "2026": [
@@ -14319,6 +14349,7 @@
   },
   {
    "id": "sweet-1456c26a04a1",
+   "mealFirst": true,
    "name": "福旺FouWang",
    "years": {
     "2026": [
@@ -14558,6 +14589,7 @@
   },
   {
    "id": "sweet-667539c7c436",
+   "mealFirst": true,
    "name": "雞家莊",
    "years": {
     "2026": [
@@ -14685,6 +14717,7 @@
   },
   {
    "id": "sweet-434c6f43bb57",
+   "mealFirst": true,
    "name": "阿正廚坊",
    "years": {
     "2026": [
@@ -15519,6 +15552,7 @@
   },
   {
    "id": "sweet-e558c7049f33",
+   "mealFirst": true,
    "name": "BaganHood 蔬食餐酒館",
    "years": {
     "2026": [
@@ -15969,6 +16003,7 @@
   },
   {
    "id": "sweet-509c99b99cf4",
+   "mealFirst": true,
    "name": "旭集 和食集錦",
    "years": {
     "2026": [
@@ -16174,6 +16209,7 @@
   },
   {
    "id": "sweet-f39712713248",
+   "mealFirst": true,
    "name": "MUME",
    "years": {
     "2026": [
@@ -16425,6 +16461,7 @@
   },
   {
    "id": "sweet-dbd46676cbe1",
+   "mealFirst": true,
    "name": "A.B House私房料理",
    "years": {
     "2026": [
@@ -16527,6 +16564,7 @@
   },
   {
    "id": "sweet-0b6e219cf633",
+   "mealFirst": true,
    "name": "Botega del Vin",
    "years": {
     "2026": [

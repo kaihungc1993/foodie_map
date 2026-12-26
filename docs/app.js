@@ -640,9 +640,10 @@ function renderDetail(r) {
     d.append(stats);
   } else Sweet.detail(r, d);
 
-  if (r.searchTags.length) {
+  const detailTags = Sweet.active ? r.sweetTags : r.searchTags;
+  if (detailTags.length) {
     const chips = el('div', 'chips');
-    r.searchTags.forEach((c) => chips.append(el('span', 'chip', c)));
+    detailTags.forEach((c) => chips.append(el('span', 'chip', c)));
     d.append(chips);
   }
 

@@ -19,16 +19,31 @@
 #sweet-scale { grid-template-columns: repeat(5,minmax(0,1fr)); }
 #sweet-tags { grid-template-columns: repeat(4,minmax(0,1fr)); }
 #sweet-other { grid-auto-flow: column; grid-auto-columns: 1fr; }
-#sweet-filters :is(#sweet-scale,#sweet-other,#sweet-tags,#sweet-prices) button {
+#sweet-filters :is(#sweet-scale,#sweet-tags,#sweet-prices) button {
   padding: 6px 1px; border-color: var(--border); background: var(--bg);
 }
-#sweet-filters :is(#sweet-scale,#sweet-other,#sweet-tags,#sweet-prices) button:is([aria-pressed=true],:hover) {
+#sweet-filters :is(#sweet-scale,#sweet-tags,#sweet-prices) button:is([aria-pressed=true],:hover) {
   border-color: var(--berry); color: var(--berry); background: color-mix(in srgb, var(--berry) 8%, var(--bg));
 }
 #sweet-scale button { display: grid; justify-items: center; font-variant-numeric: tabular-nums; }
-#sweet-scale i, #sweet-other i { font: normal 17px/20px sans-serif; }
-#sweet-scale small, #sweet-other small { font-size: 11px; color: var(--muted); }
-#sweet-other button { display: flex; gap: 5px; justify-content: center; align-items: center; }
+#sweet-scale i { font: normal 17px/20px sans-serif; }
+#sweet-scale small { font-size: 11px; color: var(--muted); }
+#sweet-tag-help { margin-top: 6px; }
+#sweet-filters #sweet-other button {
+  display: flex; align-items: center; justify-content: center; gap: 5px;
+  min-height: 38px; padding: 4px 1px; border-color: var(--border);
+  color: var(--muted); font-size: 12px;
+}
+#sweet-filters #sweet-other button[aria-pressed=true] {
+  color: var(--text); background: var(--bg); border-color: var(--muted);
+}
+#sweet-other button::before {
+  content: ''; width: 15px; height: 15px; border-radius: 50%; color: white;
+  border: 1px solid var(--grey); font: 600 11px/15px system-ui;
+}
+#sweet-other button[aria-pressed=true]::before { content: '✓'; background: #76737e; }
+#sweet-other small { color: var(--muted); font-size: 11px; }
+#sweet-filters #sweet-latest { display: block; margin: 3px 0 0 auto; }
 #sweet-results { max-height: 200px; overflow-y: auto; font-size: 13px; }
 #sweet-filters .search-hit { font: inherit; font-size: 13px; overflow-wrap: anywhere; }
 .sweet-check, #unmapped, #award-sources { font-size: 13px; color: var(--muted); }

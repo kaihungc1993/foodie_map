@@ -198,8 +198,12 @@ Pushes retry with rebase because the browser writes notes to the same branch.
 Preview at [localhost](http://localhost:8000/?mode=dessert). The static,
 curated snapshot in `docs/data/sweets.json` is independent of the weekly
 Instagram refresh. The map uses the latest edition by default. Gray pins
-include past winners and IG-only dessert venues. Numeric filters select only
-winning venues in the chosen period. Item filters use keywords across both
+include past winners and IG-only dessert venues. Their switches default to
+on and can be disabled independently. Selecting a numeric tier initially
+hides gray pins, which can be added back explicitly. In cumulative mode,
+prior winners count as scored venues. The date preset uses OR for included
+tags and excludes any matching negative tag. The editable 正餐為主 exclusion
+uses mealFirst annotations in sweets.json and IG category signals. Item filters use keywords across both
 editions, so they do not guarantee a dessert is still on the menu.
 
 The sources are the [2025 edition](https://500times.udn.com/wtimes/story/124537/8931871)
@@ -241,7 +245,7 @@ from the scheduled IG refresh.
 The manifest uses relative paths so it also works at the GitHub Pages project
 path. The main icon restores the last mode, both filter panels and map view
 using device-local storage. The food and dessert shortcuts choose a mode.
-The date shortcut applies the six dessert categories and two exclusions
+The date shortcut applies the six dessert categories and three exclusions
 with no previous dessert search, price or award constraints. Opening a
 normal browser link does not restore installed-app filters.
 

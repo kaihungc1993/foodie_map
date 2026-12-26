@@ -6,8 +6,8 @@ const Sweet = (() => {
     '法式甜點': /法式甜點|法甜|patisserie|可麗露|馬卡龍|泡芙|聖多諾黑|達克瓦茲|費南雪|瑪德蓮|千層派|蒙布朗|巴黎布列斯特/,
     '可麗露': /可麗露/,
     '塔與派': /塔$|巧克力塔|檸檬塔|水果塔|千層派|水果派|蘋果派|檸檬派|蛋撻|蛋塔|tart/,
-    '蛋糕': /蛋糕|戚風|提拉米蘇|千層|慕斯|cake/,
-    '巧克力': /巧克力|可可|chocolat/,
+    '蛋糕': /蛋糕|戚風|提拉米蘇|千層(?!油糕)|慕斯|cake/,
+    '巧克力': /巧克力(?!小籠包)|可可|chocolat/,
     '布丁': /布丁|布蕾|pudding/,
     '麵包': /麵包|可頌|吐司|貝果|司康|烘焙|bakery/,
     '餅乾': /餅乾|曲奇|cookie|沙布雷/,
@@ -19,7 +19,19 @@ const Sweet = (() => {
   const rows = [];
   const tags = new Set(), excluded = new Set(), buckets = new Set();
   const dateTags = ['法式甜點', '可麗露', '蛋糕', '巧克力', '布丁', '咖啡廳'];
-  const dateExcluded = ['台式甜點', '餅乾'];
+  const dateExcluded = ['台式甜點', '餅乾', '正餐為主'];
+  // Gray sources are independent switches, not numeric award buckets.
+  const graySources = new Map([[0, 'show-past'], [null, 'show-ig']]);
+  const gray = new Set(graySources.keys());
+  const extraGray = new Set();
+  const graySelection = () => buckets.size ? extraGray : gray;
+  function clearBuckets() {
+    buckets.clear();
+    extraGray.clear();
+  }
+  function onlyAwarded() {
+    return !graySelection().has(null) && (cumulative || !graySelection().has(0));
+  }
   function dateSelected() {
     return tags.size === dateTags.length && dateTags.every(t => tags.has(t))
       && excluded.size === dateExcluded.length && dateExcluded.every(t => excluded.has(t));
@@ -29,6 +41,7 @@ const Sweet = (() => {
     excluded.clear();
   }
   function renderTags() {
+    $('sweet-tag-help').hidden = !tags.size && !excluded.size;
     $('sweet-date').setAttribute('aria-pressed', dateSelected());
     for (const b of $('sweet-tags').children) {
       b.setAttribute('aria-pressed', tags.has(b.textContent));
@@ -74,6 +87,13 @@ const Sweet = (() => {
     const terms = [r.name, ...(r.sweet?.aliases || []), r.sweet?.name, ...r.searchTags,
       ...items.map(i => i.name)].filter(Boolean).map(key);
     r.sweetTags = Object.keys(groups).filter(t => terms.some(s => groups[t].test(s)));
+    // A nominated dessert can be part of a full restaurant menu. Keep
+    // the venue type separate from its dishes and expose it as an exclusion.
+    const mealFirst = r.sweet?.mealFirst ||
+      r.categories?.some(c => ['火鍋','燒肉','牛排','熱炒','台菜','壽司','丼飯定食','拉麵','披薩','漢堡'].includes(c)) ||
+      (!r.categories?.includes('咖啡廳') && r.categories?.includes('fine dining') && !r.categories.includes('法式甜點')) ||
+      /咖[哩喱]|涮涮屋|燒肉專門店|小籠包專賣/.test(r.name);
+    if (mealFirst) r.sweetTags.push('正餐為主');
     r.sweetText = key([...terms, ...r.sweetTags, r.searchText, r.address,
       ...items.flatMap(i => i.judges.map(j => j.name))].join('/'));
     rows.push(r);
@@ -108,7 +128,7 @@ const Sweet = (() => {
     return '$' + p.amount.toLocaleString('en-US') + ' · ' + p.source;
   }
   function snapshot() {
-    return {tags, excluded, buckets, pricesSelected, cumulative,
+    return {tags, excluded, buckets, pricesSelected, cumulative, gray, extraGray,
       q: $('sweet-q').value, closed: $('sweet-closed').checked};
   }
   function restore(state) {
@@ -118,8 +138,18 @@ const Sweet = (() => {
     };
     cumulative = state.cumulative === true;
     fill(tags, state.tags, Object.keys(groups));
-    fill(excluded, state.excluded, Object.keys(groups));
-    fill(buckets, state.buckets, cumulative ? [1,2,3,4,5,null] : [0,1,2,3,4,5,null]);
+    fill(excluded, state.excluded, [...Object.keys(groups), '正餐為主']);
+    // Migrate the original two-exclusion date preset saved by installed apps.
+    if (!state.gray && tags.size === dateTags.length && dateTags.every(t => tags.has(t))
+        && excluded.size === 2 && excluded.has('台式甜點') && excluded.has('餅乾')) excluded.add('正餐為主');
+    fill(buckets, state.buckets, [1,2,3,4,5]);
+    if (Array.isArray(state.gray)) {
+      gray.clear();
+      fill(gray, state.gray, [0,null]);
+      if (buckets.size) fill(extraGray, state.extraGray, [0,null]);
+    } else if (buckets.size) {
+      fill(extraGray, state.buckets, [0,null]);
+    }
     if ($('sweet-prices').childElementCount) fill(pricesSelected, state.pricesSelected, [...priceLabels.keys()]);
     $('sweet-q').value = typeof state.q === 'string' ? state.q : '';
     $('sweet-closed').checked = state.closed === true;
@@ -149,12 +179,21 @@ const Sweet = (() => {
     $('sweet-mode').disabled = false;
     $('sweet-mode').onclick = () => switchMode(true);
     $('food-mode').onclick = () => switchMode(false);
+    for (const [t,id] of graySources) $(id).onclick = () => toggle(graySelection(), t);
+    $('sweet-latest').onclick = () => {
+      const show = onlyAwarded();
+      for (const t of graySources.keys()) {
+        if (show) graySelection().add(t);
+        else graySelection().delete(t);
+      }
+      applyFilters();
+    };
     $('annual').textContent = latest + ' 年';
     $('annual').onclick = () => changePeriod(false);
     $('cumulative').onclick = () => changePeriod(true);
     $('sweet-q').oninput = applyFilters;
     $('sweet-closed').onchange = applyFilters;
-    $('sweet-clear').onclick = () => { buckets.clear(); applyFilters(); };
+    $('sweet-clear').onclick = () => { clearBuckets(); applyFilters(); };
     $('sweet-clear-tags').onclick = () => { clearTags(); applyFilters(); };
     $('sweet-date').onclick = () => {
       const enable = !dateSelected();
@@ -178,6 +217,7 @@ const Sweet = (() => {
       $('sweet-closed').checked = false;
       $('unmapped').open = false;
       pricesSelected.clear();
+      for (const t of graySources.keys()) gray.add(t);
       clearTags();
       changePeriod(false);
     };
@@ -190,6 +230,7 @@ const Sweet = (() => {
       };
       $('sweet-tags').append(b);
     }
+    $('sweet-exclude').add(new Option('正餐為主', '正餐為主'));
     restore(state);
     if (start) switchMode(true);
   }
@@ -216,7 +257,7 @@ const Sweet = (() => {
   }
   function changePeriod(next) {
     cumulative = next;
-    buckets.clear();
+    clearBuckets();
     repaint();
   }
   function toggle(set, value) {
@@ -245,7 +286,10 @@ const Sweet = (() => {
       && (!tags.size || r.sweetTags.some(t => tags.has(t))) && q.every(term => r.sweetText.includes(term)));
   }
   function visible() {
-    return candidatesForFilters().filter(r => !buckets.size || buckets.has(tier(r)))
+    return candidatesForFilters().filter(r => {
+      const t = tier(r);
+      return graySources.has(t) ? graySelection().has(t) : !buckets.size || buckets.has(t);
+    })
       .sort((a,b) => score(b)-score(a) || total(b)-total(a));
   }
   function renderScale() {
@@ -258,10 +302,17 @@ const Sweet = (() => {
     $('annual').setAttribute('aria-pressed', !cumulative);
     $('cumulative').setAttribute('aria-pressed', cumulative);
     renderTags();
-    const scale = $('sweet-scale'), other = $('sweet-other');
+    $('sweet-latest').textContent = onlyAwarded() ? '顯示灰點' :
+      (cumulative ? '只看歷屆入選' : '只看 ' + latest + ' 入選');
+    $('show-past').hidden = cumulative;
+    for (const [t,id] of graySources) {
+      $(id).setAttribute('aria-pressed', graySelection().has(t));
+      $(id).querySelector('small').textContent = (counts.get(t) || 0) + ' 家';
+    }
+    const scale = $('sweet-scale');
     const focused = document.activeElement?.dataset.bucket;
     scale.replaceChildren();
-    other.replaceChildren();
+
     function bucket(t, title) {
       const n = counts.get(t) || 0;
       const b = el('button');
@@ -270,14 +321,15 @@ const Sweet = (() => {
       const mark = el('i', '', t === 5 ? '★' : '●');
       mark.style.color = color(t);
       b.append(mark, el('span', null, title), el('small', null, n + ' 家'));
-      b.onclick = () => toggle(buckets, t);
-      (t ? scale : other).append(b);
+      b.onclick = () => {
+        if (buckets.size === 1 && buckets.has(t)) extraGray.clear();
+        toggle(buckets, t);
+      };
+      scale.append(b);
       if (focused === String(t)) b.focus({preventScroll:true});
     }
     const labels = cumulative ? ['1','2','3–4','5–9','10+'] : ['1','2','3','4','5+'];
     labels.forEach((v, i) => bucket(i + 1, v + ' 甜'));
-    if (!cumulative) bucket(0, '僅歷屆入選');
-    bucket(null, '僅 IG 食記');
   }
   function results(matches) {
     renderScale();
