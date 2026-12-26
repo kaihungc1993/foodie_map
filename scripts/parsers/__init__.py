@@ -2,8 +2,8 @@
 
 Each Instagram account writes its captions to its own template, and those
 templates share nothing: born2eat_taiwan opens with 📍 and scores out of 5 stars,
-jc_foodidi puts the name on line 1 and scores with moon phases. Keeping one
-parser per account stops either author's quirks leaking into the other's data.
+jc_foodidi puts the name on line 1 and scores with moon phases. Newer dining
+accounts share a price grammar but have separate name templates.
 
 A parser exposes `parse(post) -> dict` returning the shared schema below. Fields
 it cannot find are None or [] — never invented.
@@ -13,10 +13,11 @@ it cannot find are None or [] — never invented.
     extras      account-specific fields the builder reads by explicit name
     parser, parser_version
 """
-from . import born2eat_taiwan, jc_foodidi
+from . import born2eat_taiwan, dining, jc_foodidi
 
 _MODULES = (born2eat_taiwan, jc_foodidi)
 REGISTRY = {m.ACCOUNT: m for m in _MODULES}
+REGISTRY.update(dict.fromkeys(dining.ACCOUNTS, dining))
 
 
 def get(account):

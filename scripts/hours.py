@@ -1,15 +1,14 @@
 """Fetch opening hours and business status from Google Places.
 
-Deliberately separate from geocode.py because these fields sit in the Places
-**Enterprise** SKU, whose free allowance is 1,000 calls/month — a tenth of the
-Essentials tier. Results are cached by place_id and never re-fetched unless
---refresh is passed, so the ~550-venue backfill is a one-time spend and monthly
-runs only touch new places.
+Places Details calls are billable. Bound each run, share the budget between
+new places and the oldest due checks, and retain prior observations on errors.
 
 The raw weekly schedule is reduced to what is actually asked of it: does this
 place serve lunch, does it serve dinner, and which days is it shut.
 """
 import argparse
+from datetime import datetime, timedelta, timezone
+from itertools import zip_longest
 import sys
 import time
 
@@ -20,6 +19,9 @@ import common
 
 DETAILS_URL = "https://places.googleapis.com/v1/places/{}"
 FIELDS = "id,businessStatus,regularOpeningHours"
+DEFAULT_LIMIT = 160
+INTERVAL_DAYS = {"CLOSED_TEMPORARILY": 30, "CLOSED_PERMANENTLY": 365}
+UNKNOWN_TIME = datetime.min.replace(tzinfo=timezone.utc)
 
 LUNCH_MIN = 12 * 60          # noon
 DINNER_MIN = 19 * 60         # 7pm
@@ -87,51 +89,77 @@ def summarise(entry):
     }
 
 
+def timestamp(entry, field):
+    try:
+        value = datetime.fromisoformat(entry.get(field) or "")
+    except (ValueError, TypeError):
+        return UNKNOWN_TIME
+    return value if value.tzinfo else UNKNOWN_TIME
+
+
+def select_places(place_ids, cache, now, limit, refresh=False):
+    """Interleave first checks with due checks. Legacy entries have no check date."""
+    new, existing = [], []
+    for pid in sorted(set(place_ids)):
+        if pid not in cache:
+            new.append(pid)
+            continue
+        entry = cache[pid]
+        checked = timestamp(entry, "checked_at")
+        days = INTERVAL_DAYS.get(entry.get("business_status"), 90)
+        if refresh or now - checked >= timedelta(days=days):
+            # Failed checks move to the tail without resetting their success date.
+            existing.append((max(checked, timestamp(entry, "last_attempt_at")), pid))
+    due = [pid for _, pid in sorted(existing)]
+    return [pid for pair in zip_longest(new, due) for pid in pair if pid][:limit]
+
+
+def update_places(key, todo, cache, now):
+    """Retain the last known status, including for 404s (not proof of closure)."""
+    failed = 0
+    for pid in todo:
+        try:
+            result = fetch(key, pid)
+        except requests.RequestException as error:
+            print(f"{pid}: {type(error).__name__}", file=sys.stderr)
+            result = {}
+        if result.get("status") != "OK" or not result.get("business_status"):
+            failed += 1
+            prior = cache.setdefault(pid, {"status": "UNKNOWN"})
+            prior["last_attempt_at"] = now.isoformat()
+        else:
+            cache[pid] = {**result, "checked_at": now.isoformat()}
+        time.sleep(0.04)
+    return failed
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--refresh", action="store_true",
-                    help="re-fetch every place (spends the Enterprise quota again)")
-    ap.add_argument("--limit", type=int, help="cap how many places to fetch this run")
+    ap.add_argument("--refresh", action="store_true", help="ignore age but still respect --limit")
+    ap.add_argument("--limit", type=int, default=DEFAULT_LIMIT, help="maximum calls this run")
     args = ap.parse_args()
+    if not 1 <= args.limit <= 900:
+        ap.error("--limit must be between 1 and 900")
 
-    key = common.require_env("GOOGLE_GEOCODING_KEY")
     geo = common.read_json(common.GEOCACHE, {})
     cache = common.read_json(common.HOURS, {})
-
-    place_ids = sorted({v["place_id"] for v in geo.values()
-                        if v.get("status") == "OK" and v.get("place_id")})
-    todo = [p for p in place_ids if args.refresh or p not in cache]
-    if args.limit:
-        todo = todo[: args.limit]
-
-    print(f"{len(place_ids)} places, {len(todo)} to fetch "
-          f"(Enterprise SKU — 1,000 free per month)")
-    if len(todo) > 900:
-        print("  refusing: that would blow the monthly free allowance in one run",
-              file=sys.stderr)
-        return 1
-
-    ok = miss = 0
-    for i, pid in enumerate(todo, 1):
-        cache[pid] = fetch(key, pid)
-        if cache[pid]["status"] == "OK" and cache[pid].get("periods"):
-            ok += 1
-        else:
-            miss += 1
-        if i % 50 == 0:
-            common.write_json(common.HOURS, cache)
-            print(f"  {i}/{len(todo)}")
-        time.sleep(0.04)
-
-    common.write_json(common.HOURS, cache)
-
-    lunch = dinner = 0
-    for v in cache.values():
-        sm = summarise(v)
-        lunch += 1 if sm["serves_lunch"] else 0
-        dinner += 1 if sm["serves_dinner"] else 0
-    print(f"fetched {ok} with hours, {miss} without; cache holds {len(cache)}")
-    print(f"  serves lunch: {lunch}   serves dinner: {dinner}")
+    place_ids = {v["place_id"] for v in geo.values()
+                 if v.get("status") == "OK" and v.get("place_id")}
+    now = datetime.now(timezone.utc)
+    todo = select_places(place_ids, cache, now, args.limit, args.refresh)
+    print(f"{len(place_ids)} places, {len(todo)} to check")
+    if not todo:
+        return 0
+    key = common.require_env("GOOGLE_GEOCODING_KEY")
+    try:
+        failed = update_places(key, todo, cache, now)
+    finally:
+        staging = common.HOURS.with_suffix(".json.tmp")
+        common.write_json(staging, cache)
+        staging.replace(common.HOURS)
+    if failed:
+        print(f"::warning::{failed} Places checks failed. Prior observations retained.")
+    print(f"Checked {len(todo) - failed} places, cache holds {len(cache)}")
     closed = [p for p, v in cache.items() if v.get("business_status") == "CLOSED_PERMANENTLY"]
     if closed:
         print(f"  {len(closed)} marked CLOSED_PERMANENTLY by Google")

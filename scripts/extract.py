@@ -14,6 +14,8 @@ Results are cached in data/extracted.json keyed by post id, so re-runs cost
 nothing. Use --force to re-extract (e.g. after editing config/categories.json).
 """
 import argparse
+from concurrent.futures import ThreadPoolExecutor
+import hashlib
 import json
 import os
 import re
@@ -178,10 +180,16 @@ def openai_verdict(client, system, prompt, schema, model):
 
 
 def classify_openai(client, todo, schema, model):
+    def classify(item):
+        pid, post, header = item
+        return pid, openai_verdict(client, SYSTEM, build_prompt(post, header), schema, model)
+
     out = {}
-    for i, (pid, post, header) in enumerate(todo, 1):
-        out[pid] = openai_verdict(client, SYSTEM, build_prompt(post, header), schema, model)
-        print(f"  [{i}/{len(todo)}] {header['name'] or pid}: {out[pid]['categories']}")
+    with ThreadPoolExecutor(max_workers=16) as pool:
+        for i, (pid, verdict) in enumerate(pool.map(classify, todo), 1):
+            out[pid] = verdict
+            if i % 25 == 0 or i == len(todo):
+                print(f"  classified {i}/{len(todo)}")
     return out
 
 
@@ -211,7 +219,7 @@ def classify_venues(client, posts, extracted, cats, cache, force,
         theme = (post.get("caption") or "").splitlines()[0][:60]
         for v in ex.get("venues") or []:
             key = venue_key(v["name"])
-            if not key or (key in cache and not force):
+            if not key or (key in cache and not cache[key].get("preview") and not force):
                 continue
             todo[key] = {
                 "venue_name": v["name"],
@@ -226,9 +234,12 @@ def classify_venues(client, posts, extracted, cats, cache, force,
     print(f"  classifying {len(todo)} roundup venues")
     items = list(todo.items())
     if provider == "openai":
-        for key, venue in items:
-            cache[key] = openai_verdict(
+        def classify_one(item):
+            key, venue = item
+            return key, openai_verdict(
                 client, VENUE_SYSTEM, json.dumps(venue, ensure_ascii=False), schema, model)
+        with ThreadPoolExecutor(max_workers=8) as pool:
+            cache.update(pool.map(classify_one, items))
         return cache
     if len(items) > BATCH_THRESHOLD:
         from anthropic.types.message_create_params import MessageCreateParamsNonStreaming
@@ -269,9 +280,30 @@ def venue_key(name):
     return "rv:" + re.sub(r"[\s·•・.,、，\-_()（）｜|/]+", "", (name or "").lower())
 
 
+def caption_digest(post):
+    return hashlib.sha256((post.get("caption") or "").encode()).hexdigest()
+
+
+def preview_verdict(post, header, cats):
+    """A provisional local preview. Never reuse this as a production classification."""
+    name = header.get("name")
+    text = (post.get("caption") or "") + " " + (name or "")
+    explicit = post.get("categories") or []
+    # A passing mention (e.g. "a future Michelin restaurant?") is not an award.
+    categories = [cat for cat in cats if cat in explicit or (
+        not explicit and cat != "米其林" and cat.lower() in text.lower())]
+    is_venue = bool(name and not common.is_landmark(name) and (
+        categories or header.get("price_min") or post.get("locationId")
+        or re.search(r"餐廳|料理|套餐|用餐|咖啡|餐點|好吃|壽司|燒肉|居酒屋|甜點|菜單|牛排|吃過|割烹|鮨", text)))
+    return {"is_restaurant": is_venue, "categories": categories}
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--force", action="store_true", help="re-extract already-cached posts")
+    ap.add_argument("--offline", action="store_true",
+                    help="provisional extraction without API calls; next online run reclassifies")
+    ap.add_argument("--account", action="append", help="restrict extraction to selected account(s)")
     ap.add_argument("--sync", action="store_true", help="force sync API even for large runs")
     ap.add_argument("--limit", type=int, help="only process N posts (for testing)")
     ap.add_argument("--check-auth", action="store_true",
@@ -284,7 +316,15 @@ def main():
 
     if args.provider not in ("openai", "anthropic"):
         ap.error(f"unsupported LLM_PROVIDER: {args.provider}")
-    if args.provider == "openai":
+    if args.account and set(args.account) - set(common.account_names()):
+        ap.error("Unrecognized --account")
+    if args.limit is not None and args.limit <= 0:
+        ap.error("--limit must be positive")
+    if args.offline and (args.check_auth or args.force):
+        ap.error("--offline cannot be combined with --check-auth or --force")
+    if args.offline:
+        client, model = None, "offline-preview"
+    elif args.provider == "openai":
         model = args.model or os.environ.get("OPENAI_MODEL") or OPENAI_MODEL
         client = openai.OpenAI(api_key=common.require_env("OPENAI_API_KEY"), timeout=60)
     else:
@@ -295,7 +335,7 @@ def main():
         print(f"{args.provider} API key and model access succeeded: {model}")
         return 0
     posts = common.read_json(common.RAW_POSTS, {})
-    cache = {} if args.force else common.read_json(common.EXTRACTED, {})
+    cache = common.read_json(common.EXTRACTED, {})
     cats = common.categories()
     schema = build_schema(cats)
 
@@ -303,6 +343,8 @@ def main():
     headers = {}
     unparsed = {}
     for pid, post in posts.items():
+        if args.account and post.get("ownerUsername") not in args.account:
+            continue
         try:
             header = parsers.parse(post)
         except KeyError:
@@ -313,18 +355,23 @@ def main():
             unparsed[post.get("ownerUsername")] += 1
             continue
         headers[pid] = header
-        if pid not in cache:
+        old = cache.get(pid, {})
+        changed = old.get("caption_digest") not in (None, caption_digest(post))
+        if args.force or not old.get("llm") or old.get("preview") or changed:
             todo.append((pid, post, header))
     for account, n in sorted(unparsed.items()):
         print(f"WARNING: {n} posts from @{account} skipped — no parser registered",
               file=sys.stderr)
+    pending = {pid for pid, _, _ in todo}
     if args.limit:
         todo = todo[: args.limit]
 
     print(f"{len(posts)} posts, {len(todo)} need classification ({args.provider}/{model})")
 
     if todo:
-        if args.provider == "openai":
+        if args.offline:
+            results = {pid: preview_verdict(post, header, cats) for pid, post, header in todo}
+        elif args.provider == "openai":
             results = classify_openai(client, todo, schema, model)
         else:
             use_batch = len(todo) > BATCH_THRESHOLD and not args.sync
@@ -339,17 +386,25 @@ def main():
 
     # Merge: header fields are recomputed every run (free, and picks up regex
     # fixes); the LLM verdict is sticky once cached.
-    merged = {}
+    merged = {pid: entry for pid, entry in cache.items() if pid in posts}
     for pid, post in posts.items():
+        if args.offline and pid not in results:
+            continue
+        if pid in pending and pid not in results:
+            continue
         verdict = results.get(pid) or cache.get(pid, {}).get("llm")
         if verdict is None or pid not in headers:
             continue
-        merged[pid] = {"llm": verdict, **headers[pid]}
+        merged[pid] = {"llm": verdict, **headers[pid], "caption_digest": caption_digest(post)}
+        if args.offline and pid in results:
+            merged[pid]["preview"] = True
 
-    vcache = {} if args.force else common.read_json(common.VENUES, {})
-    if any((v.get("pin_count") or 0) > 1 for v in merged.values()):
+    vcache = common.read_json(common.VENUES, {})
+    roundups = {pid: merged[pid] for pid in headers
+                if pid in merged and (merged[pid].get("pin_count") or 0) > 1}
+    if roundups and not args.offline:
         vcache = classify_venues(
-            client, posts, merged, cats, vcache, args.force, args.provider, model)
+            client, posts, roundups, cats, vcache, args.force, args.provider, model)
         common.write_json(common.VENUES, vcache)
     common.write_json(common.EXTRACTED, merged)
     restaurants = sum(1 for v in merged.values() if v["llm"]["is_restaurant"])

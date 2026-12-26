@@ -1,5 +1,5 @@
 {
-  "_comment": "Instagram accounts crawled for this map. `primary` decides whose spelling of a venue name is displayed and which account the site opens on; exactly one account must be primary. `parser` names the module under scripts/parsers/. Adding a reviewer is a config change, not a code change — but each one needs its own parser module, because no two of them write captions the same way.",
+  "_comment": "Accounts crawled for this map. Exactly one primary controls the display name and default source. Parser registration lives in scripts/parsers/.",
   "accounts": [
     {
       "username": "born2eat_taiwan",
@@ -13,6 +13,56 @@
       "label": "jc_foodidi",
       "url": "https://www.instagram.com/jc_foodidi/",
       "parser": "jc_foodidi",
+      "primary": false
+    },
+    {
+      "username": "kh_fineding",
+      "label": "KH Fineding",
+      "url": "https://www.instagram.com/kh_fineding/",
+      "parser": "dining",
+      "primary": false
+    },
+    {
+      "username": "vanessafoodies",
+      "label": "Vanessa",
+      "url": "https://www.instagram.com/vanessafoodies/",
+      "parser": "dining",
+      "primary": false
+    },
+    {
+      "username": "bonnie.eat",
+      "label": "飽泥吃吃",
+      "url": "https://www.instagram.com/bonnie.eat/",
+      "parser": "dining",
+      "primary": false
+    },
+    {
+      "username": "t.b_foodie",
+      "label": "TB Foodie",
+      "url": "https://www.instagram.com/t.b_foodie/",
+      "parser": "dining",
+      "primary": false
+    },
+    {
+      "username": "jffff__",
+      "label": "For Food For Fun",
+      "url": "https://www.instagram.com/jffff__/",
+      "parser": "dining",
+      "primary": false
+    },
+    {
+      "username": "maokaishungry",
+      "label": "凱凱餓了",
+      "url": "https://www.instagram.com/maokaishungry/",
+      "parser": "dining",
+      "primary": false
+    },
+    {
+      "username": "alaze.hamster.devours.food",
+      "rating_scale": 10,
+      "label": "倉鼠的頰囊",
+      "url": "https://www.instagram.com/alaze.hamster.devours.food/",
+      "parser": "dining",
       "primary": false
     }
   ]

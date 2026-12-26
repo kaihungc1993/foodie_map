@@ -29,7 +29,7 @@ def ratings_by_account(restaurants):
     out = {}
     for r in restaurants:
         for acc, rev in (r.get("reviews") or {}).items():
-            if rev.get("rating") is not None:
+            if rev.get("rating") is not None and not rev.get("rating_derived"):
                 out.setdefault(acc, []).append(rev["rating"])
     return {a: sorted(v) for a, v in out.items()}
 
@@ -64,6 +64,8 @@ def overlap_table(restaurants, a, b):
     for r in restaurants:
         rv = r.get("reviews") or {}
         ra, rb = (rv.get(a) or {}).get("rating"), (rv.get(b) or {}).get("rating")
+        if any(rv.get(acc, {}).get("rating_derived") for acc in (a, b)):
+            continue
         if ra is not None and rb is not None:
             rows.append({"name": r["name"], "id": r["id"],
                          a: ra, b: rb, "delta": round(rb - ra, 2)})
@@ -101,6 +103,7 @@ def main():
                    if top_value[1] / len(values) > MAX_TIER_SHARE else ""))
         report["accounts"][acc] = {
             "rated": len(values),
+            "histogram": dict(collections.Counter(values)),
             "distinct_values": len(set(values)),
             "min": values[0], "max": values[-1],
             "median": statistics.median(values),
@@ -117,10 +120,13 @@ def main():
         for w in warnings:
             print(f"   WARNING: {w}")
 
+    scales = {a["username"]: a.get("rating_scale", 5) for a in common.accounts()}
     accs = sorted(by_acc)
     for i in range(len(accs)):
         for j in range(i + 1, len(accs)):
             a, b = accs[i], accs[j]
+            if scales.get(a) != scales.get(b):
+                continue
             rows = overlap_table(restaurants, a, b)
             report["overlaps"][f"{a} vs {b}"] = rows
             if not rows:

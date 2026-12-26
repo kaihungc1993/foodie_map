@@ -5,6 +5,12 @@
     ],
     "is_restaurant": true
   },
+  "rv:alainducassechocolat&glaceparis": {
+    "categories": [
+      "冰品"
+    ],
+    "is_restaurant": true
+  },
   "rv:amalabo": {
     "categories": [
       "南洋菜",
@@ -23,6 +29,13 @@
     "categories": [
       "義式",
       "餐酒館"
+    ],
+    "is_restaurant": true
+  },
+  "rv:aurabar&grill": {
+    "categories": [
+      "西班牙菜",
+      "燒烤"
     ],
     "is_restaurant": true
   },
@@ -54,6 +67,29 @@
     ],
     "is_restaurant": true
   },
+  "rv:capellataipei—plume": {
+    "categories": [
+      "甜點",
+      "早午餐",
+      "咖啡廳"
+    ],
+    "is_restaurant": true
+  },
+  "rv:chauddoux": {
+    "categories": [
+      "法餐",
+      "fine dining"
+    ],
+    "is_restaurant": true
+  },
+  "rv:coast": {
+    "categories": [
+      "fine dining",
+      "法餐",
+      "泰式"
+    ],
+    "is_restaurant": true
+  },
   "rv:comfortburgercompany": {
     "categories": [
       "漢堡",
@@ -67,11 +103,37 @@
     ],
     "is_restaurant": true
   },
+  "rv:denuit@denuittaipei": {
+    "categories": [
+      "法餐",
+      "fine dining"
+    ],
+    "is_restaurant": true
+  },
   "rv:divinotaipei": {
     "categories": [
       "義式",
       "餐酒館",
       "牛排"
+    ],
+    "is_restaurant": true
+  },
+  "rv:doublev": {
+    "categories": [
+      "冰品"
+    ],
+    "is_restaurant": true
+  },
+  "rv:earnestos@earnestostw": {
+    "categories": [
+      "fine dining"
+    ],
+    "is_restaurant": true
+  },
+  "rv:ember28@capellataipei": {
+    "categories": [
+      "fine dining",
+      "燒烤"
     ],
     "is_restaurant": true
   },
@@ -82,11 +144,35 @@
     ],
     "is_restaurant": true
   },
+  "rv:frassi@frassitw": {
+    "categories": [
+      "義式"
+    ],
+    "is_restaurant": true
+  },
   "rv:fumée": {
     "categories": [
       "燒烤",
       "居酒屋",
       "日本料理"
+    ],
+    "is_restaurant": true
+  },
+  "rv:golden": {
+    "categories": [
+      "fine dining"
+    ],
+    "is_restaurant": true
+  },
+  "rv:icegyaru": {
+    "categories": [
+      "冰品"
+    ],
+    "is_restaurant": true
+  },
+  "rv:kakazaniceclub": {
+    "categories": [
+      "冰品"
     ],
     "is_restaurant": true
   },
@@ -115,6 +201,13 @@
     ],
     "is_restaurant": true
   },
+  "rv:lebeaujour芃卓": {
+    "categories": [
+      "fine dining",
+      "法餐"
+    ],
+    "is_restaurant": true
+  },
   "rv:lilycoco莉莉可可": {
     "categories": [
       "餐酒館",
@@ -123,10 +216,31 @@
     ],
     "is_restaurant": true
   },
+  "rv:logy": {
+    "categories": [
+      "fine dining"
+    ],
+    "is_restaurant": true
+  },
   "rv:louis’burgers": {
     "categories": [
       "漢堡",
       "美式"
+    ],
+    "is_restaurant": true
+  },
+  "rv:melrose": {
+    "categories": [
+      "美式",
+      "fine dining",
+      "牛排",
+      "餐酒館"
+    ],
+    "is_restaurant": true
+  },
+  "rv:mume": {
+    "categories": [
+      "fine dining"
     ],
     "is_restaurant": true
   },
@@ -138,10 +252,35 @@
     ],
     "is_restaurant": true
   },
+  "rv:nobuo": {
+    "categories": [
+      "fine dining"
+    ],
+    "is_restaurant": true
+  },
+  "rv:nocodetaipei": {
+    "categories": [
+      "fine dining",
+      "義式"
+    ],
+    "is_restaurant": true
+  },
+  "rv:oldbridge": {
+    "categories": [
+      "冰品"
+    ],
+    "is_restaurant": true
+  },
   "rv:painstock天神店": {
     "categories": [
       "麵包烘焙",
       "咖啡廳"
+    ],
+    "is_restaurant": true
+  },
+  "rv:paipaicannoli": {
+    "categories": [
+      "冰品"
     ],
     "is_restaurant": true
   },
@@ -169,10 +308,49 @@
     ],
     "is_restaurant": true
   },
+  "rv:pastaio內湖店": {
+    "categories": [
+      "冰品"
+    ],
+    "is_restaurant": true
+  },
+  "rv:robin’s鐵板燒@robinstaipei": {
+    "categories": [
+      "鐵板燒",
+      "fine dining"
+    ],
+    "is_restaurant": true
+  },
+  "rv:royalcaviarclub": {
+    "categories": [
+      "甜點",
+      "餐酒館"
+    ],
+    "is_restaurant": true
+  },
+  "rv:saaka": {
+    "categories": [
+      "泰式"
+    ],
+    "is_restaurant": true
+  },
   "rv:sen": {
     "categories": [
       "餐酒館",
       "無菜單料理"
+    ],
+    "is_restaurant": true
+  },
+  "rv:shabuzen忠孝復興": {
+    "categories": [
+      "火鍋"
+    ],
+    "is_restaurant": true
+  },
+  "rv:t+t@tplusttw": {
+    "categories": [
+      "fine dining",
+      "米其林"
     ],
     "is_restaurant": true
   },
@@ -181,6 +359,13 @@
       "燒肉",
       "日本料理",
       "燒烤"
+    ],
+    "is_restaurant": true
+  },
+  "rv:tableaubycraigyang": {
+    "categories": [
+      "fine dining",
+      "法餐"
     ],
     "is_restaurant": true
   },
@@ -243,6 +428,27 @@
     ],
     "is_restaurant": true
   },
+  "rv:zea": {
+    "categories": [
+      "fine dining"
+    ],
+    "is_restaurant": true
+  },
+  "rv:écru@ecrutobi": {
+    "categories": [
+      "法餐",
+      "fine dining"
+    ],
+    "is_restaurant": true
+  },
+  "rv:パフェと酒と金魚": {
+    "categories": [
+      "居酒屋",
+      "甜點",
+      "酒吧"
+    ],
+    "is_restaurant": true
+  },
   "rv:一冠割烹": {
     "categories": [
       "壽司",
@@ -271,6 +477,12 @@
       "義式",
       "餐酒館",
       "fine dining"
+    ],
+    "is_restaurant": true
+  },
+  "rv:元鍋精緻火鍋私房菜忠孝敦化": {
+    "categories": [
+      "火鍋"
     ],
     "is_restaurant": true
   },
@@ -307,6 +519,19 @@
     ],
     "is_restaurant": true
   },
+  "rv:君尹brise": {
+    "categories": [
+      "fine dining"
+    ],
+    "is_restaurant": true
+  },
+  "rv:君尹brisé–當代法餐的全新篇章": {
+    "categories": [
+      "法餐",
+      "fine dining"
+    ],
+    "is_restaurant": true
+  },
   "rv:夏林臭豆腐": {
     "categories": [
       "小吃"
@@ -333,11 +558,25 @@
     ],
     "is_restaurant": true
   },
+  "rv:小成都麻辣火鍋": {
+    "categories": [
+      "火鍋"
+    ],
+    "is_restaurant": true
+  },
   "rv:嵩sung": {
     "categories": [
       "餐酒館",
       "義式",
       "酒吧"
+    ],
+    "is_restaurant": true
+  },
+  "rv:心宴": {
+    "categories": [
+      "fine dining",
+      "中菜",
+      "中東菜"
     ],
     "is_restaurant": true
   },
@@ -392,6 +631,12 @@
     ],
     "is_restaurant": true
   },
+  "rv:東豐東鍋物大安": {
+    "categories": [
+      "火鍋"
+    ],
+    "is_restaurant": true
+  },
   "rv:板前中山": {
     "categories": [
       "燒肉",
@@ -406,11 +651,30 @@
     ],
     "is_restaurant": true
   },
+  "rv:梁湯港式煲湯火鍋": {
+    "categories": [
+      "火鍋"
+    ],
+    "is_restaurant": true
+  },
   "rv:樂魚料亭": {
     "categories": [
       "壽司",
       "日本料理",
       "無菜單料理"
+    ],
+    "is_restaurant": true
+  },
+  "rv:橋山壽喜燒大安@johnsonerbensong2": {
+    "categories": [
+      "日本料理",
+      "火鍋"
+    ],
+    "is_restaurant": true
+  },
+  "rv:海上花膠雞湯．海鮮火鍋": {
+    "categories": [
+      "火鍋"
     ],
     "is_restaurant": true
   },
@@ -431,6 +695,12 @@
     "categories": [
       "小吃",
       "台菜"
+    ],
+    "is_restaurant": true
+  },
+  "rv:滇發哥雲南臭豆腐火鍋": {
+    "categories": [
+      "火鍋"
     ],
     "is_restaurant": true
   },
@@ -464,6 +734,26 @@
     ],
     "is_restaurant": true
   },
+  "rv:爐邸．小銅鍋": {
+    "categories": [
+      "火鍋"
+    ],
+    "is_restaurant": true
+  },
+  "rv:牛タンと野菜巻き串おくを難波店": {
+    "categories": [
+      "居酒屋",
+      "燒烤"
+    ],
+    "is_restaurant": true
+  },
+  "rv:玖尹–新派粵菜×港點的摩登餐酒館": {
+    "categories": [
+      "中菜",
+      "粵菜港式"
+    ],
+    "is_restaurant": true
+  },
   "rv:白金茶房圖25": {
     "categories": [
       "早午餐"
@@ -475,6 +765,16 @@
       "日本料理",
       "居酒屋",
       "燒烤"
+    ],
+    "is_restaurant": true
+  },
+  "rv:老爺小花園–城市裡最舒服的綠意角落": {
+    "categories": [
+      "義式",
+      "早午餐",
+      "甜點",
+      "咖啡廳",
+      "牛排"
     ],
     "is_restaurant": true
   },
@@ -534,6 +834,12 @@
     ],
     "is_restaurant": true
   },
+  "rv:阿洋義式冰淇淋": {
+    "categories": [
+      "冰品"
+    ],
+    "is_restaurant": true
+  },
   "rv:阿裕牛肉涮涮鍋崑崙店": {
     "categories": [
       "火鍋",
@@ -588,6 +894,12 @@
     ],
     "is_restaurant": true
   },
+  "rv:香色xiangse@xiangse": {
+    "categories": [
+      "fine dining"
+    ],
+    "is_restaurant": true
+  },
   "rv:驢子餐廳春大直店": {
     "categories": [
       "義式",
@@ -636,6 +948,13 @@
     ],
     "is_restaurant": true
   },
+  "rv:鯡魚工作室herringstudio": {
+    "categories": [
+      "fine dining",
+      "餐酒館"
+    ],
+    "is_restaurant": true
+  },
   "rv:麗芳老樓": {
     "categories": [
       "餐酒館",
@@ -647,6 +966,12 @@
     "categories": [
       "拉麵",
       "日本料理"
+    ],
+    "is_restaurant": true
+  },
+  "rv:黃大隆廣式雞煲信義": {
+    "categories": [
+      "火鍋"
     ],
     "is_restaurant": true
   },

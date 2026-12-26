@@ -72,8 +72,8 @@ controls that actually bound the blast radius of a leaked browser key.
   Billing per map *initialization*; pan/zoom/markers are free. Billing account with a card
   is required even to use the free tier.
 - Places: Text Search is Pro (5,000 free/mo), opening hours are Enterprise
-  (1,000 free/mo). Both cached permanently, so the ~550-venue backfill was a
-  one-time spend and monthly runs cost a handful of calls.
+  (1,000 free/mo). The weekly job checks up to 160 places per run.
+  Manual runs consume additional quota.
 - Classification: OpenAI by default, Anthropic optional. Only uncached posts and
   roundup venues call the API; switching providers preserves existing results.
 

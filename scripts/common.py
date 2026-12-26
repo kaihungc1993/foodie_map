@@ -105,8 +105,22 @@ RE_LANDMARK = re.compile(
 )
 
 
+AREA_TAGS = {
+    "kyoto", "tokyo", "taipei, taiwan", "taipei", "osaka",
+    "hong kong", "macau", "fukuoka", "taichung", "taiwan",
+    "nagoya", "名古屋", "京都", "大阪", "東京", "台北",
+    "春大直 chunplace", "noke 忠泰樂生活", "osaka, japan", "澎湖",
+    "shanghai 上海 外灘", "busan 부산", "yeonnam-dong", "tokyo，japan", "台北101", "tokyo, japan", "taichung, taiwan", "seoul, korea",
+}
+
+
+def is_area_only(post, extracted):
+    tag = (post.get("locationName") or "").strip().lower()
+    return tag in AREA_TAGS and tag == (extracted.get("name") or "").strip().lower()
+
+
 def is_landmark(tag):
-    return bool(tag) and bool(RE_LANDMARK.search(tag.strip()))
+    return bool(tag) and (bool(RE_LANDMARK.search(tag.strip())) or tag.strip().lower() in AREA_TAGS)
 
 
 def geo_key(post, extracted):

@@ -1,5 +1,5 @@
 {
-  "_comment": "Rating tier cut points per account, FROZEN by hand. Not recomputed at build time on purpose: deriving them from the live distribution would make pin colours shift every month as new posts land. `cuts` are the lower bounds of tiers 2..N on that account's own 0-5 scale, ascending; N-1 cuts give N tiers. Regenerate the evidence with `python scripts/calibrate.py --report`, read data/calibration_report.json, then edit this file.",
+  "_comment": "Raw display cuts by account. Frozen histograms count one latest explicit rating per venue in the pre-expansion snapshot. Do not calibrate from preview posts.",
   "accounts": {
     "born2eat_taiwan": {
       "cuts": [
@@ -20,7 +20,27 @@
       "hints": [
         "4.3 願意再訪",
         "4.6 愛店"
-      ]
+      ],
+      "histogram": {
+        "3.5": 1,
+        "3.6": 2,
+        "3.75": 1,
+        "3.8": 8,
+        "3.9": 5,
+        "4.0": 15,
+        "4.1": 29,
+        "4.2": 47,
+        "4.25": 1,
+        "4.3": 99,
+        "4.4": 101,
+        "4.5": 85,
+        "4.6": 55,
+        "4.7": 40,
+        "4.75": 2,
+        "4.8": 9,
+        "4.9": 4,
+        "5.0": 5
+      }
     },
     "jc_foodidi": {
       "cuts": [
@@ -39,7 +59,89 @@
       "hints": [
         "3.75 是他的常態分",
         "≥ 4.25 愛店"
-      ]
+      ],
+      "histogram": {
+        "2.0": 2,
+        "3.0": 7,
+        "3.25": 5,
+        "3.5": 26,
+        "3.75": 139,
+        "4.0": 97,
+        "4.25": 11,
+        "4.5": 14,
+        "4.75": 1,
+        "5.0": 2
+      }
+    },
+    "kh_fineding": {
+      "cuts": [
+        3.5,
+        4,
+        4.5,
+        5
+      ],
+      "labels": [
+        "≤ 3",
+        "3.5",
+        "4",
+        "4.5",
+        "5"
+      ],
+      "hints": [
+        "依已收錄的 137 家有原分餐廳校準，非完整帳號歷史。",
+        "整體欄位的 ☆ 先按半星計算。"
+      ],
+      "histogram": {
+        "2.5": 4,
+        "3.0": 9,
+        "3.5": 25,
+        "4.0": 46,
+        "4.5": 47,
+        "5.0": 6
+      }
+    },
+    "alaze.hamster.devours.food": {
+      "cuts": [
+        6.5,
+        7.5,
+        8,
+        8.5
+      ],
+      "labels": [
+        "< 6.5",
+        "6.5–7.4",
+        "7.5–7.9",
+        "8–8.4",
+        "≥ 8.5"
+      ],
+      "hints": [
+        "依已收錄的 57 家有原分餐廳校準，非完整帳號歷史。"
+      ],
+      "histogram": {
+        "3.0": 1,
+        "4.5": 1,
+        "5.0": 2,
+        "5.5": 1,
+        "5.8": 1,
+        "6.0": 1,
+        "6.4": 1,
+        "6.5": 4,
+        "6.8": 3,
+        "6.9": 2,
+        "7.0": 7,
+        "7.2": 1,
+        "7.3": 3,
+        "7.5": 3,
+        "7.7": 1,
+        "7.8": 5,
+        "8.0": 6,
+        "8.3": 3,
+        "8.5": 3,
+        "8.6": 1,
+        "8.8": 4,
+        "8.9": 1,
+        "9.0": 2
+      }
     }
   }
 }

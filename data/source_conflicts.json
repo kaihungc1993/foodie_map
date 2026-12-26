@@ -18,6 +18,30 @@
     "name": "Amamoto bros 天本甜點"
   },
   {
+    "caption_says": "臺北市信義區松壽路9號6樓",
+    "google_says": "8樓, No. 472號中山北路五段福林里士林區臺北市111005",
+    "id": "name:inarixjestonchua",
+    "name": "Inari x Jeston Chua"
+  },
+  {
+    "caption_says": "台北市中山區伊通街87巷10-1號",
+    "google_says": "104臺北市中山區伊通街87巷10之1號",
+    "id": "loc:101223959451077",
+    "name": "NEST巢TEPPANYAKI"
+  },
+  {
+    "caption_says": "台北市信義區忠孝東路五段8號B2（＃統一時代百貨）",
+    "google_says": "242新北市新莊區中原里新北大道四段3號B2",
+    "id": "name:potatocorner",
+    "name": "Potato Corner"
+  },
+  {
+    "caption_says": "台北市松山區敦化北路165巷3號",
+    "google_says": "105臺北市松山區中華里敦化北路165巷11號",
+    "id": "loc:686489528394594",
+    "name": "T+T"
+  },
+  {
     "caption_says": "100台北市中正區濟南路二段4-1號2樓",
     "google_says": "241新北市三重區三安里安樂街49-3號3 樓",
     "id": "name:tegokoro甜手心",
@@ -28,6 +52,12 @@
     "google_says": "105臺北市松山區東光里南京東路五段15號",
     "id": "loc:353466615284107",
     "name": "Wayne’s New York 瑋恩紐約美式龍蝦牛排餐廳（信義店）"
+  },
+  {
+    "caption_says": "台北市忠孝東路四段170巷17弄14號",
+    "google_says": "105臺北市松山區中華里敦化北路199巷2弄19號",
+    "id": "loc:574713152382597",
+    "name": "pasta noodle cafe 忠孝店"
   },
   {
     "caption_says": "台北市大安區仁愛路四段345巷4弄1號",
@@ -48,10 +78,22 @@
     "name": "勝王"
   },
   {
+    "caption_says": "台中市大雅區中清路三段928號",
+    "google_says": "406臺中市北屯區后庄里后庄二街93號",
+    "id": "loc:101153695567416",
+    "name": "味市 お料理"
+  },
+  {
     "caption_says": "台北市中山區農安街2巷18-29號",
     "google_says": "104臺北市中山區恆安里農安街2巷18-23號1樓",
     "id": "loc:105619412237526",
     "name": "哞屋"
+  },
+  {
+    "caption_says": "台北市松山區復興北路15之1號1樓",
+    "google_says": "105台北市松山區中正里复兴北路15-1號1樓",
+    "id": "loc:1020540267804765",
+    "name": "四季花月時令火鍋"
   },
   {
     "caption_says": "台北市信義區吳興街345巷10號1樓",
@@ -141,12 +183,18 @@
     "caption_says": "台北市萬華區昆明街96巷6-1號",
     "google_says": "108臺北市萬華區萬壽里漢口街二段20巷7號",
     "id": "loc:118947225413361",
-    "name": "門前隱味之西門昆明"
+    "name": "門前隱味 牛肉麵"
   },
   {
     "caption_says": "台北市中山區錦州街133號",
     "google_says": "104臺北市中山區江寧里錦州街313號",
     "id": "loc:102417102183801",
     "name": "閣樓LOFT BRUNCH&CAFE"
+  },
+  {
+    "caption_says": "台北市大安路一段56號1樓",
+    "google_says": "104臺北市中山區金泰里樂群三路303號3樓",
+    "id": "loc:305287417",
+    "name": "驢子餐廳 春大直店"
   }
 ]

@@ -12,10 +12,11 @@ address. Results are cached in data/geocode_cache.json (committed), so a monthly
 run only looks up genuinely new venues.
 """
 import argparse
+from concurrent.futures import ThreadPoolExecutor
 import difflib
 import re
 import sys
-import time
+from threading import Event
 
 import requests
 
@@ -82,6 +83,12 @@ def region_hints(post):
     Taipei-biased search silently matched a Taoyuan restaurant to a Taipei one."""
     hints = []
     for tag in post.get("hashtags") or []:
+        region = {"khfineding_hsinchu": "新竹", "khfineding_hongkong": "香港",
+                  "khfineding_taipei": "台北", "khfineding_macau": "澳門",
+                  "khfineding_japan": "日本"}.get(tag.lower())
+        if region:
+            hints.append(region)
+    for tag in post.get("hashtags") or []:
         m = RE_REGION.match(tag)
         # "#平價美食" is a price bracket, not a place — and it outranked 台北,
         # which is how BURGER OUT ended up geocoded to California.
@@ -133,6 +140,14 @@ def is_precise(types, formatted):
     return bool(t - AREA_TYPES)
 
 
+class GeocodingQuota(Exception):
+    pass
+
+
+class PlacesQuota(Exception):
+    pass
+
+
 def via_places(key, query, bias=True):
     body = {
         "textQuery": query,
@@ -158,7 +173,7 @@ def via_places(key, query, bias=True):
             "and add it to the server key's API restrictions. See SETUP.md."
         )
     if r.status_code == 429:
-        raise SystemExit("Places API quota exhausted; cached results are saved.")
+        raise PlacesQuota()
     r.raise_for_status()
 
     places = r.json().get("places") or []
@@ -180,17 +195,23 @@ def via_places(key, query, bias=True):
     }
 
 
-def via_geocoding(key, query):
+def via_geocoding(key, query, *, venue_only=False):
     r = requests.get(GEOCODE_URL, params={
         "address": query, "language": "zh-TW", "region": "tw", "key": key,
     }, timeout=30)
     r.raise_for_status()
     d = r.json()
     if d.get("status") == "OVER_QUERY_LIMIT":
-        raise SystemExit("Geocoding quota exhausted; cached results are saved.")
+        raise GeocodingQuota()
     if d.get("status") != "OK" or not d.get("results"):
         return None
     top = d["results"][0]
+    if venue_only:
+        if top.get("partial_match") or not set(top.get("types", [])) & {
+                "restaurant", "bakery", "cafe", "bar", "food", "meal_takeaway", "meal_delivery"}:
+            return None
+    elif top.get("partial_match"):
+        return None
     formatted = top.get("formatted_address")
     if not is_precise(top.get("types"), formatted):
         return None  # the city-centroid case
@@ -287,8 +308,26 @@ def resolve(key, post, header):
     return best
 
 
+def provisional_location(key, post, header):
+    """Use precise geocodes while Places Text Search is unavailable."""
+    address = (header.get("extras") or {}).get("address_text")
+    candidates, _ = candidates_for(post, header)
+    for query in list(dict.fromkeys(candidates))[:2]:
+        result = via_geocoding(key, query, venue_only=True)
+        if result and (not expects_taiwan(post) or in_taiwan(result["formatted_address"])):
+            return dict(result, source="pending-places", query=query)
+    if address and re.search(r"[路街段巷].*號", address):
+        result = via_geocoding(key, address)
+        if result and in_taiwan(result["formatted_address"]):
+            # A street address can represent many tenants. It has no venue ID.
+            return dict(result, source="pending-places", place_id=None, query=address)
+    return {"source": "pending-places", "status": "NO_PRECISE_MATCH"}
+
+
 def main():
     ap = argparse.ArgumentParser()
+    ap.add_argument("--geocoding-only", action="store_true",
+                    help="skip Places Text Search when its daily quota is exhausted")
     ap.add_argument("--retry-failed", action="store_true",
                     help="re-attempt venues that previously found no precise match")
     ap.add_argument("--revalidate", action="store_true",
@@ -326,6 +365,8 @@ def main():
 
         if not ex["llm"]["is_restaurant"]:
             continue
+        if common.is_area_only(post, ex):
+            continue
         k = common.geo_key(post, ex)
         if not k:
             continue
@@ -341,6 +382,8 @@ def main():
         if k not in cache:
             return True
         e = cache[k]
+        if e.get("source") in {"manual-preview", "pending-places"}:
+            return not args.geocoding_only
         if args.revalidate and e.get("version") != CACHE_VERSION:
             return True
         if args.retry_failed and e.get("status") != "OK":
@@ -351,25 +394,55 @@ def main():
     print(f"{len(wanted)} distinct venues, {len(todo)} to resolve")
 
     ok = fail = flagged = 0
-    for i, (k, (post, ex)) in enumerate(todo, 1):
-        res = resolve(key, post, ex)
-        res["version"] = CACHE_VERSION
-        cache[k] = res
-        if res["status"] == "OK":
-            ok += 1
-            mark = " ⚠ LOW CONFIDENCE" if res.get("low_confidence") else ""
-            if res.get("low_confidence"):
-                flagged += 1
-            note = f" (matched 「{res['matched_name']}」)" if res.get("matched_name") else ""
-            print(f"  [{i}/{len(todo)}] {res['query']} -> {res['formatted_address']}{note}{mark}")
-        else:
-            fail += 1
-            print(f"  [{i}/{len(todo)}] {res.get('query')} -> NO PRECISE MATCH", file=sys.stderr)
-        if i % 25 == 0:
-            common.write_json(common.GEOCACHE, cache)  # checkpoint long runs
-        time.sleep(0.05)
+    geocoding_unavailable = Event()
+    places_unavailable = Event()
+    if args.geocoding_only:
+        places_unavailable.set()
+
+    def lookup(item):
+        k, (post, ex) = item
+        try:
+            if not places_unavailable.is_set():
+                try:
+                    return k, resolve(key, post, ex)
+                except PlacesQuota:
+                    places_unavailable.set()
+                    print("Places Text Search limit reached. Using provisional geocodes.")
+            if k in cache or geocoding_unavailable.is_set():
+                return k, None
+            return k, provisional_location(key, post, ex)
+        except GeocodingQuota:
+            geocoding_unavailable.set()
+            return k, None
+        except requests.RequestException as error:
+            print(f"Deferred {k}: {type(error).__name__}", file=sys.stderr)
+            return k, None
+
+    with ThreadPoolExecutor(max_workers=6) as pool:
+        for i, (k, res) in enumerate(pool.map(lookup, todo), 1):
+            if res is None:
+                fail += 1
+                continue
+            res["version"] = CACHE_VERSION
+            if res["status"] == "OK":
+                ok += 1
+                flagged += int(bool(res.get("low_confidence")))
+            else:
+                fail += 1
+            if cache.get(k, {}).get("source") == "pending-places" and cache[k].get("status") == "OK" and res["status"] != "OK":
+                continue
+            if cache.get(k, {}).get("source") != "manual-preview" or (
+                    res["status"] == "OK" and not res.get("low_confidence") and
+                    abs(res["lat"] - cache[k]["lat"]) < .002 and
+                    abs(res["lng"] - cache[k]["lng"]) < .002):
+                cache[k] = res
+            if i % 25 == 0:
+                print(f"  {i}/{len(todo)}")
+                common.write_json(common.GEOCACHE, cache)
 
     common.write_json(common.GEOCACHE, cache)
+    if geocoding_unavailable.is_set():
+        print("::warning::Geocoding quota reached. Unresolved venues will be retried.")
     unresolved = [k for k in wanted if cache.get(k, {}).get("status") != "OK"]
     print(f"resolved {ok}, failed {fail}; cache holds {len(cache)}")
     if flagged:

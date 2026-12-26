@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Foodie Map</title>
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles.css?v=shared-filters">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><text y='52' font-size='52'>🍜</text></svg>">
 </head>
 <body>
@@ -13,26 +13,40 @@
     <header id="brand">
       <button id="filter-toggle" type="button" aria-expanded="false" aria-controls="filters">篩選</button>
       <h1>Foodie Map</h1>
-      <p id="subtitle"><span id="current-source"></span><span id="byline"></span><span id="stat"></span></p>
+      <p id="subtitle"><span id="current-source"></span><span id="stat"></span></p>
     </header>
 
     <section id="filters">
       <div class="filter">
-        <div class="filter-head">
-          <label>評分來源</label>
-        </div>
-        <div id="sources"></div>
-        <label class="check"><input id="both-only" type="checkbox"> 只看兩人都評過的</label>
-      </div>
-
-      <div class="filter">
         <label for="search">搜尋</label>
-        <input id="search" type="search" placeholder="店名或地址" autocomplete="off">
+        <input id="search" type="search" placeholder="料理、食材、店名或地址" autocomplete="off">
       </div>
 
       <div class="filter">
+        <div class="filter-head"><span class="filter-label">用餐情境</span>
+          <button id="preset-reset" class="linkish" type="button" hidden>取消情境</button>
+        </div>
+        <div id="presets" role="group" aria-label="用餐情境"></div>
+        <div class="scale-hints" id="preset-note" aria-live="polite"></div>
+        <div id="search-results"></div>
+      </div>
+
+      <details class="filter" id="reviewers">
+        <summary>博主 <span id="source-summary"></span></summary>
+        <div id="sources"></div>
+      </details>
+
+      <div class="filter">
         <div class="filter-head">
-          <label>評分 <span id="rating-count"></span></label>
+          <label>評分 <span id="rating-unit">PR</span> <span id="rating-count"></span></label>
+          <select id="pr-floor" class="filter-option" aria-label="最低 PR">
+            <option value="">最低 PR</option>
+            <option value="25">PR ≥ 25</option>
+            <option value="30">PR ≥ 30</option>
+            <option value="50">PR ≥ 50</option>
+            <option value="75">PR ≥ 75</option>
+            <option value="90">PR ≥ 90</option>
+          </select>
           <button id="rating-reset" class="linkish" type="button">重設</button>
         </div>
         <div id="rating-legend"></div>
@@ -40,43 +54,48 @@
       </div>
 
       <div class="filter">
-        <div class="filter-head">
-          <label for="budget-hi">價位 <output id="budget-out">不限</output></label>
-          <button id="budget-reset" class="linkish" type="button">重設</button>
-        </div>
-        <div class="dual">
-          <div class="dual-track"></div>
-          <div class="dual-fill" id="budget-fill"></div>
-          <input id="budget-lo" type="range" min="0" max="12" step="1" value="0" aria-label="價位下限">
-          <input id="budget-hi" type="range" min="0" max="12" step="1" value="12" aria-label="價位上限">
-        </div>
-        <div class="scale-hints"><span>不限</span><span>1000</span><span>3000+</span></div>
-        <div id="budget-note"></div>
+        <span class="filter-label">推薦人數（全部博主）</span>
+        <div id="recommendations" role="group" aria-label="推薦人數"></div>
+        <div class="scale-hints">明確推薦，或未表態但 PR ≥ 75。每位博主只計一次。</div>
       </div>
 
       <div class="filter">
         <div class="filter-head">
-          <label>用餐時段</label>
-          <button id="meal-reset" class="linkish" type="button">重設</button>
+          <label for="currency">人均預算</label>
+          <select id="currency" aria-label="預算幣別"></select>
+          <button id="budget-quick" class="linkish" type="button">快選 1,000–3,000</button>
+          <button id="budget-reset" class="linkish" type="button">重設</button>
         </div>
+        <div id="budgets" role="group" aria-label="人均預算，可複選"></div>
+        <div id="budget-note">
+          <select id="price-basis" class="filter-option" aria-label="餐價區間歸類方式">
+            <option value="mid">按餐價中點</option><option value="high">按餐價上限</option>
+          </select>
+          <span id="budget-bounds"></span>
+        </div>
+      </div>
+
+      <div class="filter" id="extras">
+        <span class="filter-label">用餐時段</span>
         <div id="meals">
           <button class="meal" type="button" data-meal="lunch" aria-pressed="false">午餐</button>
           <button class="meal" type="button" data-meal="dinner" aria-pressed="false">晚餐</button>
+          <button id="meal-reset" class="linkish" type="button">重設</button>
         </div>
         <div id="meal-note"></div>
-        <label class="check"><input id="show-closed" type="checkbox"> 顯示已歇業</label>
+        <label class="check"><input id="show-closed" type="checkbox"> 顯示永久停業的餐廳</label>
       </div>
 
       <div class="filter">
         <div class="filter-head">
-          <label>分類 <span id="cat-count"></span></label>
+          <label>料理與食材 <span id="cat-count"></span></label>
+          <select id="exclude" class="filter-option" aria-label="排除餐廳類型"><option value="">排除…</option></select>
           <button id="cat-reset" class="linkish" type="button">清除</button>
         </div>
-        <div id="categories" class="collapsed"></div>
-        <button id="cat-toggle" class="linkish" type="button" aria-expanded="false">
-          展開全部分類
-        </button>
+        <div id="excluded"></div>
+        <div id="categories"></div>
       </div>
+
     </section>
   </aside>
 
@@ -103,6 +122,6 @@
   </div>
 </div>
 
-<script src="app.js"></script>
+<script src="app.js?v=map-presets"></script>
 </body>
 </html>

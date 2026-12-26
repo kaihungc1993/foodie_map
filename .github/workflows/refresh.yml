@@ -2,8 +2,8 @@ name: Refresh foodie map
 
 on:
   schedule:
-    # 02:00 UTC on the 1st = 10:00 Taipei. Monthly per requirements.
-    - cron: "0 2 1 * *"
+    # Monday at 10:00 Taipei.
+    - cron: "0 2 * * 1"
   workflow_dispatch:
     inputs:
       limit:
@@ -11,7 +11,7 @@ on:
         required: false
         default: "40"
       backfill:
-        description: "Pull the full post history (first run only)"
+        description: "Fetch up to 1,000 posts per selected account"
         type: boolean
         required: false
         default: false
@@ -45,6 +45,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 90
     env:
+      TARGET_ACCOUNT: ${{ inputs.account }}
       LLM_PROVIDER: ${{ inputs.provider || 'openai' }}
     steps:
       - uses: actions/checkout@v4
@@ -68,40 +69,47 @@ jobs:
       - name: Crawl Instagram
         env:
           APIFY_TOKEN: ${{ secrets.APIFY_TOKEN }}
-        # One actor run per account; the account list lives in config/accounts.json.
+          POST_LIMIT: ${{ inputs.limit || '40' }}
+          BACKFILL: ${{ inputs.backfill }}
+        shell: bash
         run: |
-          ACCOUNT_ARG=""
-          if [ -n "${{ inputs.account }}" ]; then
-            ACCOUNT_ARG="--account ${{ inputs.account }}"
+          args=()
+          if [[ -n "$TARGET_ACCOUNT" ]]; then
+            args+=("--account=$TARGET_ACCOUNT")
           fi
-          if [ "${{ inputs.backfill }}" = "true" ]; then
-            python scripts/crawl.py --backfill $ACCOUNT_ARG
+          if [[ "$BACKFILL" == "true" ]]; then
+            args+=(--backfill)
           else
-            python scripts/crawl.py --limit "${{ inputs.limit || 40 }}" $ACCOUNT_ARG
+            args+=("--limit=$POST_LIMIT")
           fi
+          python scripts/crawl.py "${args[@]}"
 
       - name: Extract structured fields
         env:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          FORCE_EXTRACT: ${{ inputs.force_extract }}
+        shell: bash
         run: |
-          if [ "${{ inputs.force_extract }}" = "true" ]; then
-            python scripts/extract.py --force
-          else
-            python scripts/extract.py
+          args=()
+          if [[ -n "$TARGET_ACCOUNT" ]]; then
+            args+=("--account=$TARGET_ACCOUNT")
           fi
+          if [[ "$FORCE_EXTRACT" == "true" ]]; then
+            args+=(--force)
+          fi
+          python scripts/extract.py "${args[@]}"
 
       - name: Geocode new venues
         env:
           GOOGLE_GEOCODING_KEY: ${{ secrets.GOOGLE_GEOCODING_KEY }}
         run: python scripts/geocode.py
 
-      - name: Fetch opening hours
+      - name: Check new and stale Places hours and business status
         env:
           GOOGLE_GEOCODING_KEY: ${{ secrets.GOOGLE_GEOCODING_KEY }}
-        # Places Enterprise SKU: 1,000 free calls a month, a tenth of the other
-        # tiers. Cached by place_id, so a monthly run only touches new venues.
-        run: python scripts/hours.py
+        # Five scheduled runs in a month consume at most 800 calls.
+        run: python scripts/hours.py --limit 160
 
       - name: Build site data
         env:

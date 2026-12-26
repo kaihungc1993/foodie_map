@@ -1,14 +1,28 @@
 # Foodie Map
 
-A map of Taipei restaurants reviewed by [@born2eat_taiwan](https://www.instagram.com/born2eat_taiwan/)
-and [@jc_foodidi](https://www.instagram.com/jc_foodidi/), built as a static GitHub
-Pages site and refreshed monthly by GitHub Actions.
+A static map of restaurant reviews from the Instagram accounts listed in
+`config/accounts.json`. Choose one account for raw scores or several for a
+combined percentile rank (PR). Localhost keeps note edits in browser storage.
 
-The site shows **one reviewer at a time**. Their ratings are not interchangeable:
-on the 99 venues both have written about, jc scored lower on 94, mean −0.53. Merging
-or averaging the two would silently demote restaurants the other one loves, so each
-keeps his own scale and his own tier thresholds, and switching reviewer rebuilds the
-map.
+## Local preview
+
+With dependencies installed and the cached data present, run these commands
+without crawling, publishing or invoking paid classification APIs.
+
+```sh
+.venv/bin/python -m unittest discover -s tests
+.venv/bin/python scripts/build.py
+python3 -m http.server 8000 --bind 127.0.0.1 --directory docs
+```
+
+Open http://localhost:8000/. To add a local sample, run
+`scripts/crawl.py --import-json PATH` with an array of Instagram post records
+and then `scripts/extract.py --offline` before building. Imported categories
+and currency hints must be checked against the caption. Preview classifications
+are replaced on the next online extraction, and manual-preview coordinates
+are queued for Places verification. Archived closures without a Google place ID
+stay hidden by default and require manual review, particularly after an address
+changes tenants.
 
 Account setup and API keys: **[SETUP.md](SETUP.md)**.
 
@@ -20,22 +34,21 @@ Account setup and API keys: **[SETUP.md](SETUP.md)**.
 
 | Step | Input | Output | Notes |
 |---|---|---|---|
-| `crawl.py` | Instagram via Apify | `data/raw_posts.json` | Incremental; `--backfill` for full history |
+| `crawl.py` | Instagram via Apify | `data/raw_posts.json` | Incremental; `--backfill` for up to 1,000 per account |
 | `extract.py` | raw posts | `data/extracted.json` | Per-account parser + OpenAI classification (Anthropic optional), cached per post |
-| `geocode.py` | IG location tags | `data/geocode_cache.json` | One lookup per venue, cached forever |
+| `geocode.py` | IG location tags | `data/geocode_cache.json` | One lookup per venue, cached by location |
 | `hours.py` | place ids | `data/hours_cache.json` | Lunch / dinner / closed days, Enterprise SKU |
 | `build.py` | all of the above | `docs/data/restaurants.json` | Groups posts into restaurants |
 
-Every intermediate file is committed, so a rerun costs nothing for work already done.
+The weekly job checks up to 160 Places IDs, interleaving new venues and
+rechecks. Operating venues are due after 90 days, temporary closures after 30,
+permanent closures after 365. A failed request preserves the previous status.
 
 ### Accounts and parsers
 
 `config/accounts.json` lists the crawled accounts and marks one `primary`. Each
-needs its own module under `scripts/parsers/`, because no two of them write
-captions the same way — the existing parser matched **0 of 25** of the second
-account's posts on every field. An unregistered account is skipped loudly rather
-than run through someone else's parser, which would produce a record that looks
-well-formed and is entirely empty.
+account must have a registered parser. Seven accounts share the dining parser
+with account-specific name and score patterns.
 
 The primary account is load-bearing beyond display order: the shown venue name and
 the surviving id in a merge are both anchored to it, so a second reviewer's newer
@@ -43,10 +56,15 @@ post cannot rename or re-key a restaurant that already exists.
 
 ### Rating scales
 
-Ratings are per-reviewer and never combined. Tier cut points are frozen by hand in
-`config/rating_calibration.json`; `scripts/calibrate.py --report` produces the
-evidence but never applies it, because recomputing cuts from a live distribution
-would repaint the map every month.
+Each reviewer contributes their latest explicit score per venue. The frozen
+histograms in `config/rating_calibration.json` define PR as 100 times the count
+below plus half the count tied, divided by the total. The map averages the PRs
+of the selected reviewers with calibrated scores. After checking historical
+coverage, review the histogram from `scripts/calibrate.py --report` and copy
+it into that account's configuration. Never freeze a three-post sample.
+A reviewer without a histogram still shows raw scores. Explicit recommendations
+and PR of at least 75 count once per author across all sources, with explicit
+negative verdicts overriding the high-score rule. Text verdicts never change PR.
 
 born2eat's hand-set thresholds (4.3 願意再訪, 4.6 愛店) turn out to sit almost exactly
 on quintiles of his own ratings — top 77.7 / 58.3 / 38.0 / 22.3% — which is why the
@@ -86,8 +104,7 @@ in a Fukuoka roundup as 壽司 + 拉麵 + 燒肉 at once.
 Two rating notations appear in them. Fukuoka posts score each venue
 「推薦指數：4.75⭐️」 in quarter-star steps on the usual 0-5 scale. The Tainan post
 grades Michelin-style with the rubric printed in the caption, so it is stored as
-`guide_stars` and mapped to 4.3 / 4.4 / 4.6 — ⭐⭐ there means「值得繞道前往」, not a
-2.0. A rating he stated himself always wins over that mapping.
+`guide_stars` and displayed separately from numerical scores.
 
 ### Grouping
 
@@ -139,13 +156,14 @@ is not clobbered by one saved on your laptop.
 **This repo is public, so notes are publicly readable.** Keep them to
 「點鴨胸」-grade content.
 
-## Running locally
+## Online refresh with API credentials
 
 ```bash
 python3 -m venv .venv && ./.venv/bin/pip install -r requirements.txt
 ./.venv/bin/python scripts/crawl.py --limit 40
 ./.venv/bin/python scripts/extract.py
 ./.venv/bin/python scripts/geocode.py
+./.venv/bin/python scripts/hours.py --limit 160
 ./.venv/bin/python scripts/build.py
 cd docs && python3 -m http.server 8000     # http://localhost:8000
 ```
@@ -155,8 +173,17 @@ map will not load.
 
 ## Refresh job
 
-`.github/workflows/refresh.yml` runs on the 1st of each month at 10:00 Taipei, and
-on demand from the Actions tab with three inputs: `limit`, `backfill`, and
+The crawler checks the available Apify monthly budget before starting actors.
+It reserves the requested number of results per account at the configured
+unit price and passes a charge limit for each run. Collaborator posts and
+duplicates still consume budget. Use a single account and a smaller limit when
+the backfill ceiling would exceed the remaining balance. Geocoding falls back
+to provisional results when Places Text Search reaches its daily limit. The
+next online geocode run retries provisional records and missing locations.
+
+
+`.github/workflows/refresh.yml` is configured for Mondays at 10:00 Taipei once deployed.
+Manual runs accept `account`, `limit`, `backfill`, and
 `force_extract` (re-classify everything after editing the category list).
 
 The optional `provider` input defaults to `openai`, including scheduled runs.

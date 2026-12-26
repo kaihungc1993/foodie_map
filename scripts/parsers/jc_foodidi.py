@@ -105,6 +105,8 @@ def parse_header(caption):
     non_empty = [ln.strip() for ln in lines if ln.strip()]
 
     if non_empty:
+        if len(non_empty) > 1 and non_empty[0] == "❌極不推薦":
+            non_empty.pop(0)
         head = non_empty[0]
         m = RE_HEAD.match(head)
         if m:

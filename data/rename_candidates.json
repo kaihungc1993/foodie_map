@@ -6,16 +6,70 @@
     "posted_as": "A STAND x 蜷尾家"
   },
   {
+    "address": "110061台北市信义区西村里松寿路2號2F",
+    "id": "loc:258754984",
+    "places_says": "【台北君悅酒店】寶艾西餐廳",
+    "posted_as": "Bel Air 寶艾西餐廳"
+  },
+  {
+    "address": "106臺北市大安區建安里敦化南路一段177巷19號",
+    "id": "name:ecrúwinepairing",
+    "places_says": "ÉCRU",
+    "posted_as": "Ecrú Wine Pairing"
+  },
+  {
     "address": "111台北市士林区福佳里士商路125號1樓",
     "id": "name:hoco馬卡龍",
     "places_says": "MHO甜點工作室",
     "posted_as": "HOCO 馬卡龍"
   },
   {
-    "address": "10491臺北市中山區金泰里樂群三路200號",
-    "id": "name:❌極不推薦",
-    "places_says": "NOKE 忠泰樂生活",
-    "posted_as": "❌極不推薦"
+    "address": "8樓, No. 472號中山北路五段福林里士林區臺北市111005",
+    "id": "name:inarixjestonchua",
+    "places_says": "傑仕登股份有限公司 JUSTDAN 任天堂代理店",
+    "posted_as": "Inari x Jeston Chua"
+  },
+  {
+    "address": "11 Seolleung-ro 158-gil, Gangnam District, Seoul, 南韓",
+    "id": "loc:523588700827443",
+    "places_says": "正食堂",
+    "posted_as": "Jungsik"
+  },
+  {
+    "address": "105臺北市松山區民有里民生東路三段113巷9號",
+    "id": "loc:103082458525365",
+    "places_says": "LULU義大利餐廳",
+    "posted_as": "Loulou Dining Express"
+  },
+  {
+    "address": "110臺北市信義區新仁里忠孝東路四段515號",
+    "id": "loc:235503542990461",
+    "places_says": "星胡同 遠東GARDEN CITY大巨蛋店",
+    "posted_as": "Star Hutong 星胡同"
+  },
+  {
+    "address": "806高雄市前鎮區振興里中山二路199號3樓",
+    "id": "loc:2160122190763927",
+    "places_says": "高雄UKAI亭",
+    "posted_as": "Ukai-tei Kaohsiung"
+  },
+  {
+    "address": "242新北市新莊區立德里和興街27號1樓",
+    "id": "loc:113279523390418",
+    "places_says": "稻鮨（請先閱讀粉絲專頁用餐規則）",
+    "posted_as": "いと"
+  },
+  {
+    "address": "570-121 Gionmachi Minamigawa, Higashiyama Ward, Kyoto, 605-0074日本",
+    "id": "loc:103035258007519",
+    "places_says": "Gion Fuji",
+    "posted_as": "ぎをん藤"
+  },
+  {
+    "address": "112臺北市北投區中山路32號",
+    "id": "loc:213550403",
+    "places_says": "三二行館 (限16歲以上貴賓入館)",
+    "posted_as": "三二行館 x SAKE HUNDRED"
   },
   {
     "address": "106臺北市大安區義村里忠孝東路三段282號3樓(二館",
@@ -24,22 +78,46 @@
     "posted_as": "初魚鐵板燒"
   },
   {
+    "address": "日本〒460-0003 Aichi, Nagoya, Naka Ward, Nishiki, 3-chōme−9−５ ピボット錦ビル 2F",
+    "id": "name:北陸の鮨飛泉",
+    "places_says": "Hisen",
+    "posted_as": "北陸の鮨飛泉"
+  },
+  {
     "address": "10678臺北市大安區法治里樂利路33號",
     "id": "loc:1816896488608155",
     "places_says": "午冬 5.TUNG",
     "posted_as": "午冬甜點"
   },
   {
-    "address": "110061台北市信义区西村里松寿路2號2F",
-    "id": "loc:258754984",
-    "places_says": "【台北君悅酒店】寶艾西餐廳",
-    "posted_as": "寶艾西餐廳 Bel Air（君悅酒店）"
-  },
-  {
     "address": "110臺北市信義區三犁里信義路五段150巷14弄8號1樓",
     "id": "name:小隱茶庵信義店",
     "places_says": "木下庵 Kino",
     "posted_as": "小隱茶庵 信義店"
+  },
+  {
+    "address": "241新北市三重區福德北路26-1號",
+    "id": "loc:268937630",
+    "places_says": "艾火嘉-土鍋燉飯&火烤",
+    "posted_as": "愛新覺羅 原味·鮮採嚴煮"
+  },
+  {
+    "address": "10491臺北市中山區恆安里中山北路二段183巷1-5號",
+    "id": "name:春季菜單",
+    "places_says": "春韭 晴光店",
+    "posted_as": "春季菜單"
+  },
+  {
+    "address": "80661高雄市前鎮區振興里中山二路199號",
+    "id": "loc:1752500148300140",
+    "places_says": "THE AMNIS, a Luxury Collection Hotel, Kaohsiung",
+    "posted_as": "晶英國際行館 Silks Club"
+  },
+  {
+    "address": "403臺中市西區公平里精美街45號",
+    "id": "name:梔香gardenia",
+    "places_says": "泰豪脈家鄉料理-精美店｜台中聚餐首選｜泰式奶茶推薦｜平價泰式｜",
+    "posted_as": "梔香gardenia"
   },
   {
     "address": "700臺南市中西區淺草里河中街42號",
@@ -76,5 +154,53 @@
     "id": "loc:102774518361831",
     "places_says": "新買醉餐酒館＆COZZZY BAR｜宜蘭旗艦店",
     "posted_as": "買醉串燒酒場（德陽店）"
+  },
+  {
+    "address": "300新竹市東區育賢里東門街32號之1位於辛志平校長故居(後棟",
+    "id": "name:辛志平故居餐酒館",
+    "places_says": "TAIVII餐酒館(新竹市)",
+    "posted_as": "辛志平故居餐酒館"
+  },
+  {
+    "address": "日本〒113-0034 Tokyo, Taito City, Yushima, 3-chōme−45−１０ Gest Bldg, １F",
+    "id": "name:鮨ゆうき",
+    "places_says": "Sushi Yūki",
+    "posted_as": "鮨 ゆうき"
+  },
+  {
+    "address": "日本〒108-0047 Tokyo, Minato City, Mita, 4-chōme−1−４ Johnan Building Mita, 1 階A",
+    "id": "loc:713720901834367",
+    "places_says": "鮨 三か田 壽司（Sushi Mikata）",
+    "posted_as": "鮨さかた"
+  },
+  {
+    "address": "1 2-chōme-10-10 Meisei, Nishi Ward, Nagoya, Aichi 451-0064日本",
+    "id": "name:鮨しみず",
+    "places_says": "Sushi Shimizu",
+    "posted_as": "鮨しみず"
+  },
+  {
+    "address": "日本〒104-0061 Tokyo, Chuo City, Ginza, 7-chōme−10−８ 第五太陽ビル 802",
+    "id": "loc:103601665564392",
+    "places_says": "Sushi Matumoto Kyoto in Ginza",
+    "posted_as": "鮨まつもと"
+  },
+  {
+    "address": "日本〒460-0003 Aichi, Nagoya, Naka Ward, Nishiki, 3-chōme−20−１０ Star Nishiki B.L.D, 地下１階",
+    "id": "loc:105943861570783",
+    "places_says": "Kotona",
+    "posted_as": "鮨子都菜"
+  },
+  {
+    "address": "日本〒450-0002 Aichi, Nagoya, Nakamura Ward, Meieki, 4-chōme−6−２３ The 3rd Horiuchi Building, B1F",
+    "id": "loc:113969315135581",
+    "places_says": "Sushi Hanakuruma",
+    "posted_as": "鮨花車"
+  },
+  {
+    "address": "南韓 Seoul, Gangnam District, Bongeunsa-ro 68-gil, 6-5 1층",
+    "id": "loc:107891964866006",
+    "places_says": "Perigee",
+    "posted_as": "페리지"
   }
 ]

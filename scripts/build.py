@@ -12,20 +12,15 @@ data/merges.json rather than merged automatically, because department store
 food halls legitimately share coordinates.
 """
 import math
+import os
 import re
 import sys
 
 sys.path.insert(0, str(__import__("pathlib").Path(__file__).resolve().parent))
 import common
+import discovery
 
 NEAR_METRES = 50
-
-
-# The Michelin-style roundup grades map onto his usual 0-5 scale so those venues
-# can be filtered alongside everything else. Only ever applied when he never gave
-# the place a real score — Kira bistro and AMA Labo are ★★★ and were later rated
-# 4.8 and 4.7 in their own posts, and those stated numbers win.
-GUIDE_STAR_RATING = {1: 4.3, 2: 4.4, 3: 4.6}
 
 
 def venue_key(name):
@@ -76,6 +71,7 @@ def reviews_from_posts(post_list, primary):
         # Posts are newest-first, so the first non-null wins for "latest" fields.
         if r["last_visit"] is None:
             r["last_visit"] = p.get("timestamp")
+            r["recommendation"] = p.get("recommendation")
         for field in ("rating", "tagline", "guide_stars"):
             if r[field] is None and p.get(field) is not None:
                 r[field] = p[field]
@@ -83,6 +79,8 @@ def reviews_from_posts(post_list, primary):
             r["rating_axes"] = p["rating_axes"]
         if r["price_min"] is None and p.get("price_min") is not None:
             r["price_min"], r["price_max"] = p["price_min"], p["price_max"]
+            # The original parsers record TWD even for converted overseas meals.
+            r["currency"] = p.get("currency") or "TWD"
         extras = p.get("extras") or {}
         for k, v in extras.items():
             if v is not None and r["extras"].get(k) is None:
@@ -121,6 +119,7 @@ def project(reviews, primary):
                     out["rating_source"] = acc
         if out["price_min"] is None and r.get("price_min") is not None:
             out["price_min"], out["price_max"] = r["price_min"], r["price_max"]
+            out["currency"] = r.get("currency")
     return out
 
 
@@ -164,6 +163,22 @@ def haversine(a, b):
     return 2 * R * math.asin(math.sqrt(h))
 
 
+def location_match(a, b):
+    """Fallback for missing Places IDs. A shared building alone is insufficient."""
+    if a.get("place_id") and b.get("place_id"):
+        return a["place_id"] == b["place_id"]
+    if not a.get("name") or norm_name(a["name"]) != norm_name(b["name"]):
+        return False
+    if a.get("_status") != b.get("_status"):
+        return False
+    if a.get("lat") is None or b.get("lat") is None:
+        return False
+    distance = haversine((a["lat"], a["lng"]), (b["lat"], b["lng"]))
+    if a.get("address") and b.get("address"):
+        return distance <= 25 and norm_name(a["address"]) == norm_name(b["address"])
+    return distance <= 3
+
+
 def main():
     posts = common.read_json(common.RAW_POSTS, {})
     extracted = common.read_json(common.EXTRACTED, {})
@@ -196,11 +211,12 @@ def main():
     overrides = {k: v for k, v in overrides.items() if not k.startswith("_")}
 
     groups = {}
+    archived = {}
     skipped_no_location = 0
     roundups = []
     for pid, post in posts.items():
         ex = extracted.get(pid)
-        if not ex or not ex["llm"]["is_restaurant"]:
+        if not ex or (not ex["llm"]["is_restaurant"] and (ex.get("pin_count") or 0) <= 1):
             continue
         # A roundup names several restaurants, so attributing the whole post to
         # the first 📍 would invent one restaurant and drop the rest. It is
@@ -211,24 +227,37 @@ def main():
                              "venues": ex["pin_count"],
                              "title": (post.get("caption") or "").splitlines()[0][:60]})
             continue
+        if common.is_area_only(post, ex):
+            skipped_no_location += 1
+            continue
         gk = group_key(post, ex)
         if not gk:
             skipped_no_location += 1
             continue
+        tenant = merges.get("previous_tenants", {}).get(gk)
+        if (tenant and post.get("timestamp") and post["timestamp"][:10] < tenant["before"]
+                and tenant["match"].casefold() in (ex.get("name") or "").casefold()):
+            gk = tenant["id"]
+            archived[gk] = tenant["name"]
         gk = alias.get(gk, gk)
         groups.setdefault(gk, []).append((pid, post, ex))
 
     restaurants = []
-    missing_geo = []
     for gk, entries in groups.items():
         # Newest first — "newest rating" and "# of visited" come from the top entry.
         entries.sort(key=lambda e: e[1].get("timestamp") or "", reverse=True)
         newest_post, newest_ex = entries[0][1], entries[0][2]
 
         g = geo.get(common.geo_key(newest_post, newest_ex)) or {}
-        if g.get("status") != "OK":
-            missing_geo.append(gk)
 
+        if gk in archived:
+            g = dict(g, place_id=None, business_status="CLOSED_PERMANENTLY")
+        area = merges.get("approximate", {}).get(gk)
+        if area:
+            # Private venues tag public landmarks. Do not import that landmark's hours.
+            anchor = geo[gk.removeprefix("loc:")]
+            g = {"formatted_address": area + "（約略位置，預約後確認）",
+                 "lat": anchor["lat"], "lng": anchor["lng"]}
         cats = []
         for e in entries:
             for c in e[2]["llm"]["categories"]:
@@ -247,8 +276,10 @@ def main():
                            if e[1].get("ownerUsername") == primary] or entries
         name_post, name_ex = primary_entries[0][1], primary_entries[0][2]
         caption_name = name_ex.get("name")
-        tag_name = name_post.get("locationName")
-        display = caption_name or tag_name
+        tag_name = None if area else name_post.get("locationName")
+        if gk in archived:
+            tag_name = None
+        display = archived.get(gk) or caption_name or tag_name
         override = overrides.get(gk) or overrides.get(display)
         if override:
             display, caption_name = override, display
@@ -264,9 +295,10 @@ def main():
             "from_roundup": False,
             "guide_stars": None,
             "name": display,
-            "aka": aka,
+            "aka": [] if area or gk in archived else aka,
             "location_tag": tag_name,
             "address": g.get("formatted_address"),
+            "_status": g.get("business_status"),
             "lat": g.get("lat"),
             "lng": g.get("lng"),
             "place_id": g.get("place_id"),
@@ -283,6 +315,9 @@ def main():
                 "visits": x.get("visits"),
                 "price_min": x.get("price_min"),
                 "price_max": x.get("price_max"),
+                "currency": x.get("currency"),
+                "recommendation": (x["recommendation"] if "recommendation" in x
+                                   else discovery.recommendation(p.get("caption") or "")),
                 "dishes": x.get("dishes"),
                 "extras": x.get("extras") or {},
                 "likes": p.get("likesCount"),
@@ -302,12 +337,13 @@ def main():
     # all 54 shared ids were genuine duplicates, and distinct restaurants at one
     # address — 東京。烟火気 and 新美香咖哩 on 延吉街 — hold different ids.
     merged_dupes = []
+    excluded = set(merges.get("split", []))
     by_key = {}
     for r in restaurants:
+        if r["id"] in excluded:
+            continue
         if r.get("place_id"):
             k = ("pid", r["place_id"])
-        elif r["lat"] is not None:
-            k = ("geo", round(r["lat"], 5), round(r["lng"], 5), norm_name(r["name"]))
         else:
             continue
         by_key.setdefault(k, []).append(r)
@@ -320,17 +356,23 @@ def main():
         return (0 if r["id"] in known_ids else 1,
                 0 if any(p.get("source_account") == primary for p in r["posts"]) else 1)
 
-    for group in by_key.values():
+    def combine(group, *, verified=False):
         if len(group) < 2:
-            continue
+            return
         # Two stable passes: recency (and id, to break exact ties deterministically)
         # first, then priority — so among equally-privileged records the newest
         # still wins, exactly as before.
-        group.sort(key=lambda r: (r["last_visit"] or "", r["id"]), reverse=True)
-        group.sort(key=keeper_priority)
+        if not verified:
+            group.sort(key=lambda r: (r["last_visit"] or "", r["id"]), reverse=True)
+            group.sort(key=keeper_priority)
         keep, drop = group[0], group[1:]
         for d in drop:
             keep["posts"].extend(d["posts"])
+            if (keep.get("lat") is None and d.get("lat") is not None) or (
+                    not keep.get("place_id") and d.get("place_id")):
+                for field in ("place_id", "address", "lat", "lng"):
+                    keep[field] = d[field]
+            keep["from_roundup"] &= d["from_roundup"]
             for c in d["categories"]:
                 if c not in keep["categories"]:
                     keep["categories"].append(c)
@@ -342,6 +384,9 @@ def main():
         keep["posts"].sort(key=lambda p: p.get("timestamp") or "", reverse=True)
         apply_reviews(keep, primary)
 
+    for group in by_key.values():
+        combine(group)
+
     # ---- roundup mentions -------------------------------------------------
     # Roundup posts ("五家台北漢堡店") name several venues with no per-venue IG
     # location tag, so they are matched to existing restaurants by Places id.
@@ -350,6 +395,7 @@ def main():
     venue_cls = common.read_json(common.VENUES, {})
     hours_cache = common.read_json(common.HOURS, {})
     by_place = {r["place_id"]: r for r in restaurants if r.get("place_id")}
+    by_roundup_key = {}
     added, attached = 0, 0
 
     for pid, post in posts.items():
@@ -362,9 +408,6 @@ def main():
             if not cls or not cls.get("is_restaurant"):
                 continue
             g = geo.get(key) or {}
-            if g.get("status") != "OK":
-                continue
-
             mention = {
                 "id": f"{pid}:{key}",
                 "url": post.get("url"),
@@ -376,8 +419,9 @@ def main():
                 "guide_stars": v.get("guide_stars"),
                 "rating_axes": {},
                 "visits": v.get("visits"),
-                "price_min": None,
-                "price_max": None,
+                "price_min": v.get("price_min"),
+                "price_max": v.get("price_max"),
+                "currency": v.get("currency"),
                 "dishes": [],
                 "extras": {},
                 "likes": post.get("likesCount"),
@@ -388,7 +432,7 @@ def main():
                 "roundup_title": (post.get("caption") or "").splitlines()[0][:60],
             }
 
-            host = by_place.get(g.get("place_id"))
+            host = by_place.get(g.get("place_id")) or by_roundup_key.get(key)
             if host:
                 host["posts"].append(mention)
                 host["posts"].sort(key=lambda x: x.get("timestamp") or "", reverse=True)
@@ -402,6 +446,7 @@ def main():
                 "aka": [],
                 "location_tag": None,
                 "address": g.get("formatted_address"),
+                "_status": g.get("business_status"),
                 "lat": g.get("lat"),
                 "lng": g.get("lng"),
                 "place_id": g.get("place_id"),
@@ -415,29 +460,38 @@ def main():
             restaurants.append(r)
             if r["place_id"]:
                 by_place[r["place_id"]] = r
+            by_roundup_key[key] = r
             added += 1
 
-    # The Michelin-style roundup grade is mapped onto the 0-5 scale *within the
-    # reviewer who wrote it*, not at the top level: the site reads scores out of
-    # each reviewer's own block, so a derivation that only lands on the flat
-    # field leaves that restaurant showing as unrated.
+    # Reviewed duplicates, including name-only mentions and venues from roundups.
+    # Keep the first ID and its address even if the later review used an old tag.
+    current = {r["id"]: r for r in restaurants}
+    for ids in merges.get("verified_groups", []):
+        group = [current[i] for i in ids if i in current and i not in excluded]
+        if group and group[0]["id"] == ids[0]:
+            combine(group, verified=True)
+            for retired in group[1:]:
+                current.pop(retired["id"])
+
+    # Include roundup-only venues and names repeated across distant branches.
+    names = {}
+    for row in restaurants:
+        if row["id"] not in excluded:
+            names.setdefault(norm_name(row["name"]), []).append(row)
+    merges["same_name_review"] = []
+    for rows in names.values():
+        if len(rows) < 2:
+            continue
+        if all(location_match(a, b) for i, a in enumerate(rows) for b in rows[:i]):
+            combine(rows)
+        else:
+            merges["same_name_review"].append(sorted(r["id"] for r in rows))
+
+    # Guide stars remain a separate rubric. An absent numeric rating stays null.
     for r in restaurants:
-        for acc, rev in r["reviews"].items():
-            if rev.get("guide_stars") is None:
-                rev["guide_stars"] = next(
-                    (p["guide_stars"] for p in r["posts"]
-                     if p.get("source_account") == acc and p.get("guide_stars")), None)
-            if rev.get("rating") is None and rev.get("guide_stars"):
-                rev["rating"] = GUIDE_STAR_RATING.get(rev["guide_stars"])
-                rev["rating_derived"] = True
-            else:
-                rev.setdefault("rating_derived", False)
-        r.update(project(r["reviews"], primary))
         r["guide_stars"] = next(
-            (r["reviews"][a].get("guide_stars") for a in r["accounts"]
+            (r["reviews"][a]["guide_stars"] for a in r["accounts"]
              if r["reviews"][a].get("guide_stars")), None)
-        r["rating_derived"] = any(r["reviews"][a].get("rating_derived")
-                                  for a in r["accounts"])
 
     # Opening hours reduced to the question actually asked of them: lunch, dinner,
     # days shut — plus whether Google thinks the place has closed for good.
@@ -445,28 +499,35 @@ def main():
     for r in restaurants:
         h = hours_cache.get(r.get("place_id") or "") or {}
         r.update(summarise(h))
-        r["business_status"] = h.get("business_status")
+        r["business_status"] = r.pop("_status", None) or h.get("business_status")
 
     restaurants.sort(key=lambda r: r["last_visit"] or "", reverse=True)
 
     # Proximity suggestions for human review — never applied automatically.
     located = [r for r in restaurants if r["lat"] is not None]
+    original_order = {r["id"]: i for i, r in enumerate(located)}
+    located.sort(key=lambda r: r["lat"])
     suggestions = []
     for i in range(len(located)):
         for j in range(i + 1, len(located)):
             a, b = located[i], located[j]
+            if b["lat"] - a["lat"] > NEAR_METRES / 110000:
+                break
             if {a["id"], b["id"]} & set(merges.get("split", [])):
                 continue
             if any({a["id"], b["id"]} <= set(c) for c in merges.get("merge", [])):
                 continue
             d = haversine((a["lat"], a["lng"]), (b["lat"], b["lng"]))
             if d <= NEAR_METRES:
+                if original_order[a["id"]] > original_order[b["id"]]:
+                    a, b = b, a
                 suggestions.append({
                     "distance_m": round(d, 1),
                     "a": {"id": a["id"], "name": a["name"]},
                     "b": {"id": b["id"], "name": b["name"]},
                 })
-    merges["suggestions"] = sorted(suggestions, key=lambda s: s["distance_m"])
+    merges["suggestions"] = sorted(suggestions, key=lambda s: (
+        s["distance_m"], original_order[s["a"]["id"]], original_order[s["b"]["id"]]))
     common.write_json(common.MERGES, merges)
 
     for r in restaurants:
@@ -475,6 +536,8 @@ def main():
             rev["tier"] = tier_of(rev.get("rating"), cuts) if cuts else None
         primary_cuts, _, _, _ = account_tiers(calibration, r.get("rating_source") or primary)
         r["tier"] = tier_of(r["rating"], primary_cuts) if primary_cuts else None
+
+        discovery.enrich(r, calibration)
 
     accounts_block = []
     for a in common.accounts():
@@ -487,6 +550,7 @@ def main():
             counts[tier_of(v, cuts)] += 1
         accounts_block.append({
             "username": acc,
+            "rating_scale": a.get("rating_scale", 5),
             "label": a.get("label") or acc,
             "url": a.get("url"),
             "primary": bool(a.get("primary")),
@@ -504,8 +568,25 @@ def main():
     # are keyed on the id, so the site redirects through this map rather than
     # silently losing them.
     live_ids = {r["id"] for r in restaurants}
-    id_aliases = {d["merged"]: d["kept"] for d in merged_dupes if d["merged"] not in live_ids}
+    id_aliases = {}
+    redirects = {d["merged"]: d["kept"] for d in merged_dupes}
+    for old, target in redirects.items():
+        seen = {old}
+        while target in redirects:
+            if target in seen:
+                raise ValueError(f"Cycle in merged venue IDs: {old}")
+            seen.add(target)
+            target = redirects[target]
+        id_aliases[old] = target
+    for old, current in alias.items():
+        target = id_aliases.get(current, current)
+        if old not in live_ids and target in live_ids:
+            id_aliases[old] = target
     by_place_now = {r["place_id"]: r["id"] for r in restaurants if r.get("place_id")}
+    for old, current in merges.get("redirects", {}).items():
+        target = id_aliases.get(current, current)
+        if old not in live_ids and target in live_ids:
+            id_aliases[old] = target
     for gone in known_ids - live_ids:
         if gone in id_aliases:
             continue
@@ -570,7 +651,12 @@ def main():
     if not common.NOTES.exists():
         common.write_json(common.NOTES, {})
 
-    key = common.require_env("GOOGLE_MAPS_BROWSER_KEY")
+    common.load_env()
+    key = os.getenv("GOOGLE_MAPS_BROWSER_KEY")
+    if not key and not os.getenv("CI"):
+        key = common.read_json(common.DOCS_DATA / "config.json", {}).get("mapsBrowserKey")
+    if not key:
+        key = common.require_env("GOOGLE_MAPS_BROWSER_KEY")
     # Browser keys are public by design; this one is referrer-restricted to the
     # Pages domain and capped by a daily quota (see SETUP.md).
     common.write_json(common.DOCS_DATA / "config.json", {
@@ -620,7 +706,7 @@ def main():
         total = sum(r["venues"] for r in roundups)
         print(f"  {len(roundups)} roundup posts, {total} venue mentions "
               f"-> data/roundup_posts.json")
-    print(f"  {len(missing_geo)} without coordinates, "
+    print(f"  {sum(r['lat'] is None for r in restaurants)} without coordinates, "
           f"{skipped_no_location} posts skipped (no location tag or name)")
     print(f"  {len(merges['suggestions'])} proximity merge suggestions -> data/merges.json")
     lunch = sum(1 for r in restaurants if r["serves_lunch"])
